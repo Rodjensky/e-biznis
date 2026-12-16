@@ -1,0 +1,334 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model BusinessProfile {
+  id                   String   @id @default("biz_01")
+  name                 String
+  legalName            String
+  slug                 String
+  tagline              String
+  description          String
+  category             String
+  logo                 String
+  coverImage           String
+  email                String
+  phone                String
+  whatsapp             String
+  websiteUrl           String
+  customDomain         String?
+  address              String
+  city                 String
+  commune              String
+  department           String
+  openingHours         String   // JSON string
+  socialLinks          String   // JSON string
+  completionPercentage Int      @default(80)
+  isVerified           Boolean  @default(true)
+  communityScore       Float    @default(0)
+  plan                 String   @default("premium")
+  billingMethod        String   @default("moncash") // moncash | natcash | card | transfer
+  billingStatus        String   @default("trial")   // trial | active | pending | past_due
+  moncashPhone         String?
+  natcashPhone         String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model UserAccount {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  password     String
+  name         String
+  businessId   String?
+  role         String   @default("owner")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Location {
+  id          String   @id
+  businessId  String   @default("biz_01")
+  name        String
+  type        String   @default("store") // store | warehouse | relay
+  address     String
+  commune     String
+  phone       String
+  managerName String
+  isActive    Boolean  @default(true)
+  stockCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model Product {
+  id             String           @id
+  businessId     String           @default("biz_01")
+  name           String
+  slug           String
+  sku            String
+  barcode        String?
+  description    String
+  category       String
+  brand          String
+  supplierName   String?
+  price          Float
+  salePrice      Float?
+  cost           Float            @default(0)
+  unitsPerCase   Int?
+  purchasePricePerCaseHTG Float?
+  salePricePerUnitHTG Float?
+  salePricePerCaseHTG Float?
+  lotSizeUnits   Int?
+  lotPriceHTG    Float?
+  stock          Int              @default(0)
+  minStockAlert  Int              @default(5)
+  images         String           // JSON string array
+  weight         String?
+  dimensions     String?
+  status         String           @default("published") // published | draft | archived
+  channels       String           // JSON string array ['website', 'pos', 'marketplace']
+  locationStocks String           // JSON object string {"loc_id": 10}
+  totalSold      Int              @default(0)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  variants       ProductVariant[]
+  orderItems     OrderItem[]
+
+  @@unique([businessId, sku])
+  @@index([businessId])
+}
+
+model ProductVariant {
+  id         String  @id
+  productId  String
+  name       String
+  sku        String
+  price      Float
+  stock      Int     @default(0)
+  attributes String  // JSON string
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id              String      @id
+  businessId      String      @default("biz_01")
+  orderNumber     String
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  source          String      @default("website") // website | pos | marketplace
+  status          String      @default("pending") // pending | confirmed | preparing | ready | shipped | delivered | cancelled
+  paymentStatus   String      @default("pending") // paid | pending | failed | refunded
+  paymentMethod   String      @default("moncash") // moncash | natcash | cash | card | transfer
+  subtotal        Float       @default(0)
+  tax             Float       @default(0)
+  deliveryFee     Float       @default(0)
+  discount        Float       @default(0)
+  total           Float       @default(0)
+  deliveryType    String      @default("home") // home | pickup | relay
+  deliveryAddress String?
+  deliveryCommune String?
+  driverId        String?
+  driverName      String?
+  notes           String?
+  locationId      String      @default("loc_petionville")
+  timeline        String      // JSON string array
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+
+  @@unique([businessId, orderNumber])
+  @@index([businessId])
+}
+
+model OrderItem {
+  id          String   @id @default(uuid())
+  orderId     String
+  productId   String
+  productName String
+  sku         String
+  price       Float
+  quantity    Int      @default(1)
+  image       String?
+  variantName String?
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id])
+}
+
+model Customer {
+  id               String   @id
+  businessId       String   @default("biz_01")
+  name             String
+  phone            String
+  email            String
+  address          String
+  commune          String
+  totalSpent       Float    @default(0)
+  ordersCount      Int      @default(0)
+  lastPurchaseDate String?
+  segment          String   @default("new") // vip | frequent | new | inactive | high-value
+  notes            String?
+  preferences      String?  // JSON string array
+  createdAt        DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model StockMovement {
+  id             String   @id
+  businessId     String   @default("biz_01")
+  productId      String
+  productName    String
+  type           String   // in | out | transfer | adjustment | pos_sale | web_sale
+  quantity       Int
+  previousStock  Int
+  newStock       Int
+  sourceLocation String
+  targetLocation String?
+  reference      String
+  performedBy    String
+  timestamp      DateTime @default(now())
+  reason         String?
+
+  @@index([businessId])
+}
+
+model DeliveryMission {
+  id                    String   @id
+  businessId            String   @default("biz_01")
+  orderId               String
+  orderNumber           String
+  customerName          String
+  customerPhone         String
+  address               String
+  commune               String
+  driverId              String?
+  driverName            String?
+  driverPhone           String?
+  status                String   @default("preparing") // preparing | ready | assigned | in_delivery | delivered | failed
+  deliveryFee           Float    @default(0)
+  deliveryType          String   @default("home") // home | relay | store_pickup
+  pickupLocation        String
+  relayPointName        String?
+  estimatedDeliveryTime String?
+  notes                 String?
+  updatedAt             DateTime @updatedAt
+
+  @@index([businessId])
+}
+
+model Employee {
+  id                 String   @id
+  businessId         String   @default("biz_01")
+  name               String
+  email              String
+  phone              String
+  role               String   @default("owner") // owner | admin | manager | cashier | stock_manager | delivery_manager | accountant | marketing
+  assignedLocationId String?
+  status             String   @default("active") // active | inactive | pending
+  lastActive         String   @default("En ligne")
+  avatar             String?
+  createdAt          DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model RolePermissionConfig {
+  businessId  String   @id
+  permissions Json
+  updatedAt   DateTime @updatedAt
+}
+
+model WebsiteConfig {
+  id           String   @id @default("default")
+  businessId   String   @default("biz_01")
+  published    Boolean  @default(true)
+  siteName     String
+  subdomain    String
+  customDomain String?
+  theme        String   // JSON string
+  header       String   // JSON string
+  sections     String   // JSON string
+  footer       String   // JSON string
+  updatedAt    DateTime @updatedAt
+
+  @@index([businessId])
+}
+
+model DiscoveryBusiness {
+  id            String             @id
+  name          String
+  slug          String
+  category      String
+  subcategories String             // JSON string array
+  brands        String             // JSON string array
+  tagline       String
+  description   String
+  rating        Float              @default(5.0)
+  reviewsCount  Int                @default(0)
+  score         Int                @default(900)
+  isVerified    Boolean            @default(true)
+  department    String             @default("Ouest")
+  commune       String
+  address       String
+  openingHours  String
+  phone         String
+  whatsapp      String
+  website       String
+  logo          String
+  coverImage    String
+  latitude      Float              @default(18.5)
+  longitude     Float              @default(-72.3)
+  productsCount Int                @default(0)
+  size          String             @default("PME")
+  tags          String             @default("[]") // JSON string array
+  topProducts   DiscoveryProduct[]
+  services      DiscoveryService[]
+}
+
+model DiscoveryProduct {
+  id         String            @id
+  businessId String
+  name       String
+  price      Float
+  category   String
+  brand      String
+  image      String
+  inStock    Boolean           @default(true)
+  rating     Float             @default(5.0)
+  business   DiscoveryBusiness @relation(fields: [businessId], references: [id], onDelete: Cascade)
+}
+
+model DiscoveryService {
+  id              String            @id
+  businessId      String
+  name            String
+  description     String
+  priceStartingAt Float
+  business        DiscoveryBusiness @relation(fields: [businessId], references: [id], onDelete: Cascade)
+}
+
+model TopSearchedProduct {
+  id         String   @id
+  name       String
+  category   String
+  brand      String
+  price      Float
+  image      String
+  badge      String
+  seller     String
+  department String
+  desc       String
+  features   String   // JSON string array
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
