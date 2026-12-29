@@ -1,8 +1,0 @@
-{
-  "/api/business/route": "/api/business",
-  "/api/discovery/route": "/api/discovery",
-  "/api/role-permissions/route": "/api/role-permissions",
-  "/api/top-searched/route": "/api/top-searched",
-  "/favicon.ico/route": "/favicon.ico",
-  "/page": "/"
-}
