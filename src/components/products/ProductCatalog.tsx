@@ -41,6 +41,7 @@ export const ProductCatalog: React.FC = () => {
     locationFilterId,
     locations,
     websiteConfig,
+    updateWebsiteConfig,
     addNotification,
     exchangeRate,
     activeTab,
@@ -171,10 +172,28 @@ export const ProductCatalog: React.FC = () => {
   for (const page of sitePages) {
     for (const section of page.sections.filter((item) => item.type === 'featured_products')) {
       const isCatalog = /boutique|catalogue|produits|shop/i.test(`${page.title} ${page.slug}`);
-      const ids = section.productIds ?? products.slice(0, isCatalog ? 20 : 4).map((product) => product.id);
+      // Une section sans sélection explicite démarre toujours avec les 3 premiers produits.
+      const ids = section.productIds ?? products.slice(0, 3).map((product) => product.id);
       ids.forEach((id) => featuredProductIds.add(id));
     }
   }
+
+  const toggleFeaturedProduct = (productId: string) => {
+    const pages = websiteConfig.pages?.length ? websiteConfig.pages : [{ id: 'home', title: 'Accueil', slug: '/', sections: websiteConfig.sections }];
+    const allFeaturedIds = new Set<string>();
+    pages.forEach((page) => page.sections.filter((section) => section.type === 'featured_products').forEach((section) => (section.productIds || products.slice(0, 3).map((product) => product.id)).forEach((id) => allFeaturedIds.add(id))));
+    const current = [...allFeaturedIds].slice(0, 4);
+    if (current.includes(productId) && current.length <= 3) {
+      addNotification('warning', 'Minimum de favoris atteint', 'Vous devez conserver au moins 3 produits favoris.');
+      return;
+    }
+    if (!current.includes(productId) && current.length >= 4) {
+      addNotification('warning', 'Maximum de favoris atteint', 'Vous ne pouvez pas avoir plus de 4 produits favoris.');
+      return;
+    }
+    const next = current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId];
+    updateWebsiteConfig({ sections: pages[0]?.id === 'home' ? pages[0].sections.map((section) => section.type === 'featured_products' ? { ...section, productIds: next } : section) : websiteConfig.sections, pages: pages.map((page) => ({ ...page, sections: page.sections.map((section) => section.type === 'featured_products' ? { ...section, productIds: next } : section) })) });
+  };
 
   const handleOpenAddModal = (prodToEdit?: Product) => {
     setFormImageFile(null);
@@ -554,7 +573,7 @@ export const ProductCatalog: React.FC = () => {
           return <article key={product.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="relative p-2.5">
               <img src={product.images[0] || '/images/product-placeholder.png'} alt={product.name} className="h-28 w-full rounded-xl bg-slate-100 object-cover" />
-              {isFeatured && <span title="Déjà affiché sur le site" aria-label="Déjà affiché sur le site" className="absolute left-5 top-5 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow"><Star className="h-4 w-4 fill-current" /></span>}
+              <button type="button" title={isFeatured ? 'Retirer des produits phares' : 'Ajouter aux produits phares'} aria-label={isFeatured ? 'Retirer des produits phares' : 'Ajouter aux produits phares'} onClick={() => toggleFeaturedProduct(product.id)} className={`absolute left-5 top-5 flex h-7 w-7 items-center justify-center rounded-full shadow transition-colors ${isFeatured ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-500 hover:bg-amber-200'}`}><Star className="h-4 w-4 fill-current" /></button>
               <span className="absolute right-5 top-5 rounded-md bg-slate-900/85 px-2 py-1 text-[10px] font-bold text-white">{stock} en stock</span>
             </div>
             <div className="px-2.5 pb-2.5">

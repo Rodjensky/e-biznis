@@ -83,6 +83,7 @@ const matchesSearchTerms = (value, terms)=>{
     const matchedTerms = terms.filter((term)=>normalized.includes(term)).length;
     return matchedTerms >= Math.max(1, Math.ceil(terms.length * 0.6));
 };
+const slogan = 'Le premier moteur de recherche pour le business en Haïti !';
 const DiscoveryEngine = ()=>{
     const { formatMoney, setActiveTab, setAppMode, business, products, websiteConfig } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useBusiness"])();
     const [dbBusinesses, setDbBusinesses] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])([]);
@@ -122,17 +123,19 @@ const DiscoveryEngine = ()=>{
     const searchInputRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const searchContainerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const guideSectionRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const guideAnimationStartedRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(false);
     const [guideVisible, setGuideVisible] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         const el = guideSectionRef.current;
         if (!el) return;
         const observer = new IntersectionObserver((entries)=>{
-            if (entries[0]?.isIntersecting) {
+            if (entries[0]?.isIntersecting && !guideAnimationStartedRef.current) {
+                guideAnimationStartedRef.current = true;
                 setGuideVisible(true);
                 observer.disconnect();
             }
         }, {
-            threshold: 0.2
+            threshold: 0.35
         });
         observer.observe(el);
         return ()=>observer.disconnect();
@@ -291,10 +294,38 @@ const DiscoveryEngine = ()=>{
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "font-script text-2xl md:text-3xl text-slate-700 font-medium",
-                            children: "Le premier moteur de recherche pour le business en Haïti !"
-                        }, void 0, false, {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "sr-only",
+                                    children: slogan
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
+                                    lineNumber: 261,
+                                    columnNumber: 13
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    "aria-hidden": "true",
+                                    className: "font-script",
+                                    children: Array.from(slogan, (letter, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "slogan-letter",
+                                            style: {
+                                                animationDelay: `${index * 95}ms`
+                                            },
+                                            children: letter
+                                        }, index, false, {
+                                            fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
+                                            lineNumber: 264,
+                                            columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0)))
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
+                                    lineNumber: 262,
+                                    columnNumber: 13
+                                }, ("TURBOPACK compile-time value", void 0))
+                            ]
+                        }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 256,
+                            lineNumber: 260,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -307,14 +338,14 @@ const DiscoveryEngine = ()=>{
                                     children: "entreprises et produits vérifiés"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 262,
+                                    lineNumber: 273,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 " disponibles près de chez vous en Haïti."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 260,
+                            lineNumber: 271,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -334,12 +365,12 @@ const DiscoveryEngine = ()=>{
                                                 className: "w-5 h-5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 275,
+                                                lineNumber: 286,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 274,
+                                            lineNumber: 285,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -355,7 +386,7 @@ const DiscoveryEngine = ()=>{
                                             className: "flex-1 bg-transparent px-2 py-2 text-xs md:text-sm text-slate-900 placeholder-slate-400 outline-none"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 277,
+                                            lineNumber: 288,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -366,26 +397,26 @@ const DiscoveryEngine = ()=>{
                                                     children: "Rechercher"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 294,
+                                                    lineNumber: 305,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 295,
+                                                    lineNumber: 306,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 290,
+                                            lineNumber: 301,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 267,
+                                    lineNumber: 278,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 isSuggestionsOpen && getSearchTerms(searchInput, currentBusinesses.flatMap((business)=>[
@@ -401,7 +432,7 @@ const DiscoveryEngine = ()=>{
                                                     children: "Résultats du réseau e-biznis"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 303,
+                                                    lineNumber: 314,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -413,13 +444,13 @@ const DiscoveryEngine = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 304,
+                                                    lineNumber: 315,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 302,
+                                            lineNumber: 313,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         !suggestions.length && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -427,7 +458,7 @@ const DiscoveryEngine = ()=>{
                                             children: isDiscoveryLoading ? 'Recherche dans les entreprises enregistrées…' : 'Aucune entreprise ou produit trouvé.'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 307,
+                                            lineNumber: 318,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -447,7 +478,7 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-3.5 h-3.5 text-slate-400 flex-shrink-0"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 323,
+                                                                    lineNumber: 334,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -458,7 +489,7 @@ const DiscoveryEngine = ()=>{
                                                                             children: sug.text
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 325,
+                                                                            lineNumber: 336,
                                                                             columnNumber: 27
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         sug.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -466,19 +497,19 @@ const DiscoveryEngine = ()=>{
                                                                             children: sug.subtitle
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 327,
+                                                                            lineNumber: 338,
                                                                             columnNumber: 29
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 324,
+                                                                    lineNumber: 335,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 322,
+                                                            lineNumber: 333,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -486,82 +517,84 @@ const DiscoveryEngine = ()=>{
                                                             children: sug.type
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 331,
+                                                            lineNumber: 342,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, idx, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 313,
+                                                    lineNumber: 324,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 311,
+                                            lineNumber: 322,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 301,
+                                    lineNumber: 312,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 266,
+                            lineNumber: 277,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-center gap-x-4 gap-y-1.5 flex-wrap text-xs pt-1 text-slate-500",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "text-[11px] text-slate-400 font-medium",
-                                    children: "Recherches populaires :"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 343,
-                                    columnNumber: 13
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                [
-                                    {
-                                        label: 'Équiper mon bureau',
-                                        query: 'Ordinateur portable, imprimante et réseau entreprise'
-                                    },
-                                    {
-                                        label: 'Laptops HP / Dell',
-                                        query: 'Ordinateurs portables HP Dell'
-                                    },
-                                    {
-                                        label: 'Énergie Solaire & Onduleurs',
-                                        query: 'Système solaire EcoFlow Deye'
-                                    },
-                                    {
-                                        label: 'Kit Starlink Haïti',
-                                        query: 'Starlink kit V4'
-                                    },
-                                    {
-                                        label: 'Créer un site web',
-                                        query: 'Création site web et e-commerce'
-                                    }
-                                ].map((pill, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        onClick: ()=>{
-                                            setSearchInput(pill.query);
-                                            handleExecuteSearch(pill.query);
-                                        },
-                                        className: "text-[12px] text-slate-500 hover:text-slate-900 hover:underline transition-colors font-medium cursor-pointer",
-                                        children: pill.label
-                                    }, idx, false, {
+                        false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center justify-center gap-x-4 gap-y-1.5 flex-wrap text-xs pt-1 text-slate-500",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "text-[11px] text-slate-400 font-medium",
+                                        children: "Recherches populaires :"
+                                    }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 351,
-                                        columnNumber: 15
-                                    }, ("TURBOPACK compile-time value", void 0)))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 342,
-                            columnNumber: 11
-                        }, ("TURBOPACK compile-time value", void 0)),
+                                        lineNumber: 355,
+                                        columnNumber: 13
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    [
+                                        {
+                                            label: 'Équiper mon bureau',
+                                            query: 'Ordinateur portable, imprimante et réseau entreprise'
+                                        },
+                                        {
+                                            label: 'Laptops HP / Dell',
+                                            query: 'Ordinateurs portables HP Dell'
+                                        },
+                                        {
+                                            label: 'Énergie Solaire & Onduleurs',
+                                            query: 'Système solaire EcoFlow Deye'
+                                        },
+                                        {
+                                            label: 'Kit Starlink Haïti',
+                                            query: 'Starlink kit V4'
+                                        },
+                                        {
+                                            label: 'Créer un site web',
+                                            query: 'Création site web et e-commerce'
+                                        }
+                                    ].map((pill, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            onClick: ()=>{
+                                                setSearchInput(pill.query);
+                                                handleExecuteSearch(pill.query);
+                                            },
+                                            className: "text-[12px] text-slate-500 hover:text-slate-900 hover:underline transition-colors font-medium cursor-pointer",
+                                            children: pill.label
+                                        }, idx, false, {
+                                            fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
+                                            lineNumber: 363,
+                                            columnNumber: 15
+                                        }, ("TURBOPACK compile-time value", void 0)))
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
+                                lineNumber: 354,
+                                columnNumber: 11
+                            }, ("TURBOPACK compile-time value", void 0))
+                        }, void 0, false),
                         parsedIntent.detectedKeywords.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs",
                             children: [
@@ -570,7 +603,7 @@ const DiscoveryEngine = ()=>{
                                     children: "Filtres détectés :"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 367,
+                                    lineNumber: 380,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 parsedIntent.detectedKeywords.map((kw, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -578,24 +611,24 @@ const DiscoveryEngine = ()=>{
                                         children: kw
                                     }, idx, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 382,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 366,
+                            lineNumber: 379,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                    lineNumber: 255,
+                    lineNumber: 259,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                lineNumber: 254,
+                lineNumber: 258,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             activeQuery && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -614,7 +647,7 @@ const DiscoveryEngine = ()=>{
                                             children: "Résultats de recherche"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 383,
+                                            lineNumber: 396,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -626,13 +659,13 @@ const DiscoveryEngine = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 384,
+                                            lineNumber: 397,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 382,
+                                    lineNumber: 395,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -642,13 +675,13 @@ const DiscoveryEngine = ()=>{
                                     children: "Effacer"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 386,
+                                    lineNumber: 399,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 381,
+                            lineNumber: 394,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         isDiscoveryLoading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -656,14 +689,14 @@ const DiscoveryEngine = ()=>{
                             children: "Recherche dans les entreprises enregistrées…"
                         }, void 0, false, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 390,
+                            lineNumber: 403,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0)) : !filteredBusinesses.length || !allFilteredProducts.length && !filteredBusinesses.some((b)=>matchesSearchTerms(b.name, activeSearchTerms)) ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "rounded-xl bg-white px-5 py-6 text-sm text-slate-600",
                             children: "Aucune entreprise ou aucun produit trouvé pour cette recherche."
                         }, void 0, false, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 392,
+                            lineNumber: 405,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "space-y-7",
@@ -676,7 +709,7 @@ const DiscoveryEngine = ()=>{
                                             children: "Entreprises"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 397,
+                                            lineNumber: 410,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -694,12 +727,12 @@ const DiscoveryEngine = ()=>{
                                                                 className: "h-full w-full object-cover"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 402,
+                                                                lineNumber: 415,
                                                                 columnNumber: 39
                                                             }, ("TURBOPACK compile-time value", void 0)) : b.name.slice(0, 2).toUpperCase()
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 401,
+                                                            lineNumber: 414,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -710,7 +743,7 @@ const DiscoveryEngine = ()=>{
                                                                     children: b.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 404,
+                                                                    lineNumber: 417,
                                                                     columnNumber: 60
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -722,37 +755,37 @@ const DiscoveryEngine = ()=>{
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 404,
+                                                                    lineNumber: 417,
                                                                     columnNumber: 135
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 404,
+                                                            lineNumber: 417,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                             className: "h-4 w-4 shrink-0 text-slate-400"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 405,
+                                                            lineNumber: 418,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, b.id, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 400,
+                                                    lineNumber: 413,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 398,
+                                            lineNumber: 411,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 396,
+                                    lineNumber: 409,
                                     columnNumber: 19
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 allFilteredProducts.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -767,7 +800,7 @@ const DiscoveryEngine = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 414,
+                                            lineNumber: 427,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -783,7 +816,7 @@ const DiscoveryEngine = ()=>{
                                                             className: "h-16 w-16 shrink-0 rounded-lg bg-slate-100 object-cover"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 418,
+                                                            lineNumber: 431,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -794,7 +827,7 @@ const DiscoveryEngine = ()=>{
                                                                     children: product.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 419,
+                                                                    lineNumber: 432,
                                                                     columnNumber: 60
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -805,7 +838,7 @@ const DiscoveryEngine = ()=>{
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 419,
+                                                                    lineNumber: 432,
                                                                     columnNumber: 141
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -813,54 +846,54 @@ const DiscoveryEngine = ()=>{
                                                                     children: formatMoney(product.price)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 419,
+                                                                    lineNumber: 432,
                                                                     columnNumber: 234
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 419,
+                                                            lineNumber: 432,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                             className: "h-4 w-4 shrink-0 text-slate-400 group-hover:text-slate-700"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 420,
+                                                            lineNumber: 433,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, `${seller.id}-${product.id}`, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 417,
+                                                    lineNumber: 430,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 415,
+                                            lineNumber: 428,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 413,
+                                    lineNumber: 426,
                                     columnNumber: 19
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 394,
+                            lineNumber: 407,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                    lineNumber: 380,
+                    lineNumber: 393,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                lineNumber: 379,
+                lineNumber: 392,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -877,7 +910,7 @@ const DiscoveryEngine = ()=>{
                                     children: "Des fonctionnalités puissantes qui simplifient tout."
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 439,
+                                    lineNumber: 452,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -885,13 +918,13 @@ const DiscoveryEngine = ()=>{
                                     children: "Digitalisez votre commerce et développez vos ventes en 3 étapes intuitives."
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 442,
+                                    lineNumber: 455,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 438,
+                            lineNumber: 451,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -911,12 +944,12 @@ const DiscoveryEngine = ()=>{
                                                 className: "w-12 h-12 object-contain mix-blend-multiply"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 454,
+                                                lineNumber: 467,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 453,
+                                            lineNumber: 466,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -927,7 +960,7 @@ const DiscoveryEngine = ()=>{
                                                     children: "Créez votre compte"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 457,
+                                                    lineNumber: 470,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -935,19 +968,19 @@ const DiscoveryEngine = ()=>{
                                                     children: "Présentez votre entreprise, ajoutez vos coordonnées, puis choisissez votre forfait et votre mode de facturation."
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 458,
+                                                    lineNumber: 471,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 456,
+                                            lineNumber: 469,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 449,
+                                    lineNumber: 462,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -962,12 +995,12 @@ const DiscoveryEngine = ()=>{
                                         } : undefined
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 465,
+                                        lineNumber: 478,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 464,
+                                    lineNumber: 477,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -984,12 +1017,12 @@ const DiscoveryEngine = ()=>{
                                                 className: "w-12 h-12 object-contain"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 473,
+                                                lineNumber: 486,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 472,
+                                            lineNumber: 485,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1000,7 +1033,7 @@ const DiscoveryEngine = ()=>{
                                                     children: "Configurez votre système"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 476,
+                                                    lineNumber: 489,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1008,19 +1041,19 @@ const DiscoveryEngine = ()=>{
                                                     children: "Créer votre website sans coder une seule ligne. Ajoutez vos produits et préparez votre boutique avant de la publier."
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 477,
+                                                    lineNumber: 490,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 475,
+                                            lineNumber: 488,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 468,
+                                    lineNumber: 481,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1035,12 +1068,12 @@ const DiscoveryEngine = ()=>{
                                         } : undefined
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 484,
+                                        lineNumber: 497,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 483,
+                                    lineNumber: 496,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1057,12 +1090,12 @@ const DiscoveryEngine = ()=>{
                                                 className: "w-12 h-12 object-contain mix-blend-multiply"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 492,
+                                                lineNumber: 505,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 491,
+                                            lineNumber: 504,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1073,7 +1106,7 @@ const DiscoveryEngine = ()=>{
                                                     children: "Commencez à vendre"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 495,
+                                                    lineNumber: 508,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1081,36 +1114,36 @@ const DiscoveryEngine = ()=>{
                                                     children: "Encaissez en magasin avec le POS ou recevez les commandes de votre boutique publiée. Suivez vos ventes et votre activité dans votre espace de gestion."
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 496,
+                                                    lineNumber: 509,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 494,
+                                            lineNumber: 507,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 487,
+                                    lineNumber: 500,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 448,
+                            lineNumber: 461,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                    lineNumber: 437,
+                    lineNumber: 450,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                lineNumber: 433,
+                lineNumber: 446,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1126,7 +1159,7 @@ const DiscoveryEngine = ()=>{
                                         children: "Produits les plus recherchés en Haïti"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 509,
+                                        lineNumber: 522,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1134,13 +1167,13 @@ const DiscoveryEngine = ()=>{
                                         children: "Les équipements technologiques et solutions d'énergie les plus demandés à travers les 10 départements."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 512,
+                                        lineNumber: 525,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                lineNumber: 508,
+                                lineNumber: 521,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1151,26 +1184,26 @@ const DiscoveryEngine = ()=>{
                                         children: "Voir le catalogue"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 521,
+                                        lineNumber: 534,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 522,
+                                        lineNumber: 535,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                lineNumber: 517,
+                                lineNumber: 530,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                        lineNumber: 507,
+                        lineNumber: 520,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1194,7 +1227,7 @@ const DiscoveryEngine = ()=>{
                                                         }
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 537,
+                                                        lineNumber: 550,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1202,13 +1235,13 @@ const DiscoveryEngine = ()=>{
                                                         children: prod.brand
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 545,
+                                                        lineNumber: 558,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 536,
+                                                lineNumber: 549,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1222,7 +1255,7 @@ const DiscoveryEngine = ()=>{
                                                                 children: (prod.seller || 'EB').slice(0, 2).toUpperCase()
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 553,
+                                                                lineNumber: 566,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1230,13 +1263,13 @@ const DiscoveryEngine = ()=>{
                                                                 children: prod.seller || 'e-biznis'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 556,
+                                                                lineNumber: 569,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 552,
+                                                        lineNumber: 565,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1246,20 +1279,20 @@ const DiscoveryEngine = ()=>{
                                                                 className: "w-3.5 h-3.5 text-slate-400"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 559,
+                                                                lineNumber: 572,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             prod.department || 'Haïti'
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 558,
+                                                        lineNumber: 571,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 551,
+                                                lineNumber: 564,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1270,7 +1303,7 @@ const DiscoveryEngine = ()=>{
                                                         children: prod.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 566,
+                                                        lineNumber: 579,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1278,13 +1311,13 @@ const DiscoveryEngine = ()=>{
                                                         children: prod.desc
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 569,
+                                                        lineNumber: 582,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 565,
+                                                lineNumber: 578,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1296,31 +1329,31 @@ const DiscoveryEngine = ()=>{
                                                                 className: "w-3.5 h-3.5 mt-0.5 text-emerald-700 flex-shrink-0"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 578,
+                                                                lineNumber: 591,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: feat
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 579,
+                                                                lineNumber: 592,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, idx, true, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 577,
+                                                        lineNumber: 590,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 575,
+                                                lineNumber: 588,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 534,
+                                        lineNumber: 547,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1331,7 +1364,7 @@ const DiscoveryEngine = ()=>{
                                                 children: formatMoney(prod.price)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 587,
+                                                lineNumber: 600,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1345,43 +1378,43 @@ const DiscoveryEngine = ()=>{
                                                         children: "Commander"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 598,
+                                                        lineNumber: 611,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                         className: "w-3.5 h-3.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 599,
+                                                        lineNumber: 612,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 591,
+                                                lineNumber: 604,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 586,
+                                        lineNumber: 599,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, prod.id, true, {
                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                lineNumber: 529,
+                                lineNumber: 542,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                        lineNumber: 527,
+                        lineNumber: 540,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                lineNumber: 506,
+                lineNumber: 519,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1397,7 +1430,7 @@ const DiscoveryEngine = ()=>{
                                         children: "Entreprises populaires & très recherchées"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 611,
+                                        lineNumber: 624,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1405,13 +1438,13 @@ const DiscoveryEngine = ()=>{
                                         children: "Les entreprises de référence sélectionnées pour leur fiabilité, service client et conformité aux standards e-biznis."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 614,
+                                        lineNumber: 627,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                lineNumber: 610,
+                                lineNumber: 623,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1422,26 +1455,26 @@ const DiscoveryEngine = ()=>{
                                         children: "Explorer Nos Entreprises (10 Départements)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 623,
+                                        lineNumber: 636,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 624,
+                                        lineNumber: 637,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                lineNumber: 619,
+                                lineNumber: 632,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                        lineNumber: 609,
+                        lineNumber: 622,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1473,7 +1506,7 @@ const DiscoveryEngine = ()=>{
                                                                 }
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 641,
+                                                                lineNumber: 654,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)) : null,
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1481,13 +1514,13 @@ const DiscoveryEngine = ()=>{
                                                                 children: biz.name.slice(0, 2)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 655,
+                                                                lineNumber: 668,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 639,
+                                                        lineNumber: 652,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1500,12 +1533,12 @@ const DiscoveryEngine = ()=>{
                                                                     children: biz.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 661,
+                                                                    lineNumber: 674,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 660,
+                                                                lineNumber: 673,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1513,7 +1546,7 @@ const DiscoveryEngine = ()=>{
                                                                 children: biz.category
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 666,
+                                                                lineNumber: 679,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1523,7 +1556,7 @@ const DiscoveryEngine = ()=>{
                                                                         className: "w-3 h-3 fill-amber-400 text-amber-400"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                        lineNumber: 668,
+                                                                        lineNumber: 681,
                                                                         columnNumber: 23
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1535,25 +1568,25 @@ const DiscoveryEngine = ()=>{
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                        lineNumber: 669,
+                                                                        lineNumber: 682,
                                                                         columnNumber: 23
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                lineNumber: 667,
+                                                                lineNumber: 680,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 659,
+                                                        lineNumber: 672,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 638,
+                                                lineNumber: 651,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1561,7 +1594,7 @@ const DiscoveryEngine = ()=>{
                                                 children: biz.tagline
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 675,
+                                                lineNumber: 688,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1576,18 +1609,18 @@ const DiscoveryEngine = ()=>{
                                                             children: biz.department
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 681,
+                                                            lineNumber: 694,
                                                             columnNumber: 62
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 681,
+                                                    lineNumber: 694,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 680,
+                                                lineNumber: 693,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1597,18 +1630,18 @@ const DiscoveryEngine = ()=>{
                                                         children: t
                                                     }, idx, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 687,
+                                                        lineNumber: 700,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 685,
+                                                lineNumber: 698,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 636,
+                                        lineNumber: 649,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1622,7 +1655,7 @@ const DiscoveryEngine = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 699,
+                                                lineNumber: 712,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             biz.website && biz.website.trim() !== '' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1638,20 +1671,20 @@ const DiscoveryEngine = ()=>{
                                                         className: "w-3.5 h-3.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 713,
+                                                        lineNumber: 726,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "Voir Website"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 714,
+                                                        lineNumber: 727,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 704,
+                                                lineNumber: 717,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
@@ -1666,43 +1699,43 @@ const DiscoveryEngine = ()=>{
                                                         className: "w-3.5 h-3.5 text-slate-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 726,
+                                                        lineNumber: 739,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "Contacter"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                        lineNumber: 727,
+                                                        lineNumber: 740,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                lineNumber: 717,
+                                                lineNumber: 730,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 698,
+                                        lineNumber: 711,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, biz.id, true, {
                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                lineNumber: 631,
+                                lineNumber: 644,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                        lineNumber: 629,
+                        lineNumber: 642,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                lineNumber: 608,
+                lineNumber: 621,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             selectedBusiness && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1713,7 +1746,7 @@ const DiscoveryEngine = ()=>{
                         onClick: ()=>setSelectedBusiness(null)
                     }, void 0, false, {
                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                        lineNumber: 742,
+                        lineNumber: 755,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1732,17 +1765,17 @@ const DiscoveryEngine = ()=>{
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 759,
+                                            lineNumber: 772,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                        lineNumber: 754,
+                                        lineNumber: 767,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 753,
+                                    lineNumber: 766,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1757,14 +1790,14 @@ const DiscoveryEngine = ()=>{
                                                     className: "w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-700 ease-out brightness-90"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 767,
+                                                    lineNumber: 780,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 772,
+                                                    lineNumber: 785,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1777,7 +1810,7 @@ const DiscoveryEngine = ()=>{
                                                                     children: selectedBusiness.category
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 777,
+                                                                    lineNumber: 790,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1785,13 +1818,13 @@ const DiscoveryEngine = ()=>{
                                                                     children: selectedBusiness.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 780,
+                                                                    lineNumber: 793,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 776,
+                                                            lineNumber: 789,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1802,7 +1835,7 @@ const DiscoveryEngine = ()=>{
                                                                     children: "Community Score"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 786,
+                                                                    lineNumber: 799,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1815,31 +1848,31 @@ const DiscoveryEngine = ()=>{
                                                                             children: "/ 1000"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 787,
+                                                                            lineNumber: 800,
                                                                             columnNumber: 93
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 787,
+                                                                    lineNumber: 800,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 785,
+                                                            lineNumber: 798,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 775,
+                                                    lineNumber: 788,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 766,
+                                            lineNumber: 779,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1868,7 +1901,7 @@ const DiscoveryEngine = ()=>{
                                                                             }
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 799,
+                                                                            lineNumber: 812,
                                                                             columnNumber: 27
                                                                         }, ("TURBOPACK compile-time value", void 0)) : null,
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1876,13 +1909,13 @@ const DiscoveryEngine = ()=>{
                                                                             children: selectedBusiness.name.slice(0, 2)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 813,
+                                                                            lineNumber: 826,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 797,
+                                                                    lineNumber: 810,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1894,12 +1927,12 @@ const DiscoveryEngine = ()=>{
                                                                                 children: selectedBusiness.name
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                lineNumber: 819,
+                                                                                lineNumber: 832,
                                                                                 columnNumber: 27
                                                                             }, ("TURBOPACK compile-time value", void 0))
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 818,
+                                                                            lineNumber: 831,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1911,19 +1944,19 @@ const DiscoveryEngine = ()=>{
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 821,
+                                                                            lineNumber: 834,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 817,
+                                                                    lineNumber: 830,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 796,
+                                                            lineNumber: 809,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1933,14 +1966,14 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-4 h-4 fill-amber-400 text-amber-400"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 828,
+                                                                    lineNumber: 841,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                     children: selectedBusiness.rating.toFixed(1)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 829,
+                                                                    lineNumber: 842,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1952,19 +1985,19 @@ const DiscoveryEngine = ()=>{
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 830,
+                                                                    lineNumber: 843,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 827,
+                                                            lineNumber: 840,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 795,
+                                                    lineNumber: 808,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1975,7 +2008,7 @@ const DiscoveryEngine = ()=>{
                                                             children: "À Propos de l'Établissement"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 836,
+                                                            lineNumber: 849,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1983,13 +2016,13 @@ const DiscoveryEngine = ()=>{
                                                             children: selectedBusiness.description
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 837,
+                                                            lineNumber: 850,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 835,
+                                                    lineNumber: 848,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2002,7 +2035,7 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-4 h-4 text-[#D21034] flex-shrink-0 mt-0.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 845,
+                                                                    lineNumber: 858,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2012,7 +2045,7 @@ const DiscoveryEngine = ()=>{
                                                                             children: "Adresse physique :"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 847,
+                                                                            lineNumber: 860,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2024,19 +2057,19 @@ const DiscoveryEngine = ()=>{
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 848,
+                                                                            lineNumber: 861,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 846,
+                                                                    lineNumber: 859,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 844,
+                                                            lineNumber: 857,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2046,7 +2079,7 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 853,
+                                                                    lineNumber: 866,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2056,7 +2089,7 @@ const DiscoveryEngine = ()=>{
                                                                             children: "Horaires d'ouverture :"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 855,
+                                                                            lineNumber: 868,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2064,19 +2097,19 @@ const DiscoveryEngine = ()=>{
                                                                             children: selectedBusiness.openingHours
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 856,
+                                                                            lineNumber: 869,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 854,
+                                                                    lineNumber: 867,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 852,
+                                                            lineNumber: 865,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2086,7 +2119,7 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 861,
+                                                                    lineNumber: 874,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2096,7 +2129,7 @@ const DiscoveryEngine = ()=>{
                                                                             children: "Téléphone direct :"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 863,
+                                                                            lineNumber: 876,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2104,19 +2137,19 @@ const DiscoveryEngine = ()=>{
                                                                             children: selectedBusiness.phone
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 864,
+                                                                            lineNumber: 877,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 862,
+                                                                    lineNumber: 875,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 860,
+                                                            lineNumber: 873,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2126,7 +2159,7 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-4 h-4 text-[#00209F] flex-shrink-0 mt-0.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 869,
+                                                                    lineNumber: 882,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2136,7 +2169,7 @@ const DiscoveryEngine = ()=>{
                                                                             children: "Paiements acceptés :"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 871,
+                                                                            lineNumber: 884,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2144,25 +2177,25 @@ const DiscoveryEngine = ()=>{
                                                                             children: "MonCash • NatCash • Cash"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 872,
+                                                                            lineNumber: 885,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 870,
+                                                                    lineNumber: 883,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 868,
+                                                            lineNumber: 881,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 843,
+                                                    lineNumber: 856,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 selectedBusiness.topProducts.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2178,7 +2211,7 @@ const DiscoveryEngine = ()=>{
                                                                             className: "w-4 h-4 text-[#00209F]"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 882,
+                                                                            lineNumber: 895,
                                                                             columnNumber: 27
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         "Produits Disponibles en Rayon (",
@@ -2187,7 +2220,7 @@ const DiscoveryEngine = ()=>{
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 881,
+                                                                    lineNumber: 894,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2195,13 +2228,13 @@ const DiscoveryEngine = ()=>{
                                                                     children: "En stock immédiat"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 885,
+                                                                    lineNumber: 898,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 880,
+                                                            lineNumber: 893,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2218,7 +2251,7 @@ const DiscoveryEngine = ()=>{
                                                                                     className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                    lineNumber: 895,
+                                                                                    lineNumber: 908,
                                                                                     columnNumber: 31
                                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2226,13 +2259,13 @@ const DiscoveryEngine = ()=>{
                                                                                     children: p.brand
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                    lineNumber: 900,
+                                                                                    lineNumber: 913,
                                                                                     columnNumber: 31
                                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 894,
+                                                                            lineNumber: 907,
                                                                             columnNumber: 29
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2242,7 +2275,7 @@ const DiscoveryEngine = ()=>{
                                                                                     children: p.name
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                    lineNumber: 906,
+                                                                                    lineNumber: 919,
                                                                                     columnNumber: 31
                                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2253,7 +2286,7 @@ const DiscoveryEngine = ()=>{
                                                                                             children: formatMoney(p.price)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                            lineNumber: 910,
+                                                                                            lineNumber: 923,
                                                                                             columnNumber: 33
                                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2261,36 +2294,36 @@ const DiscoveryEngine = ()=>{
                                                                                             children: p.inStock ? '🟢 Dispo' : '🔴 Rupture'
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                            lineNumber: 913,
+                                                                                            lineNumber: 926,
                                                                                             columnNumber: 33
                                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                    lineNumber: 909,
+                                                                                    lineNumber: 922,
                                                                                     columnNumber: 31
                                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 905,
+                                                                            lineNumber: 918,
                                                                             columnNumber: 29
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, p.id, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 890,
+                                                                    lineNumber: 903,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 888,
+                                                            lineNumber: 901,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 879,
+                                                    lineNumber: 892,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 selectedBusiness.services.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2303,14 +2336,14 @@ const DiscoveryEngine = ()=>{
                                                                     className: "w-4 h-4 text-emerald-600"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 928,
+                                                                    lineNumber: 941,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 "Services Proposés"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 927,
+                                                            lineNumber: 940,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2325,7 +2358,7 @@ const DiscoveryEngine = ()=>{
                                                                                     children: s.name
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                    lineNumber: 936,
+                                                                                    lineNumber: 949,
                                                                                     columnNumber: 31
                                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2333,13 +2366,13 @@ const DiscoveryEngine = ()=>{
                                                                                     children: s.description
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                                    lineNumber: 937,
+                                                                                    lineNumber: 950,
                                                                                     columnNumber: 31
                                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 935,
+                                                                            lineNumber: 948,
                                                                             columnNumber: 29
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2350,36 +2383,36 @@ const DiscoveryEngine = ()=>{
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                            lineNumber: 939,
+                                                                            lineNumber: 952,
                                                                             columnNumber: 29
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, s.id, true, {
                                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                                    lineNumber: 934,
+                                                                    lineNumber: 947,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                            lineNumber: 932,
+                                                            lineNumber: 945,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 926,
+                                                    lineNumber: 939,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 793,
+                                            lineNumber: 806,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 764,
+                                    lineNumber: 777,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2395,20 +2428,20 @@ const DiscoveryEngine = ()=>{
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 958,
+                                                    lineNumber: 971,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "Commander sur WhatsApp"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 959,
+                                                    lineNumber: 972,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 952,
+                                            lineNumber: 965,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         selectedBusiness.website && selectedBusiness.website.trim() !== '' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2421,7 +2454,7 @@ const DiscoveryEngine = ()=>{
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 969,
+                                                    lineNumber: 982,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2429,42 +2462,42 @@ const DiscoveryEngine = ()=>{
                                                     children: "Visiter la boutique"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                                    lineNumber: 970,
+                                                    lineNumber: 983,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                            lineNumber: 963,
+                                            lineNumber: 976,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                                    lineNumber: 951,
+                                    lineNumber: 964,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                            lineNumber: 748,
+                            lineNumber: 761,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                        lineNumber: 747,
+                        lineNumber: 760,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-                lineNumber: 740,
+                lineNumber: 753,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/discovery/DiscoveryEngine.tsx",
-        lineNumber: 252,
+        lineNumber: 256,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

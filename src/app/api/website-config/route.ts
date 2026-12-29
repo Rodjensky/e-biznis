@@ -71,7 +71,7 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error('Error fetching website config:', error);
-    return NextResponse.json(initialWebsiteConfig, { status: 200 });
+    return NextResponse.json({ error: 'Chargement du site impossible' }, { status: 500 });
   }
 }
 

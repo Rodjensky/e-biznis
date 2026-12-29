@@ -72,10 +72,14 @@ export const DashboardOverview: React.FC = () => {
     const dayOrders = dashboardOrders.filter((order) => order.createdAt?.slice(0, 10) === dateKey);
     return {
       time: new Intl.DateTimeFormat('fr-FR', { weekday: 'short' }).format(date).replace('.', ''),
+      dateLabel: date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }),
       revenue: dayOrders.reduce((sum, order) => sum + (order.status !== 'cancelled' ? order.total : 0), 0),
       orders: dayOrders.filter((order) => order.status !== 'cancelled').length,
     };
   });
+  const weeklyTotal = chartData.reduce((sum, day) => sum + day[metricView], 0);
+  const hasActivity = chartData.some(day => day[metricView] !== 0);
+  const formatMetric = (value: number) => metricView === 'revenue' ? formatMoney(value) : String(value);
   const isFreshBusiness = dashboardOrders.length === 0;
 
   // KPIs
@@ -204,27 +208,29 @@ export const DashboardOverview: React.FC = () => {
       {/* Main Charts & Activity Area */}
       <div className="grid grid-cols-1 gap-6">
         {/* Sales Trends Chart */}
-        <div className="bg-white py-2 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100">
+        <section aria-label="Évolution des ventes" className="min-w-0 rounded-2xl bg-white p-4 sm:p-6 ring-1 ring-slate-200 shadow-sm space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900">Évolution des Ventes & Activité</h3>
-              <p className="text-xs text-slate-400">Données croisées en direct (Site Web + Caisse POS + Marketplace)</p>
+              <h3 className="font-bold text-base text-slate-900">Évolution des ventes</h3>
+              <p className="mt-1 text-xs text-slate-600">Site web · Caisse POS · Marketplace</p>
             </div>
 
             <div className="flex items-center gap-2">
               <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
                 <button
+                  aria-pressed={metricView === 'revenue'}
                   onClick={() => setMetricView('revenue')}
-                  className={`px-3 py-1 rounded-lg transition-colors ${
-                    metricView === 'revenue' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'
+                  className={`px-3 py-2 rounded-lg transition-colors ${
+                    metricView === 'revenue' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Chiffre d'Affaires
+                  Chiffre d’affaires
                 </button>
                 <button
+                  aria-pressed={metricView === 'orders'}
                   onClick={() => setMetricView('orders')}
-                  className={`px-3 py-1 rounded-lg transition-colors ${
-                    metricView === 'orders' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'
+                  className={`px-3 py-2 rounded-lg transition-colors ${
+                    metricView === 'orders' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   Commandes
@@ -233,35 +239,57 @@ export const DashboardOverview: React.FC = () => {
             </div>
           </div>
 
-          {/* Chart Container */}
-          <div className="h-64 w-full pt-4">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <strong aria-live="polite" className="text-2xl tracking-tight tabular-nums text-slate-900">{formatMetric(weeklyTotal)}</strong>
+            <span className="text-xs font-medium text-slate-600">7 derniers jours · {chartData[0].dateLabel} – {chartData[6].dateLabel}</span>
+          </div>
+          {!hasActivity ? (
+            <div className="rounded-xl bg-slate-50 px-3 py-5 text-center">
+              <p className="text-sm font-medium text-slate-700">
+                {metricView === 'revenue' ? 'Aucun chiffre d’affaires sur cette période' : 'Aucune commande sur cette période'}
+              </p>
+              <div className="mt-5 grid grid-cols-7 gap-2 text-xs text-slate-600">
+                {chartData.map(day => (
+                  <div key={day.time} className="space-y-2">
+                    <div className="h-1 rounded-full bg-slate-200" />
+                    <div>{day.time}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+          <div className="h-60 w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} barCategoryGap="35%">
                 <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#e8eef7" />
-                <XAxis dataKey="time" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
+                <XAxis dataKey="time" stroke="#475569" fontSize={11} tickMargin={8} tickLine={false} axisLine={false} />
                 <YAxis
-                  stroke="#94a3b8"
+                  stroke="#475569"
+                  allowDecimals={metricView === 'revenue'}
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
                   width={metricView === 'revenue' ? 86 : 48}
-                  tickFormatter={(value: number) => metricView === 'revenue' ? formatMoney(value) : String(value)}
+                  tickFormatter={formatMetric}
                 />
                 <Tooltip
-                  formatter={(val: any) => [metricView === 'revenue' ? formatMoney(val) : val, metricView === 'revenue' ? "Chiffre d'affaires" : 'Commandes']}
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff', fontSize: '11px' }}
+                  cursor={{ fill: '#eff6ff', radius: 8 }}
+                  labelFormatter={(label, items) => `${label} ${items[0]?.payload.dateLabel ?? ''}`}
+                  formatter={(val) => [formatMetric(Number(val)), metricView === 'revenue' ? 'Chiffre d’affaires' : 'Commandes']}
+                  contentStyle={{ backgroundColor: '#0f172a', border: 'none', borderRadius: 12, fontSize: 12, padding: '10px 14px' }}
+                  labelStyle={{ color: '#cbd5e1', textTransform: 'capitalize' }}
+                  itemStyle={{ color: '#fff', fontWeight: 600, paddingBottom: 0 }}
                 />
-                <Bar dataKey={metricView} radius={[5, 5, 0, 0]} maxBarSize={30}>
+                <Bar dataKey={metricView} radius={[6, 6, 0, 0]} maxBarSize={48}>
                   {chartData.map((entry, index) => (
-                    <Cell key={`sales-bar-${entry.time}-${index}`} fill={entry[metricView] > 0 ? '#5B7CFA' : '#dbe5ff'} />
+                    <Cell key={entry.time} fill={index === 6 ? '#1d4ed8' : '#6085ed'} />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-
-
-        </div>
+          )}
+        </section>
 
       </div>
     </div>

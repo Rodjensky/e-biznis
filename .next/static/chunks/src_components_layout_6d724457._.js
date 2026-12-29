@@ -1533,7 +1533,9 @@ const TopNav = ()=>{
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
                         onClick: ()=>{
+                            if (!window.confirm('Voulez-vous quitter l’espace de gestion et revenir au portail public ?')) return;
                             setAppMode('discovery');
                             setActiveTab('dashboard');
                         },
@@ -1544,7 +1546,7 @@ const TopNav = ()=>{
                                 className: "w-3.5 h-3.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/layout/TopNav.tsx",
-                                lineNumber: 398,
+                                lineNumber: 400,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1552,7 +1554,7 @@ const TopNav = ()=>{
                                 children: "Portail Public"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/layout/TopNav.tsx",
-                                lineNumber: 399,
+                                lineNumber: 401,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]

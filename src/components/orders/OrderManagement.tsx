@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import React, { useState } from 'react';
 import { useBusiness } from '../../context/BusinessContext';
 import { Order, OrderStatus } from '../../types';
@@ -22,6 +23,19 @@ import {
   DollarSign
 } from 'lucide-react';
 
+const statusLabels: Record<OrderStatus, string> = {
+  pending: 'En attente', confirmed: 'Confirmée', preparing: 'En préparation',
+  ready: 'Prête', shipped: 'En livraison', delivered: 'Livrée', cancelled: 'Annulée',
+};
+
+function statusLabel(order: Order, status = order.status) {
+  if (status === 'delivered') {
+    if (order.source === 'pos') return 'Vente terminée';
+    if (order.deliveryType === 'pickup') return 'Retirée';
+  }
+  return statusLabels[status];
+}
+
 export const OrderManagement: React.FC = () => {
   const { orders, updateOrderStatus, formatMoney, business } = useBusiness();
 
@@ -37,7 +51,7 @@ export const OrderManagement: React.FC = () => {
     { id: 'preparing', label: 'En préparation' },
     { id: 'ready', label: 'Prêtes' },
     { id: 'shipped', label: 'En livraison' },
-    { id: 'delivered', label: 'Livrées' },
+    { id: 'delivered', label: 'Terminées' },
     { id: 'cancelled', label: 'Annulées' },
   ];
 
@@ -146,7 +160,7 @@ export const OrderManagement: React.FC = () => {
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${badgeColor}`}>
-                        {order.status}
+                        {statusLabel(order)}
                       </span>
                     </td>
                     <td className="py-3 px-4 font-extrabold text-slate-900 dark:text-white">
@@ -172,21 +186,21 @@ export const OrderManagement: React.FC = () => {
       </div>
 
       {/* Order Detail Modal with Visual Timeline */}
-      {selectedOrder && (
+      {selectedOrder && !isInvoiceModalOpen && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
           onClick={() => setSelectedOrder(null)}
         >
           <div
             className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
                   Commande {selectedOrder.orderNumber}
                   <span className="text-xs px-2 py-0.5 rounded-full uppercase bg-blue-50 text-blue-600 font-semibold">
-                    {selectedOrder.status}
+                    {statusLabel(selectedOrder)}
                   </span>
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -211,49 +225,24 @@ export const OrderManagement: React.FC = () => {
               </div>
             </div>
 
-            {/* Visual Timeline Pipeline */}
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800 space-y-3">
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                Suivi du Cycle de Commande
-              </h4>
-
-              <div className="space-y-2">
-                {selectedOrder.timeline.map((step, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-xs">
-                    <div
-                      className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                        step.completed ? 'bg-emerald-500 text-white' : 'bg-slate-300 dark:bg-slate-700 text-slate-600'
-                      }`}
-                    >
-                      {step.completed ? '✓' : idx + 1}
-                    </div>
-                    <span className="font-semibold text-slate-900 dark:text-white flex-1">{step.step}</span>
-                    <span className="text-[11px] text-slate-400">{step.timestamp}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Status transition dropdown */}
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Modifier l'étape :</span>
+            {!(selectedOrder.source === 'pos' && ['delivered', 'cancelled'].includes(selectedOrder.status)) && (
+              <label className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                Statut de la commande
                 <select
                   value={selectedOrder.status}
-                  onChange={(e) => {
-                    updateOrderStatus(selectedOrder.id, e.target.value as OrderStatus);
-                    setSelectedOrder({ ...selectedOrder, status: e.target.value as OrderStatus });
+                  onChange={(event) => {
+                    const status = event.target.value as OrderStatus;
+                    updateOrderStatus(selectedOrder.id, status);
+                    setSelectedOrder({ ...selectedOrder, status });
                   }}
-                  className="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
                 >
-                  <option value="pending">En attente</option>
-                  <option value="confirmed">Confirmée</option>
-                  <option value="preparing">En préparation</option>
-                  <option value="ready">Prête</option>
-                  <option value="shipped">En livraison</option>
-                  <option value="delivered">Livrée</option>
-                  <option value="cancelled">Annulée</option>
+                  {(Object.keys(statusLabels) as OrderStatus[]).map(status => (
+                    <option key={status} value={status}>{statusLabel(selectedOrder, status)}</option>
+                  ))}
                 </select>
-              </div>
-            </div>
+              </label>
+            )}
 
             {/* Customer & Delivery Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -314,77 +303,71 @@ export const OrderManagement: React.FC = () => {
                 </div>
               )}
               <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-700 text-sm font-extrabold text-slate-900 dark:text-white">
-                <span className="inline-flex items-center gap-1.5"><PaymentMethodIcon method={selectedOrder.paymentMethod} className="h-4 w-4" /> Total payé ({paymentMethodLabel(selectedOrder.paymentMethod)})</span>
+                <span className="inline-flex items-center gap-1.5"><PaymentMethodIcon method={selectedOrder.paymentMethod} className="h-4 w-4" /> {selectedOrder.paymentStatus === 'paid' ? 'Total payé' : 'Total'} ({paymentMethodLabel(selectedOrder.paymentMethod)})</span>
                 <span className="text-rkhub-600">{formatMoney(selectedOrder.total)}</span>
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {/* Printable Invoice Modal */}
-      {isInvoiceModalOpen && selectedOrder && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in"
+      {isInvoiceModalOpen && selectedOrder && createPortal(
+        <div className="order-receipt-layer fixed inset-0 z-[160] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm"
           onClick={() => setIsInvoiceModalOpen(false)}
-        >
-          <div
-            className="w-full max-w-lg bg-white text-slate-900 rounded-2xl shadow-2xl p-8 space-y-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b pb-4">
-              <div>
-                <h2 className="font-extrabold text-xl tracking-tight text-rkhub-600">{business.name}</h2>
-                <p className="text-[11px] text-slate-500">{business.address}, {business.commune}</p>
-                <p className="text-[11px] text-slate-500">Tél: {business.phone} • {business.email}</p>
+          onKeyDown={event => { if (event.key === 'Escape') setIsInvoiceModalOpen(false); }}>
+          <div role="dialog" aria-modal="true" aria-labelledby="receipt-title"
+            className="flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl bg-white text-slate-950 shadow-2xl"
+            onClick={event => event.stopPropagation()}>
+            <article className="order-ticket printable-area overflow-y-auto px-6 py-5 text-xs leading-5 tabular-nums [overflow-wrap:anywhere]">
+              <header className="text-center">
+                {business.logo && <img src={business.logo} alt="" className="mx-auto mb-2 h-12 w-12 object-contain" />}
+                <h2 className="mb-1 text-xl font-extrabold tracking-tight">{business.name}</h2>
+                <p>{[business.address, business.commune].filter(Boolean).join(', ')}</p>
+                {business.phone && <p>Tél. {business.phone}</p>}
+                {business.email && <p>{business.email}</p>}
+                <h3 id="receipt-title" className="mt-4 font-bold uppercase tracking-widest">
+                  {selectedOrder.status === 'cancelled' ? 'Commande annulée' : selectedOrder.paymentStatus === 'paid' ? 'Reçu de paiement' : selectedOrder.paymentStatus === 'refunded' ? 'Remboursement' : 'Facture'}
+                </h3>
+              </header>
+              <div className="ticket-section">
+                <p className="flex justify-between gap-3">Commande <strong>{selectedOrder.orderNumber}</strong></p>
+                <p className="flex justify-between gap-3">Date <span>{new Date(selectedOrder.createdAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</span></p>
+                {selectedOrder.customerName && <p className="flex justify-between gap-3">Client <span className="text-right">{selectedOrder.customerName}</span></p>}
               </div>
-              <div className="text-right">
-                <span className="font-bold text-sm">FACTURE</span>
-                <p className="font-mono text-xs text-slate-600 font-bold">{selectedOrder.orderNumber}</p>
-                <p className="text-[10px] text-slate-400">{new Date(selectedOrder.createdAt).toLocaleDateString()}</p>
+              <div className="ticket-section">
+                <div className="mb-2 flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-600"><span>Article / Qté × P.U.</span><span>Montant</span></div>
+                <ul className="space-y-2">
+                  {selectedOrder.items.map((item, index) => (
+                    <li key={index} className="flex break-inside-avoid justify-between gap-3">
+                      <div><p className="font-semibold">{item.productName}</p>
+                        <p className="text-slate-600">{item.quantity} × {formatMoney(item.price)}</p>
+                      </div>
+                      <strong className="shrink-0">{formatMoney(item.quantity * item.price)}</strong>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-
-            <div className="text-xs space-y-1 bg-slate-50 p-3 rounded-xl">
-              <p className="font-bold text-slate-400 text-[10px] uppercase">Facturé à</p>
-              <p className="font-bold">{selectedOrder.customerName}</p>
-              <p className="text-slate-600">{selectedOrder.customerPhone}</p>
-            </div>
-
-            <div className="divide-y text-xs">
-              {selectedOrder.items.map((it, idx) => (
-                <div key={idx} className="py-2 flex justify-between">
-                  <div>
-                    <p className="font-semibold">{it.productName}</p>
-                    <p className="text-[10px] text-slate-400">Qté: {it.quantity} x {formatMoney(it.price)}</p>
-                  </div>
-                  <span className="font-bold">{formatMoney(it.price * it.quantity)}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t pt-3 space-y-1 text-xs font-semibold text-right">
-              <p>Total : <span className="font-bold text-sm text-rkhub-600">{formatMoney(selectedOrder.total)}</span></p>
-              <p className="inline-flex items-center gap-1.5 text-[10px] text-slate-400"><PaymentMethodIcon method={selectedOrder.paymentMethod} className="h-3.5 w-3.5" /> Payé via {paymentMethodLabel(selectedOrder.paymentMethod)} • RKHUB OS Haïti</p>
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2 border-t">
-              <button
-                onClick={() => setIsInvoiceModalOpen(false)}
-                className="px-3 py-1.5 rounded-lg border text-xs font-semibold text-slate-600"
-              >
-                Fermer
-              </button>
-              <button
-                onClick={handlePrint}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                Imprimer
+              <div className="ticket-section break-inside-avoid">
+                <p className="flex justify-between">Sous-total <span>{formatMoney(selectedOrder.subtotal)}</span></p>
+                {selectedOrder.discount > 0 && <p className="flex justify-between">Remise <span>−{formatMoney(selectedOrder.discount)}</span></p>}
+                {selectedOrder.tax > 0 && <p className="flex justify-between">Taxes <span>{formatMoney(selectedOrder.tax)}</span></p>}
+                {selectedOrder.deliveryFee > 0 && <p className="flex justify-between">Livraison <span>{formatMoney(selectedOrder.deliveryFee)}</span></p>}
+                <p className="my-2 flex justify-between gap-2 text-base font-extrabold">TOTAL <span>{formatMoney(selectedOrder.total)}</span></p>
+                <p className="flex justify-between gap-2">Paiement <span>{paymentMethodLabel(selectedOrder.paymentMethod)}</span></p>
+                <p className="flex justify-between">Statut <strong>{{ paid: 'Payé', pending: 'En attente', failed: 'Échec', refunded: 'Remboursé' }[selectedOrder.paymentStatus]}</strong></p>
+                <p className="ticket-section text-center font-medium">Merci de votre confiance !</p>
+              </div>
+            </article>
+            <div className="flex shrink-0 gap-3 bg-slate-50 p-4 text-xs font-semibold print:hidden">
+              <button autoFocus onClick={() => setIsInvoiceModalOpen(false)} className="rounded-lg border border-slate-300 bg-white px-4 py-2.5">Fermer</button>
+              <button onClick={handlePrint} className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 py-2.5 text-white">
+                <Printer className="h-4 w-4" /> Imprimer
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

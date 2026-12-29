@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useBusiness } from '../../context/BusinessContext';
 import { PaymentMethod } from '../../types';
 import { PaymentMethodIcon, paymentMethodLabel } from '../common/PaymentMethodIcon';
@@ -563,7 +564,7 @@ export const POSTerminal: React.FC = () => {
         </div>
       )}
 
-      {completedOrder && (
+      {completedOrder && createPortal(
         <section className="printable-area pos-receipt-print hidden" aria-label="Reçu de vente">
           <header className="pos-receipt-center">
             <h1>{business.name}</h1>
@@ -594,7 +595,8 @@ export const POSTerminal: React.FC = () => {
           <div className="pos-receipt-total pos-receipt-grand-total"><strong>Total payé</strong><strong>{formatMoney(completedOrder.total)}</strong></div>
           <div className="pos-receipt-rule" />
           <p className="pos-receipt-center">Merci de votre achat.</p>
-        </section>
+        </section>,
+        document.body
       )}
     </div>
   );

@@ -277,7 +277,7 @@ _s(StorefrontContactForm, "KPYrX9LquK4QzAleGVocmTfvvco=");
 _c1 = StorefrontContactForm;
 const StorefrontCanvas = (param)=>{
     let { business, config, page, products, viewport = 'desktop', editor = false, previewMode = false, publicBasePath, selectedSectionId, selectedFooter = false, onSelectSection, onSelectFooter, onSelectPage, onReorderFeaturedProducts, onUpdateSectionFields } = param;
-    var _config_theme, _config_theme1, _config_theme2, _business_whatsapp, _business_phone, _config_pages, _config_footer_socialLinks, _config_footer, _business_socialLinks, _config_footer_socialLinks1, _config_footer1, _business_socialLinks1, _config_footer_socialLinks2, _config_footer2, _business_socialLinks2, _config_footer_socialLinks3, _config_footer3, _business_socialLinks3, _config_footer_socialLinks4, _config_footer4, _business_socialLinks4, _config_theme3, _config_theme4, _config_header, _config_header1, _config_header2, _config_footer5, _config_footer6, _config_footer7;
+    var _config_theme, _config_theme1, _config_theme2, _business_whatsapp, _business_phone, _config_pages, _config_footer_socialLinks, _config_footer, _business_socialLinks, _config_footer_socialLinks1, _config_footer1, _business_socialLinks1, _config_footer_socialLinks2, _config_footer2, _business_socialLinks2, _config_footer_socialLinks3, _config_footer3, _business_socialLinks3, _config_footer_socialLinks4, _config_footer4, _business_socialLinks4, _config_theme3, _config_theme4, _config_header, _config_header1, _config_header2, _config_footer5, _config_footer6, _config_footer7, _selectedProduct_images;
     _s1();
     const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"])();
     const footerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
@@ -508,6 +508,54 @@ const StorefrontCanvas = (param)=>{
     const catalogHref = catalogPage ? "".concat(storefrontBase).concat(catalogPage.slug === '/' ? '' : catalogPage.slug) : "".concat(storefrontBase, "/boutique");
     const [cart, setCart] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [isCartOpen, setIsCartOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [selectedProduct, setSelectedProduct] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "StorefrontCanvas.useEffect": ()=>{
+            if (editor) return;
+            const handleProductClick = {
+                "StorefrontCanvas.useEffect.handleProductClick": (event)=>{
+                    const target = event.target;
+                    const card = target.closest('article');
+                    const image = card === null || card === void 0 ? void 0 : card.querySelector('img[alt]');
+                    if (!image) return;
+                    const product = products.find({
+                        "StorefrontCanvas.useEffect.handleProductClick.product": (item)=>item.name === image.alt
+                    }["StorefrontCanvas.useEffect.handleProductClick.product"]);
+                    if (product) setSelectedProduct(product);
+                }
+            }["StorefrontCanvas.useEffect.handleProductClick"];
+            document.addEventListener('click', handleProductClick);
+            return ({
+                "StorefrontCanvas.useEffect": ()=>document.removeEventListener('click', handleProductClick)
+            })["StorefrontCanvas.useEffect"];
+        }
+    }["StorefrontCanvas.useEffect"], [
+        editor,
+        previewMode,
+        products
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "StorefrontCanvas.useEffect": ()=>{
+            const urls = visibleSections.flatMap({
+                "StorefrontCanvas.useEffect.urls": (section)=>[
+                        section.imageUrl,
+                        ...section.images || []
+                    ]
+            }["StorefrontCanvas.useEffect.urls"]).concat(products.flatMap({
+                "StorefrontCanvas.useEffect.urls": (product)=>product.images || []
+            }["StorefrontCanvas.useEffect.urls"])).filter(Boolean);
+            urls.forEach({
+                "StorefrontCanvas.useEffect": (url)=>{
+                    const image = new Image();
+                    image.decoding = 'async';
+                    image.src = url;
+                }
+            }["StorefrontCanvas.useEffect"]);
+        }
+    }["StorefrontCanvas.useEffect"], [
+        visibleSections,
+        products
+    ]);
     const [isSubmittingOrder, setIsSubmittingOrder] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [orderConfirmation, setOrderConfirmation] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [checkout, setCheckout] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
@@ -628,7 +676,7 @@ const StorefrontCanvas = (param)=>{
                                 children: section.title || business.name
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 278,
+                                lineNumber: 301,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             section.subtitle && section.subtitleVisible !== false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -636,13 +684,13 @@ const StorefrontCanvas = (param)=>{
                                 children: section.subtitle
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 279,
+                                lineNumber: 302,
                                 columnNumber: 69
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 269,
+                        lineNumber: 292,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     whatsapp && section.buttonVisible !== false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -662,7 +710,7 @@ const StorefrontCanvas = (param)=>{
                         children: section.buttonText || 'Nous contacter'
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 281,
+                        lineNumber: 304,
                         columnNumber: 57
                     }, ("TURBOPACK compile-time value", void 0)),
                     carouselEnabled && heroImages.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -681,18 +729,18 @@ const StorefrontCanvas = (param)=>{
                                 className: "h-2.5 rounded-full transition-all ".concat(heroSlideIndex === index ? 'w-7 bg-white' : 'w-2.5 bg-white/60')
                             }, "".concat(section.id, "-slide-").concat(index), false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 296,
+                                lineNumber: 319,
                                 columnNumber: 206
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 296,
+                        lineNumber: 319,
                         columnNumber: 54
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, section.id, true, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 268,
+                lineNumber: 291,
                 columnNumber: 14
             }, ("TURBOPACK compile-time value", void 0));
         }
@@ -700,7 +748,7 @@ const StorefrontCanvas = (param)=>{
             var _section_responsiveSettings2;
             const productIds = section.productIds;
             const isAllProductsPage = isCatalogPage;
-            const featuredProducts = isAllProductsPage ? productIds ? productIds.map((id)=>products.find((product)=>product.id === id)).filter((product)=>Boolean(product)).slice(0, 20) : products.slice(0, 20) : productIds ? productIds.map((id)=>products.find((product)=>product.id === id)).filter((product)=>Boolean(product)).slice(0, 4) : products.slice(0, 4);
+            const featuredProducts = isAllProductsPage ? products : productIds ? productIds.map((id)=>products.find((product)=>product.id === id)).filter((product)=>Boolean(product)).slice(0, 4) : products.slice(0, 3);
             const viewportSettings = (_section_responsiveSettings2 = section.responsiveSettings) === null || _section_responsiveSettings2 === void 0 ? void 0 : _section_responsiveSettings2[viewport];
             var _viewportSettings_textPositionX1, _ref4;
             const textX = Math.min(100, Math.max(0, (_ref4 = (_viewportSettings_textPositionX1 = viewportSettings === null || viewportSettings === void 0 ? void 0 : viewportSettings.textPositionX) !== null && _viewportSettings_textPositionX1 !== void 0 ? _viewportSettings_textPositionX1 : section.textPositionX) !== null && _ref4 !== void 0 ? _ref4 : 0));
@@ -744,7 +792,7 @@ const StorefrontCanvas = (param)=>{
                                         children: section.title || 'Nos produits'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 320,
+                                        lineNumber: 341,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     section.subtitleVisible !== false && section.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -752,18 +800,18 @@ const StorefrontCanvas = (param)=>{
                                         children: section.subtitle
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 321,
+                                        lineNumber: 342,
                                         columnNumber: 73
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 319,
+                                lineNumber: 340,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 318,
+                            lineNumber: 339,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         featuredProducts.length ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -809,12 +857,12 @@ const StorefrontCanvas = (param)=>{
                                                 className: "h-48 w-full bg-slate-100 object-cover"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 324,
+                                                lineNumber: 345,
                                                 columnNumber: 1425
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 324,
+                                            lineNumber: 345,
                                             columnNumber: 1399
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -825,7 +873,7 @@ const StorefrontCanvas = (param)=>{
                                                     children: product.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 324,
+                                                    lineNumber: 345,
                                                     columnNumber: 1591
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -839,7 +887,7 @@ const StorefrontCanvas = (param)=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 324,
+                                                    lineNumber: 345,
                                                     columnNumber: 1668
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -854,32 +902,32 @@ const StorefrontCanvas = (param)=>{
                                                     children: "Ajouter au panier"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 324,
+                                                    lineNumber: 345,
                                                     columnNumber: 1779
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 324,
+                                            lineNumber: 345,
                                             columnNumber: 1570
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, product.id, true, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 324,
+                                    lineNumber: 345,
                                     columnNumber: 131
                                 }, ("TURBOPACK compile-time value", void 0));
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 324,
+                            lineNumber: 345,
                             columnNumber: 38
                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "mt-4 rounded-lg bg-slate-50 p-6 text-slate-500",
                             children: products.length ? 'Choisis les produits à afficher dans les options du bloc.' : 'Les produits publiés apparaîtront ici.'
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 324,
+                            lineNumber: 345,
                             columnNumber: 2074
                         }, ("TURBOPACK compile-time value", void 0)),
                         !isAllProductsPage && section.buttonVisible !== false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -904,23 +952,23 @@ const StorefrontCanvas = (param)=>{
                                 children: section.buttonText || 'Voir tous les produits'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 325,
+                                lineNumber: 346,
                                 columnNumber: 105
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 325,
+                            lineNumber: 346,
                             columnNumber: 69
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                    lineNumber: 317,
+                    lineNumber: 338,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, section.id, false, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 316,
+                lineNumber: 337,
                 columnNumber: 14
             }, ("TURBOPACK compile-time value", void 0));
         }
@@ -995,7 +1043,7 @@ const StorefrontCanvas = (param)=>{
                                     children: section.title
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 361,
+                                    lineNumber: 382,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 section.subtitle && section.subtitleVisible !== false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1003,18 +1051,18 @@ const StorefrontCanvas = (param)=>{
                                     children: section.subtitle
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 362,
+                                    lineNumber: 383,
                                     columnNumber: 71
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 360,
+                            lineNumber: 381,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 359,
+                        lineNumber: 380,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     isAbout && section.imageUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -1023,7 +1071,7 @@ const StorefrontCanvas = (param)=>{
                         className: "mb-6 max-h-96 w-full rounded-xl object-cover"
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 365,
+                        lineNumber: 386,
                         columnNumber: 41
                     }, ("TURBOPACK compile-time value", void 0)),
                     section.content && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1031,7 +1079,7 @@ const StorefrontCanvas = (param)=>{
                         children: section.content
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 366,
+                        lineNumber: 387,
                         columnNumber: 29
                     }, ("TURBOPACK compile-time value", void 0)),
                     section.type === 'services' && serviceItems.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1061,7 +1109,7 @@ const StorefrontCanvas = (param)=>{
                                                 children: item.title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 367,
+                                                lineNumber: 388,
                                                 columnNumber: 855
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             item.description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1069,28 +1117,28 @@ const StorefrontCanvas = (param)=>{
                                                 children: item.description
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 367,
+                                                lineNumber: 388,
                                                 columnNumber: 975
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, item.id || index, true, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 367,
+                                        lineNumber: 388,
                                         columnNumber: 701
                                     }, ("TURBOPACK compile-time value", void 0)))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 367,
+                                lineNumber: 388,
                                 columnNumber: 588
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 367,
+                            lineNumber: 388,
                             columnNumber: 152
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 367,
+                        lineNumber: 388,
                         columnNumber: 68
                     }, ("TURBOPACK compile-time value", void 0)),
                     section.type === 'stats' && statItems.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1107,7 +1155,7 @@ const StorefrontCanvas = (param)=>{
                                         children: item.value
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 368,
+                                        lineNumber: 389,
                                         columnNumber: 299
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1115,18 +1163,18 @@ const StorefrontCanvas = (param)=>{
                                         children: item.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 368,
+                                        lineNumber: 389,
                                         columnNumber: 464
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, item.id || index, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 368,
+                                lineNumber: 389,
                                 columnNumber: 165
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 368,
+                        lineNumber: 389,
                         columnNumber: 62
                     }, ("TURBOPACK compile-time value", void 0)),
                     section.type === 'testimonials' && testimonialItems.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1144,13 +1192,13 @@ const StorefrontCanvas = (param)=>{
                                                 children: '★'.repeat(5 - Math.min(5, Math.max(1, Number(item.rating) || 5)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 369,
+                                                lineNumber: 390,
                                                 columnNumber: 480
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 390,
                                         columnNumber: 316
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1162,7 +1210,7 @@ const StorefrontCanvas = (param)=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 390,
                                         columnNumber: 592
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1170,7 +1218,7 @@ const StorefrontCanvas = (param)=>{
                                         children: item.name
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 390,
                                         columnNumber: 695
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     item.role && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1178,18 +1226,18 @@ const StorefrontCanvas = (param)=>{
                                         children: item.role
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 390,
                                         columnNumber: 773
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, item.id || index, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 369,
+                                lineNumber: 390,
                                 columnNumber: 186
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 369,
+                        lineNumber: 390,
                         columnNumber: 76
                     }, ("TURBOPACK compile-time value", void 0)),
                     section.type === 'faq' && faqItems.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1202,7 +1250,7 @@ const StorefrontCanvas = (param)=>{
                                         children: item.question
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 370,
+                                        lineNumber: 391,
                                         columnNumber: 218
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1210,18 +1258,18 @@ const StorefrontCanvas = (param)=>{
                                         children: item.answer
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 370,
+                                        lineNumber: 391,
                                         columnNumber: 308
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, item.id || index, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 370,
+                                lineNumber: 391,
                                 columnNumber: 135
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 370,
+                        lineNumber: 391,
                         columnNumber: 59
                     }, ("TURBOPACK compile-time value", void 0)),
                     isGallery && images.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1232,12 +1280,12 @@ const StorefrontCanvas = (param)=>{
                                 className: "aspect-[4/3] w-full rounded-lg object-cover"
                             }, "".concat(image, "-").concat(index), false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 371,
+                                lineNumber: 392,
                                 columnNumber: 134
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 371,
+                        lineNumber: 392,
                         columnNumber: 44
                     }, ("TURBOPACK compile-time value", void 0)),
                     isContact && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1248,7 +1296,7 @@ const StorefrontCanvas = (param)=>{
                                 children: business.phone
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 372,
+                                lineNumber: 393,
                                 columnNumber: 110
                             }, ("TURBOPACK compile-time value", void 0)),
                             business.commune && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1258,7 +1306,7 @@ const StorefrontCanvas = (param)=>{
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 372,
+                                lineNumber: 393,
                                 columnNumber: 186
                             }, ("TURBOPACK compile-time value", void 0)),
                             whatsapp && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1270,13 +1318,13 @@ const StorefrontCanvas = (param)=>{
                                 children: "Écrire sur WhatsApp"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 372,
+                                lineNumber: 393,
                                 columnNumber: 286
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 372,
+                        lineNumber: 393,
                         columnNumber: 23
                     }, ("TURBOPACK compile-time value", void 0)),
                     isContact && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StorefrontContactForm, {
@@ -1288,7 +1336,7 @@ const StorefrontCanvas = (param)=>{
                         buttonRadius: buttonRadius
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 373,
+                        lineNumber: 394,
                         columnNumber: 23
                     }, ("TURBOPACK compile-time value", void 0)),
                     hasCTA && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1314,23 +1362,23 @@ const StorefrontCanvas = (param)=>{
                             children: section.buttonText || ctaLabels[section.type]
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 374,
+                            lineNumber: 395,
                             columnNumber: 56
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 374,
+                        lineNumber: 395,
                         columnNumber: 20
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 358,
+                lineNumber: 379,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         }, section.id, false, {
             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-            lineNumber: 357,
+            lineNumber: 378,
             columnNumber: 12
         }, ("TURBOPACK compile-time value", void 0));
     };
@@ -1342,7 +1390,7 @@ const StorefrontCanvas = (param)=>{
         },
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-                className: "relative z-10 flex min-h-16 w-full shrink-0 flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3 shadow-sm",
+                className: "".concat(editor ? 'relative' : 'sticky top-0', " z-40 flex min-h-16 w-full shrink-0 flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3 shadow-sm md:flex-nowrap"),
                 style: {
                     backgroundColor: '#ffffff'
                 },
@@ -1356,7 +1404,7 @@ const StorefrontCanvas = (param)=>{
                                 className: "h-9 w-9 rounded-lg object-cover"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 380,
+                                lineNumber: 401,
                                 columnNumber: 111
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1364,13 +1412,13 @@ const StorefrontCanvas = (param)=>{
                                 children: business.name
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 380,
+                                lineNumber: 401,
                                 columnNumber: 190
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 380,
+                        lineNumber: 401,
                         columnNumber: 7
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -1387,12 +1435,12 @@ const StorefrontCanvas = (param)=>{
                                 children: item.title
                             }, item.id, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 381,
+                                lineNumber: 402,
                                 columnNumber: 219
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 381,
+                        lineNumber: 402,
                         columnNumber: 7
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1407,7 +1455,7 @@ const StorefrontCanvas = (param)=>{
                                 children: business.phone
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 382,
+                                lineNumber: 403,
                                 columnNumber: 95
                             }, ("TURBOPACK compile-time value", void 0)),
                             ((_config_header2 = config.header) === null || _config_header2 === void 0 ? void 0 : _config_header2.showCart) !== false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1429,19 +1477,19 @@ const StorefrontCanvas = (param)=>{
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 382,
+                                lineNumber: 403,
                                 columnNumber: 265
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 382,
+                        lineNumber: 403,
                         columnNumber: 7
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 379,
+                lineNumber: 400,
                 columnNumber: 5
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -1450,12 +1498,12 @@ const StorefrontCanvas = (param)=>{
                     children: "Ajoutez des sections pour construire cette page."
                 }, void 0, false, {
                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                    lineNumber: 384,
+                    lineNumber: 405,
                     columnNumber: 74
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 384,
+                lineNumber: 405,
                 columnNumber: 5
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
@@ -1476,7 +1524,7 @@ const StorefrontCanvas = (param)=>{
                                         children: business.name
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 387,
+                                        lineNumber: 408,
                                         columnNumber: 36
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     ((_config_footer5 = config.footer) === null || _config_footer5 === void 0 ? void 0 : _config_footer5.aboutText) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1484,13 +1532,13 @@ const StorefrontCanvas = (param)=>{
                                         children: config.footer.aboutText
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 387,
+                                        lineNumber: 408,
                                         columnNumber: 124
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 387,
+                                lineNumber: 408,
                                 columnNumber: 9
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1501,7 +1549,7 @@ const StorefrontCanvas = (param)=>{
                                         children: "Contact"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 388,
+                                        lineNumber: 409,
                                         columnNumber: 36
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     business.phone && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1510,7 +1558,7 @@ const StorefrontCanvas = (param)=>{
                                         children: business.phone
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 388,
+                                        lineNumber: 409,
                                         columnNumber: 110
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     business.email && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1519,7 +1567,7 @@ const StorefrontCanvas = (param)=>{
                                         children: business.email
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 388,
+                                        lineNumber: 409,
                                         columnNumber: 223
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     (business.address || business.commune || business.department) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1530,13 +1578,13 @@ const StorefrontCanvas = (param)=>{
                                         ].filter(Boolean).join(', ')
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 388,
+                                        lineNumber: 409,
                                         columnNumber: 386
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 388,
+                                lineNumber: 409,
                                 columnNumber: 9
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1547,7 +1595,7 @@ const StorefrontCanvas = (param)=>{
                                         children: "Pages"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 389,
+                                        lineNumber: 410,
                                         columnNumber: 36
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -1564,18 +1612,18 @@ const StorefrontCanvas = (param)=>{
                                                 children: item.title
                                             }, item.id, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 389,
+                                                lineNumber: 410,
                                                 columnNumber: 169
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 389,
+                                        lineNumber: 410,
                                         columnNumber: 89
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 389,
+                                lineNumber: 410,
                                 columnNumber: 9
                             }, ("TURBOPACK compile-time value", void 0)),
                             ((_config_footer6 = config.footer) === null || _config_footer6 === void 0 ? void 0 : _config_footer6.showSocials) !== false && socialEntries.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1586,7 +1634,7 @@ const StorefrontCanvas = (param)=>{
                                         children: "Réseaux sociaux"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 390,
+                                        lineNumber: 411,
                                         columnNumber: 105
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1604,12 +1652,12 @@ const StorefrontCanvas = (param)=>{
                                                     network: key
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 390,
+                                                    lineNumber: 411,
                                                     columnNumber: 504
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, key, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 390,
+                                                lineNumber: 411,
                                                 columnNumber: 256
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 "aria-label": "".concat(label, " — lien à renseigner"),
@@ -1619,30 +1667,30 @@ const StorefrontCanvas = (param)=>{
                                                     network: key
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 390,
+                                                    lineNumber: 411,
                                                     columnNumber: 752
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, key, false, {
                                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                lineNumber: 390,
+                                                lineNumber: 411,
                                                 columnNumber: 539
                                             }, ("TURBOPACK compile-time value", void 0));
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                        lineNumber: 390,
+                                        lineNumber: 411,
                                         columnNumber: 168
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 390,
+                                lineNumber: 411,
                                 columnNumber: 78
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 386,
+                        lineNumber: 407,
                         columnNumber: 7
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1652,27 +1700,113 @@ const StorefrontCanvas = (param)=>{
                                 children: ((_config_footer7 = config.footer) === null || _config_footer7 === void 0 ? void 0 : _config_footer7.copyrightText) || '© ' + new Date().getFullYear() + ' ' + business.name
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 392,
+                                lineNumber: 413,
                                 columnNumber: 145
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: "Propulsé par ebiznis.ht"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                lineNumber: 392,
+                                lineNumber: 413,
                                 columnNumber: 245
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                        lineNumber: 392,
+                        lineNumber: 413,
                         columnNumber: 7
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 385,
+                lineNumber: 406,
                 columnNumber: 5
+            }, ("TURBOPACK compile-time value", void 0)),
+            !editor && selectedProduct && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4",
+                onMouseDown: (event)=>{
+                    if (event.target === event.currentTarget) setSelectedProduct(null);
+                },
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                    role: "dialog",
+                    "aria-modal": "true",
+                    className: "w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex justify-end",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                onClick: ()=>setSelectedProduct(null),
+                                className: "text-sm font-semibold text-slate-500",
+                                children: "Fermer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                                lineNumber: 415,
+                                columnNumber: 363
+                            }, ("TURBOPACK compile-time value", void 0))
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                            lineNumber: 415,
+                            columnNumber: 329
+                        }, ("TURBOPACK compile-time value", void 0)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                            src: ((_selectedProduct_images = selectedProduct.images) === null || _selectedProduct_images === void 0 ? void 0 : _selectedProduct_images[0]) || '/images/product-placeholder.png',
+                            alt: selectedProduct.name,
+                            className: "mx-auto h-72 w-full object-contain"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                            lineNumber: 415,
+                            columnNumber: 496
+                        }, ("TURBOPACK compile-time value", void 0)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                            className: "mt-3 text-xl font-bold text-slate-900",
+                            children: selectedProduct.name
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                            lineNumber: 415,
+                            columnNumber: 648
+                        }, ("TURBOPACK compile-time value", void 0)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "mt-1 text-lg font-bold",
+                            style: {
+                                color: primary
+                            },
+                            children: [
+                                "$",
+                                (selectedProduct.salePrice || selectedProduct.price).toFixed(2)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                            lineNumber: 415,
+                            columnNumber: 729
+                        }, ("TURBOPACK compile-time value", void 0)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: ()=>{
+                                addToCart(selectedProduct);
+                                setSelectedProduct(null);
+                            },
+                            className: "mt-4 w-full px-4 py-3 font-semibold text-white",
+                            style: {
+                                backgroundColor: primary,
+                                borderRadius: buttonRadius
+                            },
+                            children: "Ajouter au panier"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                            lineNumber: 415,
+                            columnNumber: 864
+                        }, ("TURBOPACK compile-time value", void 0))
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                    lineNumber: 415,
+                    columnNumber: 224
+                }, ("TURBOPACK compile-time value", void 0))
+            }, void 0, false, {
+                fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
+                lineNumber: 415,
+                columnNumber: 36
             }, ("TURBOPACK compile-time value", void 0)),
             !editor && isCartOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4",
@@ -1694,7 +1828,7 @@ const StorefrontCanvas = (param)=>{
                                     children: "Votre panier"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 396,
+                                    lineNumber: 418,
                                     columnNumber: 91
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1704,13 +1838,13 @@ const StorefrontCanvas = (param)=>{
                                     children: "Fermer"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 396,
+                                    lineNumber: 418,
                                     columnNumber: 164
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 396,
+                            lineNumber: 418,
                             columnNumber: 9
                         }, ("TURBOPACK compile-time value", void 0)),
                         orderConfirmation ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1721,7 +1855,7 @@ const StorefrontCanvas = (param)=>{
                                     children: orderConfirmation.startsWith('EB-') || orderConfirmation === 'Commande enregistrée' ? 'Commande reçue' : 'Commande non confirmée'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 397,
+                                    lineNumber: 419,
                                     columnNumber: 64
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1729,7 +1863,7 @@ const StorefrontCanvas = (param)=>{
                                     children: orderConfirmation
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 397,
+                                    lineNumber: 419,
                                     columnNumber: 247
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1746,20 +1880,20 @@ const StorefrontCanvas = (param)=>{
                                     children: "Continuer les achats"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 397,
+                                    lineNumber: 419,
                                     columnNumber: 305
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 397,
+                            lineNumber: 419,
                             columnNumber: 30
                         }, ("TURBOPACK compile-time value", void 0)) : cart.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "py-8 text-center text-slate-500",
                             children: "Votre panier est vide."
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 397,
+                            lineNumber: 419,
                             columnNumber: 572
                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                             onSubmit: submitOrder,
@@ -1779,7 +1913,7 @@ const StorefrontCanvas = (param)=>{
                                                     className: "h-14 w-14 rounded-lg object-cover"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 398,
+                                                    lineNumber: 420,
                                                     columnNumber: 164
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1790,7 +1924,7 @@ const StorefrontCanvas = (param)=>{
                                                             children: product.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                            lineNumber: 398,
+                                                            lineNumber: 420,
                                                             columnNumber: 319
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1801,13 +1935,13 @@ const StorefrontCanvas = (param)=>{
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                            lineNumber: 398,
+                                                            lineNumber: 420,
                                                             columnNumber: 375
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 398,
+                                                    lineNumber: 420,
                                                     columnNumber: 287
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1825,7 +1959,7 @@ const StorefrontCanvas = (param)=>{
                                                     children: "−"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 398,
+                                                    lineNumber: 420,
                                                     columnNumber: 486
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1833,7 +1967,7 @@ const StorefrontCanvas = (param)=>{
                                                     children: quantity
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 398,
+                                                    lineNumber: 420,
                                                     columnNumber: 786
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1844,19 +1978,19 @@ const StorefrontCanvas = (param)=>{
                                                     children: "+"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 398,
+                                                    lineNumber: 420,
                                                     columnNumber: 845
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, product.id, true, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 398,
+                                            lineNumber: 420,
                                             columnNumber: 75
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 398,
+                                    lineNumber: 420,
                                     columnNumber: 11
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1866,7 +2000,7 @@ const StorefrontCanvas = (param)=>{
                                             children: "Total"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 399,
+                                            lineNumber: 421,
                                             columnNumber: 90
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1877,13 +2011,13 @@ const StorefrontCanvas = (param)=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 399,
+                                            lineNumber: 421,
                                             columnNumber: 108
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 399,
+                                    lineNumber: 421,
                                     columnNumber: 11
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1921,19 +2055,19 @@ const StorefrontCanvas = (param)=>{
                                                     className: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 400,
+                                                    lineNumber: 422,
                                                     columnNumber: 270
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, key, true, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 400,
+                                            lineNumber: 422,
                                             columnNumber: 199
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 400,
+                                    lineNumber: 422,
                                     columnNumber: 11
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("fieldset", {
@@ -1943,7 +2077,7 @@ const StorefrontCanvas = (param)=>{
                                             children: "Paiement"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 401,
+                                            lineNumber: 423,
                                             columnNumber: 74
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1965,31 +2099,31 @@ const StorefrontCanvas = (param)=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                            lineNumber: 401,
+                                                            lineNumber: 423,
                                                             columnNumber: 561
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: method === 'cash' ? 'À la livraison' : (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["paymentMethodLabel"])(method)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                            lineNumber: 401,
+                                                            lineNumber: 423,
                                                             columnNumber: 618
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, method, true, {
                                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                                    lineNumber: 401,
+                                                    lineNumber: 423,
                                                     columnNumber: 203
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                            lineNumber: 401,
+                                            lineNumber: 423,
                                             columnNumber: 99
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 401,
+                                    lineNumber: 423,
                                     columnNumber: 11
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2003,34 +2137,34 @@ const StorefrontCanvas = (param)=>{
                                     children: isSubmittingOrder ? 'Envoi de la commande…' : 'Confirmer la commande'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                                    lineNumber: 402,
+                                    lineNumber: 424,
                                     columnNumber: 11
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                            lineNumber: 397,
+                            lineNumber: 419,
                             columnNumber: 648
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                    lineNumber: 395,
+                    lineNumber: 417,
                     columnNumber: 7
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-                lineNumber: 394,
+                lineNumber: 416,
                 columnNumber: 31
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/website-builder/StorefrontCanvas.tsx",
-        lineNumber: 378,
+        lineNumber: 399,
         columnNumber: 10
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s1(StorefrontCanvas, "4f3FXvWWq9CfKNNr1viPyNyGrj8=", false, function() {
+_s1(StorefrontCanvas, "qRPvKmWpwO6L3Z3xe/CYF3RHVxs=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"]
     ];
@@ -2078,7 +2212,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$canvas$2d$confetti$2f$dist$2f$confetti$2e$module$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/canvas-confetti/dist/confetti.module.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$website$2d$builder$2f$StorefrontCanvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/website-builder/StorefrontCanvas.tsx [app-client] (ecmascript)");
 ;
-var _s = __turbopack_context__.k.signature();
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
 'use client';
 ;
 ;
@@ -2366,9 +2500,53 @@ const CURATED_GALLERY_IMAGES = [
     }
 ];
 const WebsiteBuilder = ()=>{
-    var _selectedSection_customSettings, _selectedSection_customSettings1, _selectedSection_customSettings2, _selectedSection_customSettings3, _selectedSection_customSettings4, _selectedSection_customSettings5, _websiteConfig_footer, _websiteConfig_footer1, _websiteConfig_footer2;
     _s();
-    const { business, products, addProduct, updateProduct, currency, exchangeRate, websiteConfig, updateWebsiteConfig, undoWebsiteChange, redoWebsiteChange, updateWebsiteSections, publishWebsite, setActiveTab, formatMoney } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
+    const { websiteStatus, retryWebsiteLoad, business } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
+    if (websiteStatus === 'loading') return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+        role: "status",
+        className: "p-6",
+        children: "Chargement de votre site…"
+    }, void 0, false, {
+        fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
+        lineNumber: 203,
+        columnNumber: 43
+    }, ("TURBOPACK compile-time value", void 0));
+    if (websiteStatus === 'error') return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        role: "alert",
+        className: "p-6",
+        children: [
+            "Impossible de charger la mise en page enregistrée.",
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                className: "ml-3 underline",
+                onClick: retryWebsiteLoad,
+                children: "Réessayer"
+            }, void 0, false, {
+                fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
+                lineNumber: 207,
+                columnNumber: 7
+            }, ("TURBOPACK compile-time value", void 0))
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
+        lineNumber: 205,
+        columnNumber: 5
+    }, ("TURBOPACK compile-time value", void 0));
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(WebsiteEditor, {}, business.id, false, {
+        fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
+        lineNumber: 210,
+        columnNumber: 10
+    }, ("TURBOPACK compile-time value", void 0));
+};
+_s(WebsiteBuilder, "29DNkrfWGzfC7dAdrScayAwgPdE=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"]
+    ];
+});
+_c = WebsiteBuilder;
+const WebsiteEditor = ()=>{
+    var _selectedSection_customSettings, _selectedSection_customSettings1, _selectedSection_customSettings2, _selectedSection_customSettings3, _selectedSection_customSettings4, _selectedSection_customSettings5, _websiteConfig_footer, _websiteConfig_footer1, _websiteConfig_footer2;
+    _s1();
+    const { business, products, addProduct, updateProduct, currency, exchangeRate, websiteConfig, updateWebsiteConfig, undoWebsiteChange, redoWebsiteChange, updateWebsiteSections, publishWebsite, setActiveTab, formatMoney, addNotification } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
     const [viewport, setViewport] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('desktop');
     const [isBlocksPanelOpen, setIsBlocksPanelOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isSettingsPanelOpen, setIsSettingsPanelOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -2525,45 +2703,45 @@ const WebsiteBuilder = ()=>{
     const activeSections = isHomePage ? pageSections.filter((section)=>!(section.id === 'sec_contact' && section.type === 'contact')) : pageSections;
     const selectedSection = isFooterSelected ? undefined : activeSections.find((s)=>s.id === selectedSectionId) || activeSections[0];
     const isProductPage = /boutique|catalogue|produits|shop/i.test("".concat(currentPage.title, " ").concat(currentPage.slug));
-    const featuredProductLimit = isProductPage ? 20 : 3;
+    const featuredProductLimit = isProductPage ? 20 : 4;
     var _selectedSection_productIds;
-    const selectedFeaturedProductIds = (selectedSection === null || selectedSection === void 0 ? void 0 : selectedSection.type) === 'featured_products' ? (_selectedSection_productIds = selectedSection.productIds) !== null && _selectedSection_productIds !== void 0 ? _selectedSection_productIds : products.slice(0, featuredProductLimit).map((product)=>product.id) : [];
+    const selectedFeaturedProductIds = (selectedSection === null || selectedSection === void 0 ? void 0 : selectedSection.type) === 'featured_products' ? (_selectedSection_productIds = selectedSection.productIds) !== null && _selectedSection_productIds !== void 0 ? _selectedSection_productIds : products.slice(0, isProductPage ? featuredProductLimit : 3).map((product)=>product.id) : [];
     const featuredProductLimitReached = selectedFeaturedProductIds.length >= featuredProductLimit;
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "WebsiteBuilder.useEffect": ()=>{
+        "WebsiteEditor.useEffect": ()=>{
             var _websiteConfig_pages;
             const homePage = (_websiteConfig_pages = websiteConfig.pages) === null || _websiteConfig_pages === void 0 ? void 0 : _websiteConfig_pages.find({
-                "WebsiteBuilder.useEffect": (page)=>page.id === 'home' || page.slug === '/'
-            }["WebsiteBuilder.useEffect"]);
+                "WebsiteEditor.useEffect": (page)=>page.id === 'home' || page.slug === '/'
+            }["WebsiteEditor.useEffect"]);
             const legacyHomeSections = (homePage === null || homePage === void 0 ? void 0 : homePage.sections) || websiteConfig.sections;
             if (!legacyHomeSections.some({
-                "WebsiteBuilder.useEffect": (section)=>section.id === 'sec_contact' && section.type === 'contact'
-            }["WebsiteBuilder.useEffect"])) return;
+                "WebsiteEditor.useEffect": (section)=>section.id === 'sec_contact' && section.type === 'contact'
+            }["WebsiteEditor.useEffect"])) return;
             const cleanSections = {
-                "WebsiteBuilder.useEffect.cleanSections": (sections)=>sections.filter({
-                        "WebsiteBuilder.useEffect.cleanSections": (section)=>!(section.id === 'sec_contact' && section.type === 'contact')
-                    }["WebsiteBuilder.useEffect.cleanSections"])
-            }["WebsiteBuilder.useEffect.cleanSections"];
+                "WebsiteEditor.useEffect.cleanSections": (sections)=>sections.filter({
+                        "WebsiteEditor.useEffect.cleanSections": (section)=>!(section.id === 'sec_contact' && section.type === 'contact')
+                    }["WebsiteEditor.useEffect.cleanSections"])
+            }["WebsiteEditor.useEffect.cleanSections"];
             updateWebsiteConfig({
                 sections: cleanSections(websiteConfig.sections),
                 ...websiteConfig.pages ? {
                     pages: websiteConfig.pages.map({
-                        "WebsiteBuilder.useEffect": (page)=>page.id === (homePage === null || homePage === void 0 ? void 0 : homePage.id) ? {
+                        "WebsiteEditor.useEffect": (page)=>page.id === (homePage === null || homePage === void 0 ? void 0 : homePage.id) ? {
                                 ...page,
                                 sections: cleanSections(page.sections)
                             } : page
-                    }["WebsiteBuilder.useEffect"])
+                    }["WebsiteEditor.useEffect"])
                 } : {}
             });
         }
-    }["WebsiteBuilder.useEffect"], [
+    }["WebsiteEditor.useEffect"], [
         websiteConfig,
         updateWebsiteConfig
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "WebsiteBuilder.useEffect": ()=>{
+        "WebsiteEditor.useEffect": ()=>{
             const handleEditorUndoRedo = {
-                "WebsiteBuilder.useEffect.handleEditorUndoRedo": (event)=>{
+                "WebsiteEditor.useEffect.handleEditorUndoRedo": (event)=>{
                     if (!(event.ctrlKey || event.metaKey)) return;
                     const key = event.key.toLowerCase();
                     const isUndo = key === 'z' && !event.shiftKey;
@@ -2576,13 +2754,13 @@ const WebsiteBuilder = ()=>{
                     if (isUndo) undoWebsiteChange();
                     else redoWebsiteChange();
                 }
-            }["WebsiteBuilder.useEffect.handleEditorUndoRedo"];
+            }["WebsiteEditor.useEffect.handleEditorUndoRedo"];
             window.addEventListener('keydown', handleEditorUndoRedo);
             return ({
-                "WebsiteBuilder.useEffect": ()=>window.removeEventListener('keydown', handleEditorUndoRedo)
-            })["WebsiteBuilder.useEffect"];
+                "WebsiteEditor.useEffect": ()=>window.removeEventListener('keydown', handleEditorUndoRedo)
+            })["WebsiteEditor.useEffect"];
         }
-    }["WebsiteBuilder.useEffect"], [
+    }["WebsiteEditor.useEffect"], [
         undoWebsiteChange,
         redoWebsiteChange
     ]);
@@ -2950,7 +3128,7 @@ const WebsiteBuilder = ()=>{
         event.preventDefault();
         if (!selectedSection || selectedSection.type !== 'featured_products' || !newFeaturedProductImage) return;
         var _selectedSection_productIds;
-        const selectedProductIds = (_selectedSection_productIds = selectedSection.productIds) !== null && _selectedSection_productIds !== void 0 ? _selectedSection_productIds : products.slice(0, featuredProductLimit).map((product)=>product.id);
+        const selectedProductIds = (_selectedSection_productIds = selectedSection.productIds) !== null && _selectedSection_productIds !== void 0 ? _selectedSection_productIds : products.slice(-featuredProductLimit).map((product)=>product.id);
         if (selectedProductIds.length >= featuredProductLimit) return;
         const priceMatch = newFeaturedProductPrice.trim().match(/^([\d\s.,]+)\s*(HTG|GDS?|GOURDES?|USD|\$)?$/i);
         if (!newFeaturedProductName.trim() || !priceMatch) return;
@@ -3313,6 +3491,8 @@ const WebsiteBuilder = ()=>{
         'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&fit=crop',
         'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&fit=crop'
     ];
+    const canvasWidth = viewport === 'desktop' ? 'w-[1440px]' : viewport === 'tablet' ? 'w-[768px]' : 'w-[390px]';
+    const canvasFrame = "mx-auto shrink-0 bg-white border border-slate-200 min-h-screen ".concat(canvasWidth);
     if (isPublicPreview) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "fixed inset-0 z-[110] flex flex-col bg-white",
@@ -3325,7 +3505,7 @@ const WebsiteBuilder = ()=>{
                             children: "Aperçu public"
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 868,
+                            lineNumber: 884,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3335,45 +3515,53 @@ const WebsiteBuilder = ()=>{
                             children: "Retour au constructeur"
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 869,
+                            lineNumber: 885,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 867,
+                    lineNumber: 883,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
-                    className: "min-h-0 flex-1 overflow-y-auto bg-white",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$website$2d$builder$2f$StorefrontCanvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StorefrontCanvas"], {
-                        business: business,
-                        config: {
-                            ...websiteConfig,
-                            pages: currentPages
-                        },
-                        page: {
-                            ...currentPage,
-                            sections: activeSections
-                        },
-                        products: products,
-                        previewMode: true,
-                        publicBasePath: localStoreUrl,
-                        onSelectPage: handleSelectPage
+                    className: "min-h-0 flex-1 overflow-auto bg-white",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "w-full min-h-screen bg-white",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$website$2d$builder$2f$StorefrontCanvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StorefrontCanvas"], {
+                            business: business,
+                            config: {
+                                ...websiteConfig,
+                                pages: currentPages
+                            },
+                            page: {
+                                ...currentPage,
+                                sections: activeSections
+                            },
+                            products: products,
+                            viewport: viewport,
+                            previewMode: false,
+                            publicBasePath: localStoreUrl,
+                            onSelectPage: handleSelectPage
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
+                            lineNumber: 895,
+                            columnNumber: 13
+                        }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 878,
+                        lineNumber: 894,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 877,
+                    lineNumber: 893,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-            lineNumber: 866,
+            lineNumber: 882,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     }
@@ -3393,7 +3581,7 @@ const WebsiteBuilder = ()=>{
                                     children: "Constructeur de site"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 898,
+                                    lineNumber: 917,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3407,23 +3595,23 @@ const WebsiteBuilder = ()=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 902,
+                                        lineNumber: 921,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 901,
+                                    lineNumber: 920,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 897,
+                            lineNumber: 916,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 896,
+                        lineNumber: 915,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3436,7 +3624,7 @@ const WebsiteBuilder = ()=>{
                                 children: "Ordinateur"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 909,
+                                lineNumber: 928,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3446,7 +3634,7 @@ const WebsiteBuilder = ()=>{
                                 children: "Tablette"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 918,
+                                lineNumber: 937,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3456,13 +3644,13 @@ const WebsiteBuilder = ()=>{
                                 children: "Mobile"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 927,
+                                lineNumber: 946,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 908,
+                        lineNumber: 927,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3477,20 +3665,20 @@ const WebsiteBuilder = ()=>{
                                         className: "h-3.5 w-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 948,
+                                        lineNumber: 967,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: "Aperçu public"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 949,
+                                        lineNumber: 968,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 943,
+                                lineNumber: 962,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3500,7 +3688,7 @@ const WebsiteBuilder = ()=>{
                                 children: isFocusMode ? 'Quitter le plein écran' : 'Plein écran'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 952,
+                                lineNumber: 971,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3511,24 +3699,24 @@ const WebsiteBuilder = ()=>{
                                     children: isPublishing ? 'Publication…' : websiteConfig.published ? 'Enregistrer et publier' : 'Publier'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 966,
+                                    lineNumber: 985,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 961,
+                                lineNumber: 980,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 941,
+                        lineNumber: 960,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 895,
+                lineNumber: 914,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3543,14 +3731,14 @@ const WebsiteBuilder = ()=>{
                                     className: "w-3.5 h-3.5 text-amber-400"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 975,
+                                    lineNumber: 994,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 " Pages :"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 974,
+                            lineNumber: 993,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         currentPages.map((page)=>{
@@ -3563,7 +3751,7 @@ const WebsiteBuilder = ()=>{
                                         children: page.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 990,
+                                        lineNumber: 1009,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     currentPages.length > 1 && page.id !== 'home' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3577,18 +3765,18 @@ const WebsiteBuilder = ()=>{
                                             className: "w-3 h-3"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1000,
+                                            lineNumber: 1019,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 992,
+                                        lineNumber: 1011,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, page.id, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 981,
+                                lineNumber: 1000,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0));
                         }),
@@ -3600,31 +3788,31 @@ const WebsiteBuilder = ()=>{
                                     className: "w-3 h-3 text-amber-400"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1011,
+                                    lineNumber: 1030,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     children: "Nouvelle page"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1012,
+                                    lineNumber: 1031,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1007,
+                            lineNumber: 1026,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 973,
+                    lineNumber: 992,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 972,
+                lineNumber: 991,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3650,13 +3838,13 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1026,
+                                                        lineNumber: 1045,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1025,
+                                                lineNumber: 1044,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3669,7 +3857,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Ajouter un bloc"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1029,
+                                                        lineNumber: 1048,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3679,19 +3867,19 @@ const WebsiteBuilder = ()=>{
                                                         children: "Masquer"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1036,
+                                                        lineNumber: 1055,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1028,
+                                                lineNumber: 1047,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1024,
+                                        lineNumber: 1043,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3711,7 +3899,7 @@ const WebsiteBuilder = ()=>{
                                                                     children: idx + 1
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1054,
+                                                                    lineNumber: 1073,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3719,7 +3907,7 @@ const WebsiteBuilder = ()=>{
                                                                     children: sec.title || sec.type
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1055,
+                                                                    lineNumber: 1074,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3735,18 +3923,18 @@ const WebsiteBuilder = ()=>{
                                                                         className: "h-3.5 w-3.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1063,
+                                                                        lineNumber: 1082,
                                                                         columnNumber: 25
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1056,
+                                                                    lineNumber: 1075,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1053,
+                                                            lineNumber: 1072,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3762,12 +3950,12 @@ const WebsiteBuilder = ()=>{
                                                                         className: "w-3 h-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1074,
+                                                                        lineNumber: 1093,
                                                                         columnNumber: 25
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1068,
+                                                                    lineNumber: 1087,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3779,12 +3967,12 @@ const WebsiteBuilder = ()=>{
                                                                         className: "w-3 h-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1082,
+                                                                        lineNumber: 1101,
                                                                         columnNumber: 25
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1076,
+                                                                    lineNumber: 1095,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3795,24 +3983,24 @@ const WebsiteBuilder = ()=>{
                                                                         className: "w-3 h-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1089,
+                                                                        lineNumber: 1108,
                                                                         columnNumber: 25
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1084,
+                                                                    lineNumber: 1103,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1067,
+                                                            lineNumber: 1086,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, sec.id, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1044,
+                                                    lineNumber: 1063,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0));
                                             }),
@@ -3826,7 +4014,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "↓"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1096,
+                                                        lineNumber: 1115,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3834,7 +4022,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Footer du site"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1097,
+                                                        lineNumber: 1116,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3842,25 +4030,25 @@ const WebsiteBuilder = ()=>{
                                                         children: "Toutes les pages"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1098,
+                                                        lineNumber: 1117,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1095,
+                                                lineNumber: 1114,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1040,
+                                        lineNumber: 1059,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1023,
+                                lineNumber: 1042,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3873,25 +4061,25 @@ const WebsiteBuilder = ()=>{
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1108,
+                                            lineNumber: 1127,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         "Insérer un nouveau bloc"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1104,
+                                    lineNumber: 1123,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1103,
+                                lineNumber: 1122,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 1022,
+                        lineNumber: 1041,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
                         className: "w-12 shrink-0 border-r border-slate-200 bg-white flex items-start justify-center py-3",
@@ -3902,18 +4090,18 @@ const WebsiteBuilder = ()=>{
                             children: "Afficher les blocs"
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1113,
+                            lineNumber: 1132,
                             columnNumber: 118
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 1113,
+                        lineNumber: 1132,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex-1 min-w-0 bg-slate-100 p-4 md:p-6 overflow-auto flex items-start justify-start",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "mx-auto shrink-0 bg-white shadow-xl border border-slate-200 min-h-screen ".concat(viewport === 'desktop' ? 'w-[1440px]' : viewport === 'tablet' ? 'w-[768px]' : 'w-[390px]'),
+                            className: "".concat(canvasFrame, " shadow-xl"),
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$website$2d$builder$2f$StorefrontCanvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StorefrontCanvas"], {
                                 business: business,
                                 config: {
@@ -3936,17 +4124,17 @@ const WebsiteBuilder = ()=>{
                                 onUpdateSectionFields: handleUpdateSectionFields
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1118,
+                                lineNumber: 1137,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1117,
+                            lineNumber: 1136,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 1116,
+                        lineNumber: 1135,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     isSettingsPanelOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3961,12 +4149,12 @@ const WebsiteBuilder = ()=>{
                                     children: "Masquer"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1138,
+                                    lineNumber: 1157,
                                     columnNumber: 45
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1138,
+                                lineNumber: 1157,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3978,7 +4166,7 @@ const WebsiteBuilder = ()=>{
                                         children: "Bloc Actif"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1141,
+                                        lineNumber: 1160,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3987,13 +4175,13 @@ const WebsiteBuilder = ()=>{
                                         children: "Style & Thème"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1149,
+                                        lineNumber: 1168,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1140,
+                                lineNumber: 1159,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             activeTabPanel === 'sections' && selectedSection && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4009,18 +4197,18 @@ const WebsiteBuilder = ()=>{
                                                     children: selectedSection.type.toUpperCase()
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1164,
+                                                    lineNumber: 1183,
                                                     columnNumber: 37
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1163,
+                                            lineNumber: 1182,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1162,
+                                        lineNumber: 1181,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4030,23 +4218,23 @@ const WebsiteBuilder = ()=>{
                                                 children: "Titre principal"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1170,
+                                                lineNumber: 1189,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                 type: "text",
                                                 value: selectedSection.title,
                                                 onChange: (e)=>updateSelectedSectionField('title', e.target.value),
-                                                className: "w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:border-amber-500 outline-none"
+                                                className: "website-font-selector w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-normal focus:border-amber-500 outline-none"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1171,
+                                                lineNumber: 1190,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1169,
+                                        lineNumber: 1188,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4059,7 +4247,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Sous-titre / Paragraphe"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1181,
+                                                        lineNumber: 1200,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4072,18 +4260,18 @@ const WebsiteBuilder = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1189,
+                                                            lineNumber: 1208,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1182,
+                                                        lineNumber: 1201,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1180,
+                                                lineNumber: 1199,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -4093,13 +4281,13 @@ const WebsiteBuilder = ()=>{
                                                 className: "w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:border-amber-500 outline-none resize-none"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1192,
+                                                lineNumber: 1211,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1179,
+                                        lineNumber: 1198,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4110,7 +4298,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Alignement du texte"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1201,
+                                                lineNumber: 1220,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4143,24 +4331,24 @@ const WebsiteBuilder = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1207,
+                                                            lineNumber: 1226,
                                                             columnNumber: 367
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, alignment, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1207,
+                                                        lineNumber: 1226,
                                                         columnNumber: 65
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1202,
+                                                lineNumber: 1221,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1200,
+                                        lineNumber: 1219,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     (selectedSection.type === 'about' || selectedSection.type === 'cta') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -4174,13 +4362,13 @@ const WebsiteBuilder = ()=>{
                                                 className: "mt-1.5 w-full resize-y rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1212,
+                                                lineNumber: 1231,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1211,
+                                        lineNumber: 1230,
                                         columnNumber: 88
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'services' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4198,7 +4386,7 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1216,
+                                                        lineNumber: 1235,
                                                         columnNumber: 68
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4218,20 +4406,20 @@ const WebsiteBuilder = ()=>{
                                                                 className: "mr-1 inline h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1216,
+                                                                lineNumber: 1235,
                                                                 columnNumber: 595
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "Ajouter"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1216,
+                                                        lineNumber: 1235,
                                                         columnNumber: 196
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1216,
+                                                lineNumber: 1235,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             getSelectedBlockItems('serviceItems').slice(0, 8).map((item, index, items)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4250,7 +4438,7 @@ const WebsiteBuilder = ()=>{
                                                                     className: "min-w-0 flex-1 rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1218,
+                                                                    lineNumber: 1237,
                                                                     columnNumber: 47
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4262,18 +4450,18 @@ const WebsiteBuilder = ()=>{
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1218,
+                                                                        lineNumber: 1237,
                                                                         columnNumber: 557
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1218,
+                                                                    lineNumber: 1237,
                                                                     columnNumber: 360
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1218,
+                                                            lineNumber: 1237,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -4287,19 +4475,19 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-full resize-y rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1219,
+                                                            lineNumber: 1238,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, item.id || index, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1217,
+                                                    lineNumber: 1236,
                                                     columnNumber: 96
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1215,
+                                        lineNumber: 1234,
                                         columnNumber: 55
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'stats' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4313,7 +4501,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Chiffres clés"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1224,
+                                                        lineNumber: 1243,
                                                         columnNumber: 68
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4332,20 +4520,20 @@ const WebsiteBuilder = ()=>{
                                                                 className: "mr-1 inline h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1224,
+                                                                lineNumber: 1243,
                                                                 columnNumber: 401
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "Ajouter"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1224,
+                                                        lineNumber: 1243,
                                                         columnNumber: 137
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1224,
+                                                lineNumber: 1243,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             getSelectedBlockItems('statItems').map((item, index, items)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4361,7 +4549,7 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-20 rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1225,
+                                                            lineNumber: 1244,
                                                             columnNumber: 160
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -4374,7 +4562,7 @@ const WebsiteBuilder = ()=>{
                                                             className: "min-w-0 flex-1 rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1225,
+                                                            lineNumber: 1244,
                                                             columnNumber: 459
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4386,18 +4574,18 @@ const WebsiteBuilder = ()=>{
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1225,
+                                                                lineNumber: 1244,
                                                                 columnNumber: 963
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1225,
+                                                            lineNumber: 1244,
                                                             columnNumber: 769
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, item.id || index, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1225,
+                                                    lineNumber: 1244,
                                                     columnNumber: 81
                                                 }, ("TURBOPACK compile-time value", void 0))),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -4419,19 +4607,19 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full accent-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1226,
+                                                        lineNumber: 1245,
                                                         columnNumber: 151
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1226,
+                                                lineNumber: 1245,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1223,
+                                        lineNumber: 1242,
                                         columnNumber: 52
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'testimonials' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4445,7 +4633,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Avis clients"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1230,
+                                                        lineNumber: 1249,
                                                         columnNumber: 68
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4465,20 +4653,20 @@ const WebsiteBuilder = ()=>{
                                                                 className: "mr-1 inline h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1230,
+                                                                lineNumber: 1249,
                                                                 columnNumber: 411
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "Ajouter"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1230,
+                                                        lineNumber: 1249,
                                                         columnNumber: 136
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1230,
+                                                lineNumber: 1249,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             getSelectedBlockItems('testimonialItems').map((item, index, items)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4497,7 +4685,7 @@ const WebsiteBuilder = ()=>{
                                                                     className: "min-w-0 flex-1 rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1231,
+                                                                    lineNumber: 1250,
                                                                     columnNumber: 194
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -4510,7 +4698,7 @@ const WebsiteBuilder = ()=>{
                                                                     className: "min-w-0 flex-1 rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1231,
+                                                                    lineNumber: 1250,
                                                                     columnNumber: 505
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4522,18 +4710,18 @@ const WebsiteBuilder = ()=>{
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1231,
+                                                                        lineNumber: 1250,
                                                                         columnNumber: 1014
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1231,
+                                                                    lineNumber: 1250,
                                                                     columnNumber: 817
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1231,
+                                                            lineNumber: 1250,
                                                             columnNumber: 166
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4544,7 +4732,7 @@ const WebsiteBuilder = ()=>{
                                                                     children: "Étoiles"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1231,
+                                                                    lineNumber: 1250,
                                                                     columnNumber: 1095
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -4568,18 +4756,18 @@ const WebsiteBuilder = ()=>{
                                                                             ]
                                                                         }, rating, true, {
                                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                            lineNumber: 1231,
+                                                                            lineNumber: 1250,
                                                                             columnNumber: 1467
                                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1231,
+                                                                    lineNumber: 1250,
                                                                     columnNumber: 1154
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1231,
+                                                            lineNumber: 1250,
                                                             columnNumber: 1054
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -4593,19 +4781,19 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-full resize-y rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1231,
+                                                            lineNumber: 1250,
                                                             columnNumber: 1541
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, item.id || index, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1231,
+                                                    lineNumber: 1250,
                                                     columnNumber: 88
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1229,
+                                        lineNumber: 1248,
                                         columnNumber: 59
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'contact' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4616,7 +4804,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Champs du formulaire"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1235,
+                                                lineNumber: 1254,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             [
@@ -4663,14 +4851,14 @@ const WebsiteBuilder = ()=>{
                                                             className: "accent-amber-500"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1238,
+                                                            lineNumber: 1257,
                                                             columnNumber: 147
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         label
                                                     ]
                                                 }, field, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1238,
+                                                    lineNumber: 1257,
                                                     columnNumber: 69
                                                 }, ("TURBOPACK compile-time value", void 0));
                                             }),
@@ -4679,13 +4867,13 @@ const WebsiteBuilder = ()=>{
                                                 children: "Les messages seront envoyés par WhatsApp, ou par email si WhatsApp n’est pas configuré."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1239,
+                                                lineNumber: 1258,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1234,
+                                        lineNumber: 1253,
                                         columnNumber: 54
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'faq' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4699,7 +4887,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Questions / réponses"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1243,
+                                                        lineNumber: 1262,
                                                         columnNumber: 68
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4718,20 +4906,20 @@ const WebsiteBuilder = ()=>{
                                                                 className: "mr-1 inline h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1243,
+                                                                lineNumber: 1262,
                                                                 columnNumber: 393
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "Ajouter"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1243,
+                                                        lineNumber: 1262,
                                                         columnNumber: 144
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1243,
+                                                lineNumber: 1262,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             getSelectedBlockItems('faqItems').map((item, index, items)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4750,7 +4938,7 @@ const WebsiteBuilder = ()=>{
                                                                     className: "min-w-0 flex-1 rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1244,
+                                                                    lineNumber: 1263,
                                                                     columnNumber: 186
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4762,18 +4950,18 @@ const WebsiteBuilder = ()=>{
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1244,
+                                                                        lineNumber: 1263,
                                                                         columnNumber: 696
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1244,
+                                                                    lineNumber: 1263,
                                                                     columnNumber: 502
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1244,
+                                                            lineNumber: 1263,
                                                             columnNumber: 158
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -4787,19 +4975,19 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-full resize-y rounded-md border border-slate-800 bg-slate-950 px-2 py-1.5 text-xs text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1244,
+                                                            lineNumber: 1263,
                                                             columnNumber: 736
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, item.id || index, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1244,
+                                                    lineNumber: 1263,
                                                     columnNumber: 80
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1242,
+                                        lineNumber: 1261,
                                         columnNumber: 50
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'featured_products' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4814,7 +5002,7 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1249,
+                                                lineNumber: 1268,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             featuredProductLimitReached && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4826,34 +5014,45 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1250,
+                                                lineNumber: 1269,
                                                 columnNumber: 51
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "max-h-36 space-y-1.5 overflow-y-auto",
                                                 children: products.map((product)=>{
                                                     var _selectedSection_productIds;
-                                                    const selectedProductIds = (_selectedSection_productIds = selectedSection.productIds) !== null && _selectedSection_productIds !== void 0 ? _selectedSection_productIds : products.slice(0, featuredProductLimit).map((item)=>item.id);
+                                                    const selectedProductIds = (_selectedSection_productIds = selectedSection.productIds) !== null && _selectedSection_productIds !== void 0 ? _selectedSection_productIds : products.slice(0, isProductPage ? featuredProductLimit : 3).map((item)=>item.id);
                                                     const isSelected = selectedProductIds.includes(product.id);
                                                     const limitReached = selectedProductIds.length >= featuredProductLimit;
+                                                    const minimumReached = isProductPage || selectedProductIds.length > 3;
                                                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "flex items-center gap-2 rounded-lg bg-slate-800/70 px-2 py-1.5 text-xs",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                                className: "flex min-w-0 flex-1 items-center gap-2 ".concat(!isSelected && limitReached ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'),
+                                                                className: "flex min-w-0 flex-1 items-center gap-2 ".concat(!isSelected && limitReached || isSelected && !minimumReached ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'),
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                                         type: "checkbox",
                                                                         checked: isSelected,
-                                                                        disabled: !isSelected && limitReached,
-                                                                        onChange: ()=>updateSelectedSectionField('productIds', (isSelected ? selectedProductIds.filter((id)=>id !== product.id) : [
+                                                                        disabled: false,
+                                                                        onChange: ()=>{
+                                                                            if (isSelected && !minimumReached) {
+                                                                                addNotification('warning', 'Minimum de favoris atteint', 'Vous devez conserver au moins 3 produits favoris.');
+                                                                                return;
+                                                                            }
+                                                                            if (!isSelected && limitReached) {
+                                                                                addNotification('warning', 'Maximum de favoris atteint', "Vous ne pouvez pas avoir plus de ".concat(featuredProductLimit, " produits favoris."));
+                                                                                return;
+                                                                            }
+                                                                            updateSelectedSectionField('productIds', (isSelected ? selectedProductIds.filter((id)=>id !== product.id) : [
                                                                                 ...selectedProductIds,
                                                                                 product.id
-                                                                            ]).slice(0, featuredProductLimit)),
+                                                                            ]).slice(0, featuredProductLimit));
+                                                                        },
                                                                         className: "accent-amber-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1258,
+                                                                        lineNumber: 1278,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4861,13 +5060,13 @@ const WebsiteBuilder = ()=>{
                                                                         children: product.name
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                        lineNumber: 1259,
+                                                                        lineNumber: 1289,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1257,
+                                                                lineNumber: 1277,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4885,24 +5084,24 @@ const WebsiteBuilder = ()=>{
                                                                     className: "h-3.5 w-3.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1261,
+                                                                    lineNumber: 1291,
                                                                     columnNumber: 399
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1261,
+                                                                lineNumber: 1291,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, product.id, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1256,
+                                                        lineNumber: 1276,
                                                         columnNumber: 30
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1251,
+                                                lineNumber: 1270,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             editingFeaturedProductId && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -4917,7 +5116,7 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1266,
+                                                        lineNumber: 1296,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -4930,7 +5129,7 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1267,
+                                                        lineNumber: 1297,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -4944,7 +5143,7 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full text-[10px] text-slate-300 file:mr-2 file:rounded-md file:border-0 file:bg-slate-800 file:px-2 file:py-2 file:text-[10px] file:text-white"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1268,
+                                                        lineNumber: 1298,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4957,7 +5156,7 @@ const WebsiteBuilder = ()=>{
                                                                 children: "Annuler"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1270,
+                                                                lineNumber: 1300,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4967,19 +5166,19 @@ const WebsiteBuilder = ()=>{
                                                                 children: isSavingFeaturedProduct ? 'Enregistrement…' : 'Enregistrer'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1271,
+                                                                lineNumber: 1301,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1269,
+                                                        lineNumber: 1299,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1265,
+                                                lineNumber: 1295,
                                                 columnNumber: 48
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -4997,7 +5196,7 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1276,
+                                                            lineNumber: 1306,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5013,7 +5212,7 @@ const WebsiteBuilder = ()=>{
                                                                     className: "min-w-0 flex-1 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1278,
+                                                                    lineNumber: 1308,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5028,13 +5227,13 @@ const WebsiteBuilder = ()=>{
                                                                     className: "min-w-0 flex-1 text-[10px] text-slate-300 file:mr-2 file:rounded-md file:border-0 file:bg-slate-800 file:px-2 file:py-2 file:text-[10px] file:text-white"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1279,
+                                                                    lineNumber: 1309,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1277,
+                                                            lineNumber: 1307,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5044,18 +5243,18 @@ const WebsiteBuilder = ()=>{
                                                             children: featuredProductLimitReached ? 'Maximum atteint' : isAddingFeaturedProduct ? 'Upload…' : '+ Ajouter'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1281,
+                                                            lineNumber: 1311,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1275,
+                                                    lineNumber: 1305,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1274,
+                                                lineNumber: 1304,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5069,13 +5268,13 @@ const WebsiteBuilder = ()=>{
                                                         className: "mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1285,
+                                                        lineNumber: 1315,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1284,
+                                                lineNumber: 1314,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5085,7 +5284,7 @@ const WebsiteBuilder = ()=>{
                                                 children: selectedSection.buttonVisible === false ? 'Afficher le bouton' : 'Masquer le bouton'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1287,
+                                                lineNumber: 1317,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5099,7 +5298,7 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1289,
+                                                        lineNumber: 1319,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     [
@@ -5121,13 +5320,13 @@ const WebsiteBuilder = ()=>{
                                                                     className: "w-full accent-amber-500"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1290,
+                                                                    lineNumber: 1320,
                                                                     columnNumber: 232
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, field, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1290,
+                                                            lineNumber: 1320,
                                                             columnNumber: 83
                                                         }, ("TURBOPACK compile-time value", void 0))),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5135,7 +5334,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Position du bouton"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1291,
+                                                        lineNumber: 1321,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     [
@@ -5157,25 +5356,25 @@ const WebsiteBuilder = ()=>{
                                                                     className: "w-full accent-amber-500"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1292,
+                                                                    lineNumber: 1322,
                                                                     columnNumber: 236
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, field, true, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1292,
+                                                            lineNumber: 1322,
                                                             columnNumber: 87
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1288,
+                                                lineNumber: 1318,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1248,
+                                        lineNumber: 1267,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'hero' && isHomePage && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5189,7 +5388,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Carrousel"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1297,
+                                                        lineNumber: 1327,
                                                         columnNumber: 74
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5203,13 +5402,13 @@ const WebsiteBuilder = ()=>{
                                                         className: "accent-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1297,
+                                                        lineNumber: 1327,
                                                         columnNumber: 139
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1297,
+                                                lineNumber: 1327,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             ((_selectedSection_customSettings3 = selectedSection.customSettings) === null || _selectedSection_customSettings3 === void 0 ? void 0 : _selectedSection_customSettings3.heroCarouselEnabled) !== false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5230,13 +5429,13 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full accent-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1298,
+                                                        lineNumber: 1328,
                                                         columnNumber: 214
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1298,
+                                                lineNumber: 1328,
                                                 columnNumber: 83
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5244,13 +5443,13 @@ const WebsiteBuilder = ()=>{
                                                 children: "Ajoute plusieurs images pour créer le carrousel."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1299,
+                                                lineNumber: 1329,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1296,
+                                        lineNumber: 1326,
                                         columnNumber: 65
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'hero' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5264,7 +5463,7 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1304,
+                                                lineNumber: 1334,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5276,7 +5475,7 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1307,
+                                                lineNumber: 1337,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5288,7 +5487,7 @@ const WebsiteBuilder = ()=>{
                                                 className: "w-full accent-amber-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1310,
+                                                lineNumber: 1340,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5300,7 +5499,7 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1318,
+                                                lineNumber: 1348,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5312,13 +5511,13 @@ const WebsiteBuilder = ()=>{
                                                 className: "w-full accent-amber-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1321,
+                                                lineNumber: 1351,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1303,
+                                        lineNumber: 1333,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type !== 'hero' && selectedSection.type !== 'featured_products' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5332,7 +5531,7 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1334,
+                                                lineNumber: 1364,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             [
@@ -5354,19 +5553,19 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-full accent-amber-500"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1335,
+                                                            lineNumber: 1365,
                                                             columnNumber: 229
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, field, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1335,
+                                                    lineNumber: 1365,
                                                     columnNumber: 81
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1333,
+                                        lineNumber: 1363,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     selectedSection.type === 'services' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5380,7 +5579,7 @@ const WebsiteBuilder = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1340,
+                                                lineNumber: 1370,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             [
@@ -5402,13 +5601,13 @@ const WebsiteBuilder = ()=>{
                                                             className: "w-full accent-amber-500"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1341,
+                                                            lineNumber: 1371,
                                                             columnNumber: 262
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, field, true, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1341,
+                                                    lineNumber: 1371,
                                                     columnNumber: 87
                                                 }, ("TURBOPACK compile-time value", void 0))),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5416,13 +5615,13 @@ const WebsiteBuilder = ()=>{
                                                 children: "Tu peux aussi faire glisser la grille directement sur la page."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1342,
+                                                lineNumber: 1372,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1339,
+                                        lineNumber: 1369,
                                         columnNumber: 55
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     [
@@ -5441,7 +5640,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Texte du bouton CTA"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1348,
+                                                        lineNumber: 1378,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5454,18 +5653,18 @@ const WebsiteBuilder = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                            lineNumber: 1356,
+                                                            lineNumber: 1386,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1349,
+                                                        lineNumber: 1379,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1347,
+                                                lineNumber: 1377,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5481,7 +5680,7 @@ const WebsiteBuilder = ()=>{
                                                 className: "w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:border-amber-500 outline-none"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1359,
+                                                lineNumber: 1389,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             selectedSection.type !== 'contact' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5496,13 +5695,13 @@ const WebsiteBuilder = ()=>{
                                                         className: "mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1366,
+                                                        lineNumber: 1396,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1365,
+                                                lineNumber: 1395,
                                                 columnNumber: 58
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5514,7 +5713,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Couleur du bouton"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1369,
+                                                        lineNumber: 1399,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5525,13 +5724,13 @@ const WebsiteBuilder = ()=>{
                                                         className: "h-8 w-12 cursor-pointer rounded border border-slate-700 bg-slate-900 p-1"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1370,
+                                                        lineNumber: 1400,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1368,
+                                                lineNumber: 1398,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             selectedSection.type !== 'contact' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5545,7 +5744,7 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1379,
+                                                        lineNumber: 1409,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5557,7 +5756,7 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1382,
+                                                        lineNumber: 1412,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5569,7 +5768,7 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full accent-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1385,
+                                                        lineNumber: 1415,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5581,7 +5780,7 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1393,
+                                                        lineNumber: 1423,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5593,19 +5792,19 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-full accent-amber-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1396,
+                                                        lineNumber: 1426,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1378,
+                                                lineNumber: 1408,
                                                 columnNumber: 58
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1346,
+                                        lineNumber: 1376,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     [
@@ -5619,7 +5818,7 @@ const WebsiteBuilder = ()=>{
                                                 children: selectedSection.type === 'gallery' || selectedSection.type === 'hero' && isHomePage ? selectedSection.type === 'gallery' ? 'Ajouter des images' : 'Images du carrousel' : 'Image principale'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1409,
+                                                lineNumber: 1439,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5631,7 +5830,7 @@ const WebsiteBuilder = ()=>{
                                                 className: "hidden"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1410,
+                                                lineNumber: 1440,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5645,7 +5844,7 @@ const WebsiteBuilder = ()=>{
                                                 children: isUploadingSectionImage ? 'Téléversement en cours…' : selectedSection.type === 'gallery' || selectedSection.type === 'hero' && isHomePage ? 'Ajouter des images depuis mon appareil' : 'Téléverser une image depuis mon appareil'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1418,
+                                                lineNumber: 1448,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             (selectedSection.type === 'gallery' || selectedSection.type === 'hero' && isHomePage) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5661,7 +5860,7 @@ const WebsiteBuilder = ()=>{
                                                                 className: "h-16 w-full rounded-md object-cover"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1426,
+                                                                lineNumber: 1456,
                                                                 columnNumber: 318
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             selectedSection.type === 'hero' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5683,7 +5882,7 @@ const WebsiteBuilder = ()=>{
                                                                 children: index === 0 ? 'Principale' : 'Définir'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1426,
+                                                                lineNumber: 1456,
                                                                 columnNumber: 448
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5695,35 +5894,35 @@ const WebsiteBuilder = ()=>{
                                                                     className: "h-3 w-3"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                    lineNumber: 1426,
+                                                                    lineNumber: 1456,
                                                                     columnNumber: 1124
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                                lineNumber: 1426,
+                                                                lineNumber: 1456,
                                                                 columnNumber: 925
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, "".concat(image, "-").concat(index), true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1426,
+                                                        lineNumber: 1456,
                                                         columnNumber: 266
                                                     }, ("TURBOPACK compile-time value", void 0)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1426,
+                                                lineNumber: 1456,
                                                 columnNumber: 109
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1408,
+                                        lineNumber: 1438,
                                         columnNumber: 132
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1161,
+                                lineNumber: 1180,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             activeTabPanel === 'sections' && isFooterSelected && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5740,13 +5939,13 @@ const WebsiteBuilder = ()=>{
                                                         children: "FOOTER"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1434,
+                                                        lineNumber: 1464,
                                                         columnNumber: 115
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1434,
+                                                lineNumber: 1464,
                                                 columnNumber: 20
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5754,13 +5953,13 @@ const WebsiteBuilder = ()=>{
                                                 children: "Les changements s’appliquent au footer de toutes les pages."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1434,
+                                                lineNumber: 1464,
                                                 columnNumber: 169
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1434,
+                                        lineNumber: 1464,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5779,13 +5978,13 @@ const WebsiteBuilder = ()=>{
                                                 className: "mt-1.5 w-full resize-y rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1436,
+                                                lineNumber: 1466,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1435,
+                                        lineNumber: 1465,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5804,13 +6003,13 @@ const WebsiteBuilder = ()=>{
                                                 className: "mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1439,
+                                                lineNumber: 1469,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1438,
+                                        lineNumber: 1468,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -5820,7 +6019,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Afficher les réseaux sociaux"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1441,
+                                                lineNumber: 1471,
                                                 columnNumber: 166
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5835,13 +6034,13 @@ const WebsiteBuilder = ()=>{
                                                 className: "accent-amber-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1441,
+                                                lineNumber: 1471,
                                                 columnNumber: 207
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1441,
+                                        lineNumber: 1471,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     [
@@ -5885,13 +6084,13 @@ const WebsiteBuilder = ()=>{
                                                     className: "mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white outline-none placeholder:text-slate-500 focus:border-amber-500"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1443,
+                                                    lineNumber: 1473,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, network, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1442,
+                                            lineNumber: 1472,
                                             columnNumber: 130
                                         }, ("TURBOPACK compile-time value", void 0));
                                     }),
@@ -5903,7 +6102,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Liens de pages"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1445,
+                                                lineNumber: 1475,
                                                 columnNumber: 87
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5911,7 +6110,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Ajoutés automatiquement au footer."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1445,
+                                                lineNumber: 1475,
                                                 columnNumber: 157
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5921,24 +6120,24 @@ const WebsiteBuilder = ()=>{
                                                         children: page.title
                                                     }, page.id, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1445,
+                                                        lineNumber: 1475,
                                                         columnNumber: 315
                                                     }, ("TURBOPACK compile-time value", void 0)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1445,
+                                                lineNumber: 1475,
                                                 columnNumber: 242
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1445,
+                                        lineNumber: 1475,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1433,
+                                lineNumber: 1463,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             activeTabPanel === 'style' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5951,7 +6150,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Police de Caractères"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1453,
+                                                lineNumber: 1483,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -5969,7 +6168,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Inter — Neutre & optimisé pour les interfaces"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1463,
+                                                        lineNumber: 1493,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -5977,7 +6176,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Plus Jakarta Sans — Géométrique & corporate"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1464,
+                                                        lineNumber: 1494,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -5985,7 +6184,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Outfit — Arrondi & contemporain"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1465,
+                                                        lineNumber: 1495,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -5993,7 +6192,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Manrope — Moderne & équilibré"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1466,
+                                                        lineNumber: 1496,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6001,7 +6200,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "DM Sans — Sobre & lisible"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1467,
+                                                        lineNumber: 1497,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6009,7 +6208,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Source Sans 3 — Clair & éditorial"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1468,
+                                                        lineNumber: 1498,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6017,7 +6216,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Lato — Chaleureux & polyvalent"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1469,
+                                                        lineNumber: 1499,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6025,7 +6224,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Montserrat — Géométrique & affirmé"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1470,
+                                                        lineNumber: 1500,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6033,7 +6232,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Roboto — Neutre & fonctionnel"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1471,
+                                                        lineNumber: 1501,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6041,7 +6240,7 @@ const WebsiteBuilder = ()=>{
                                                         children: "Open Sans — Classique & très lisible"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1472,
+                                                        lineNumber: 1502,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -6049,19 +6248,19 @@ const WebsiteBuilder = ()=>{
                                                         children: "Nunito Sans — Accueillant & doux"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1473,
+                                                        lineNumber: 1503,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1454,
+                                                lineNumber: 1484,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1452,
+                                        lineNumber: 1482,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6071,7 +6270,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Style des Boutons"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1478,
+                                                lineNumber: 1508,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6091,18 +6290,18 @@ const WebsiteBuilder = ()=>{
                                                         children: style
                                                     }, style, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1481,
+                                                        lineNumber: 1511,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1479,
+                                                lineNumber: 1509,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1477,
+                                        lineNumber: 1507,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6113,7 +6312,7 @@ const WebsiteBuilder = ()=>{
                                                 children: "Domaine & Hébergement"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1502,
+                                                lineNumber: 1532,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6128,32 +6327,32 @@ const WebsiteBuilder = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1504,
+                                                        lineNumber: 1534,
                                                         columnNumber: 38
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     ". Elle sera accessible après configuration du domaine et de ses sous-domaines sur l’hébergement."
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1503,
+                                                lineNumber: 1533,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1501,
+                                        lineNumber: 1531,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1450,
+                                lineNumber: 1480,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 1137,
+                        lineNumber: 1156,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
                         className: "w-12 shrink-0 border-l border-slate-200 bg-white flex items-start justify-center py-3",
@@ -6164,18 +6363,18 @@ const WebsiteBuilder = ()=>{
                             children: "Afficher les options"
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1510,
+                            lineNumber: 1540,
                             columnNumber: 118
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                        lineNumber: 1510,
+                        lineNumber: 1540,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 1019,
+                lineNumber: 1038,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             isAiModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6197,12 +6396,12 @@ const WebsiteBuilder = ()=>{
                                                 className: "w-6 h-6 text-amber-300"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1526,
+                                                lineNumber: 1556,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1525,
+                                            lineNumber: 1555,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6212,7 +6411,7 @@ const WebsiteBuilder = ()=>{
                                                     children: "Générateur de Contenu IA (Haïti)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1529,
+                                                    lineNumber: 1559,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6220,19 +6419,19 @@ const WebsiteBuilder = ()=>{
                                                     children: "Générez automatiquement les pages, textes, slogans et photos adaptés à votre secteur."
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1530,
+                                                    lineNumber: 1560,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1528,
+                                            lineNumber: 1558,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1524,
+                                    lineNumber: 1554,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 !isAiGenerating && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6242,18 +6441,18 @@ const WebsiteBuilder = ()=>{
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1540,
+                                        lineNumber: 1570,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1536,
+                                    lineNumber: 1566,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1523,
+                            lineNumber: 1553,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6264,7 +6463,7 @@ const WebsiteBuilder = ()=>{
                                     children: "1. Choisissez le secteur d'activité de votre entreprise :"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1546,
+                                    lineNumber: 1576,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6278,7 +6477,7 @@ const WebsiteBuilder = ()=>{
                                                     children: p.label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1561,
+                                                    lineNumber: 1591,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6286,18 +6485,18 @@ const WebsiteBuilder = ()=>{
                                                     children: p.tagline
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1562,
+                                                    lineNumber: 1592,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, p.id, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1552,
+                                            lineNumber: 1582,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1550,
+                                    lineNumber: 1580,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6310,14 +6509,14 @@ const WebsiteBuilder = ()=>{
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1569,
+                                                    lineNumber: 1599,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 " Ce que l'IA va créer :"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1568,
+                                            lineNumber: 1598,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -6327,46 +6526,46 @@ const WebsiteBuilder = ()=>{
                                                     children: "5 pages complètes : Accueil, Boutique, Services, À Propos, Contact"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1572,
+                                                    lineNumber: 1602,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "Textes et accroches avec adresses réelles en Haïti (Pétion-Ville, Delmas, Cap-Haïtien)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1573,
+                                                    lineNumber: 1603,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "Galerie de photos haute résolution adaptées"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1574,
+                                                    lineNumber: 1604,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "Configuration des moyens de paiement MonCash & NatCash"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1575,
+                                                    lineNumber: 1605,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1571,
+                                            lineNumber: 1601,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1567,
+                                    lineNumber: 1597,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1545,
+                            lineNumber: 1575,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6382,14 +6581,14 @@ const WebsiteBuilder = ()=>{
                                             className: "w-4 h-4 animate-spin text-amber-300"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1589,
+                                            lineNumber: 1619,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Génération des pages en cours avec l'IA..."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1590,
+                                            lineNumber: 1620,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
@@ -6399,37 +6598,37 @@ const WebsiteBuilder = ()=>{
                                             className: "w-4 h-4 text-amber-300"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1594,
+                                            lineNumber: 1624,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Générer mon site complet maintenant"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1595,
+                                            lineNumber: 1625,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                lineNumber: 1581,
+                                lineNumber: 1611,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1580,
+                            lineNumber: 1610,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 1519,
+                    lineNumber: 1549,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 1515,
+                lineNumber: 1545,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)),
             isAddPageModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6449,7 +6648,7 @@ const WebsiteBuilder = ()=>{
                                             children: "Ajouter une nouvelle page"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1616,
+                                            lineNumber: 1646,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6457,13 +6656,13 @@ const WebsiteBuilder = ()=>{
                                             children: "Créez une page supplémentaire sur votre site"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1617,
+                                            lineNumber: 1647,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1615,
+                                    lineNumber: 1645,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6473,18 +6672,18 @@ const WebsiteBuilder = ()=>{
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1623,
+                                        lineNumber: 1653,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1619,
+                                    lineNumber: 1649,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1614,
+                            lineNumber: 1644,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6497,7 +6696,7 @@ const WebsiteBuilder = ()=>{
                                             children: "Titre de la page"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1629,
+                                            lineNumber: 1659,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -6508,13 +6707,13 @@ const WebsiteBuilder = ()=>{
                                             className: "w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs outline-none focus:border-amber-500"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1630,
+                                            lineNumber: 1660,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1628,
+                                    lineNumber: 1658,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6535,18 +6734,18 @@ const WebsiteBuilder = ()=>{
                                             ]
                                         }, sug, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1642,
+                                            lineNumber: 1672,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1640,
+                                    lineNumber: 1670,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1627,
+                            lineNumber: 1657,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6560,7 +6759,7 @@ const WebsiteBuilder = ()=>{
                                     children: "Créer la page"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1655,
+                                    lineNumber: 1685,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6570,24 +6769,24 @@ const WebsiteBuilder = ()=>{
                                     children: "Annuler"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1663,
+                                    lineNumber: 1693,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1654,
+                            lineNumber: 1684,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 1610,
+                    lineNumber: 1640,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 1606,
+                lineNumber: 1636,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)),
             isAddBlockModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6607,7 +6806,7 @@ const WebsiteBuilder = ()=>{
                                             children: "Insérer un nouveau bloc"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1687,
+                                            lineNumber: 1717,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6615,13 +6814,13 @@ const WebsiteBuilder = ()=>{
                                             children: "Choisissez une section prête à l'emploi"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1688,
+                                            lineNumber: 1718,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1686,
+                                    lineNumber: 1716,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6631,18 +6830,18 @@ const WebsiteBuilder = ()=>{
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1694,
+                                        lineNumber: 1724,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1690,
+                                    lineNumber: 1720,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1685,
+                            lineNumber: 1715,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6687,7 +6886,7 @@ const WebsiteBuilder = ()=>{
                                             children: item.title
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1718,
+                                            lineNumber: 1748,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6695,29 +6894,29 @@ const WebsiteBuilder = ()=>{
                                             children: item.desc
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1719,
+                                            lineNumber: 1749,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, idx, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1707,
+                                    lineNumber: 1737,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)))
                         }, void 0, false, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1698,
+                            lineNumber: 1728,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 1681,
+                    lineNumber: 1711,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 1677,
+                lineNumber: 1707,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)),
             isShareModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6739,12 +6938,12 @@ const WebsiteBuilder = ()=>{
                                                 className: "w-6 h-6"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1741,
+                                                lineNumber: 1771,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1740,
+                                            lineNumber: 1770,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6755,12 +6954,12 @@ const WebsiteBuilder = ()=>{
                                                         children: "Site Publié avec Succès !"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1745,
+                                                        lineNumber: 1775,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1744,
+                                                    lineNumber: 1774,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6768,19 +6967,19 @@ const WebsiteBuilder = ()=>{
                                                     children: "Votre boutique est maintenant prête et accessible."
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1747,
+                                                    lineNumber: 1777,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1743,
+                                            lineNumber: 1773,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1739,
+                                    lineNumber: 1769,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6790,18 +6989,18 @@ const WebsiteBuilder = ()=>{
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                        lineNumber: 1756,
+                                        lineNumber: 1786,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1752,
+                                    lineNumber: 1782,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1738,
+                            lineNumber: 1768,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6817,14 +7016,14 @@ const WebsiteBuilder = ()=>{
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1764,
+                                                    lineNumber: 1794,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Aperçu Direct sur votre Machine (Local)"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1763,
+                                            lineNumber: 1793,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -6832,13 +7031,13 @@ const WebsiteBuilder = ()=>{
                                             children: "En direct"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1767,
+                                            lineNumber: 1797,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1762,
+                                    lineNumber: 1792,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6846,7 +7045,7 @@ const WebsiteBuilder = ()=>{
                                     children: "Vous pouvez tester et commander vos produits en local sur ce lien :"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1771,
+                                    lineNumber: 1801,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6860,7 +7059,7 @@ const WebsiteBuilder = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1775,
+                                            lineNumber: 1805,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -6872,24 +7071,24 @@ const WebsiteBuilder = ()=>{
                                                 children: "Ouvrir en Local"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1784,
+                                                lineNumber: 1814,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1778,
+                                            lineNumber: 1808,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1774,
+                                    lineNumber: 1804,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1761,
+                            lineNumber: 1791,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6900,7 +7099,7 @@ const WebsiteBuilder = ()=>{
                                     children: "🌐 Adresse Web Officielle de votre Boutique :"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1791,
+                                    lineNumber: 1821,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6911,7 +7110,7 @@ const WebsiteBuilder = ()=>{
                                             children: publicStoreUrl
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1795,
+                                            lineNumber: 1825,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6924,14 +7123,14 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-4 h-4 text-white"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1809,
+                                                        lineNumber: 1839,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "Copié !"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1810,
+                                                        lineNumber: 1840,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
@@ -6941,33 +7140,33 @@ const WebsiteBuilder = ()=>{
                                                         className: "w-4 h-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1814,
+                                                        lineNumber: 1844,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "Copier"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                        lineNumber: 1815,
+                                                        lineNumber: 1845,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1798,
+                                            lineNumber: 1828,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1794,
+                                    lineNumber: 1824,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1790,
+                            lineNumber: 1820,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6980,20 +7179,20 @@ const WebsiteBuilder = ()=>{
                                             className: "w-4 h-4 text-[#D21034]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1825,
+                                            lineNumber: 1855,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Partager directement sur vos Réseaux Sociaux :"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1826,
+                                            lineNumber: 1856,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1824,
+                                    lineNumber: 1854,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7009,20 +7208,20 @@ const WebsiteBuilder = ()=>{
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1836,
+                                                    lineNumber: 1866,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "WhatsApp"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                    lineNumber: 1837,
+                                                    lineNumber: 1867,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1830,
+                                            lineNumber: 1860,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -7034,12 +7233,12 @@ const WebsiteBuilder = ()=>{
                                                 children: "Facebook"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1846,
+                                                lineNumber: 1876,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1840,
+                                            lineNumber: 1870,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -7051,12 +7250,12 @@ const WebsiteBuilder = ()=>{
                                                 children: "Twitter / X"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1855,
+                                                lineNumber: 1885,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1849,
+                                            lineNumber: 1879,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -7068,24 +7267,24 @@ const WebsiteBuilder = ()=>{
                                                 children: "LinkedIn"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                                lineNumber: 1864,
+                                                lineNumber: 1894,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1858,
+                                            lineNumber: 1888,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1829,
+                                    lineNumber: 1859,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1823,
+                            lineNumber: 1853,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7102,20 +7301,20 @@ const WebsiteBuilder = ()=>{
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1878,
+                                            lineNumber: 1908,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Accéder à la Caisse POS"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                            lineNumber: 1879,
+                                            lineNumber: 1909,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1871,
+                                    lineNumber: 1901,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -7124,41 +7323,42 @@ const WebsiteBuilder = ()=>{
                                     children: "Fermer"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                                    lineNumber: 1881,
+                                    lineNumber: 1911,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                            lineNumber: 1870,
+                            lineNumber: 1900,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                    lineNumber: 1733,
+                    lineNumber: 1763,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-                lineNumber: 1729,
+                lineNumber: 1759,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/website-builder/WebsiteBuilder.tsx",
-        lineNumber: 893,
+        lineNumber: 912,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(WebsiteBuilder, "B5nkIA2qOKs5YiqTXceP4lNBKoc=", false, function() {
+_s1(WebsiteEditor, "Al3UvT9HO4S/RZmJaDiSv6XpinM=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"]
     ];
 });
-_c = WebsiteBuilder;
-var _c;
+_c1 = WebsiteEditor;
+var _c, _c1;
 __turbopack_context__.k.register(_c, "WebsiteBuilder");
+__turbopack_context__.k.register(_c1, "WebsiteEditor");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }

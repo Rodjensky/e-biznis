@@ -199,6 +199,18 @@ const CURATED_GALLERY_IMAGES = [
 ];
 
 export const WebsiteBuilder: React.FC = () => {
+  const { websiteStatus, retryWebsiteLoad, business } = useBusiness();
+  if (websiteStatus === 'loading') return <p role="status" className="p-6">Chargement de votre site…</p>;
+  if (websiteStatus === 'error') return (
+    <div role="alert" className="p-6">
+      Impossible de charger la mise en page enregistrée.
+      <button className="ml-3 underline" onClick={retryWebsiteLoad}>Réessayer</button>
+    </div>
+  );
+  return <WebsiteEditor key={business.id} />;
+};
+
+const WebsiteEditor: React.FC = () => {
   const {
     business,
     products,
@@ -213,7 +225,8 @@ export const WebsiteBuilder: React.FC = () => {
     updateWebsiteSections,
     publishWebsite,
     setActiveTab,
-    formatMoney
+    formatMoney,
+    addNotification
   } = useBusiness();
 
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
@@ -285,9 +298,9 @@ export const WebsiteBuilder: React.FC = () => {
     : pageSections;
   const selectedSection = isFooterSelected ? undefined : activeSections.find((s) => s.id === selectedSectionId) || activeSections[0];
   const isProductPage = /boutique|catalogue|produits|shop/i.test(`${currentPage.title} ${currentPage.slug}`);
-  const featuredProductLimit = isProductPage ? 20 : 3;
+  const featuredProductLimit = isProductPage ? 20 : 4;
   const selectedFeaturedProductIds = selectedSection?.type === 'featured_products'
-    ? selectedSection.productIds ?? products.slice(0, featuredProductLimit).map((product) => product.id)
+    ? selectedSection.productIds ?? products.slice(0, isProductPage ? featuredProductLimit : 3).map((product) => product.id)
     : [];
   const featuredProductLimitReached = selectedFeaturedProductIds.length >= featuredProductLimit;
 
@@ -624,7 +637,7 @@ export const WebsiteBuilder: React.FC = () => {
   const handleAddFeaturedProduct = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedSection || selectedSection.type !== 'featured_products' || !newFeaturedProductImage) return;
-    const selectedProductIds = selectedSection.productIds ?? products.slice(0, featuredProductLimit).map((product) => product.id);
+    const selectedProductIds = selectedSection.productIds ?? products.slice(-featuredProductLimit).map((product) => product.id);
     if (selectedProductIds.length >= featuredProductLimit) return;
     const priceMatch = newFeaturedProductPrice.trim().match(/^([\d\s.,]+)\s*(HTG|GDS?|GOURDES?|USD|\$)?$/i);
     if (!newFeaturedProductName.trim() || !priceMatch) return;
@@ -861,6 +874,9 @@ export const WebsiteBuilder: React.FC = () => {
         'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&fit=crop'
       ];
 
+  const canvasWidth = viewport === 'desktop' ? 'w-[1440px]' : viewport === 'tablet' ? 'w-[768px]' : 'w-[390px]';
+  const canvasFrame = `mx-auto shrink-0 bg-white border border-slate-200 min-h-screen ${canvasWidth}`;
+
   if (isPublicPreview) {
     return (
       <div className="fixed inset-0 z-[110] flex flex-col bg-white">
@@ -874,16 +890,19 @@ export const WebsiteBuilder: React.FC = () => {
             Retour au constructeur
           </button>
         </div>
-        <main className="min-h-0 flex-1 overflow-y-auto bg-white">
-          <StorefrontCanvas
-            business={business}
-            config={{ ...websiteConfig, pages: currentPages }}
-            page={{ ...currentPage, sections: activeSections }}
-            products={products}
-            previewMode
-            publicBasePath={localStoreUrl}
-            onSelectPage={handleSelectPage}
-          />
+        <main className="min-h-0 flex-1 overflow-auto bg-white">
+          <div className="w-full min-h-screen bg-white">
+            <StorefrontCanvas
+              business={business}
+              config={{ ...websiteConfig, pages: currentPages }}
+              page={{ ...currentPage, sections: activeSections }}
+              products={products}
+              viewport={viewport}
+              previewMode={false}
+              publicBasePath={localStoreUrl}
+              onSelectPage={handleSelectPage}
+            />
+          </div>
         </main>
       </div>
     );
@@ -1114,7 +1133,7 @@ export const WebsiteBuilder: React.FC = () => {
 
         {/* CENTER PANEL: same storefront renderer used by the published shop */}
         <div className="flex-1 min-w-0 bg-slate-100 p-4 md:p-6 overflow-auto flex items-start justify-start">
-          <div className={`mx-auto shrink-0 bg-white shadow-xl border border-slate-200 min-h-screen ${viewport === 'desktop' ? 'w-[1440px]' : viewport === 'tablet' ? 'w-[768px]' : 'w-[390px]'}`}>
+          <div className={`${canvasFrame} shadow-xl`}>
             <StorefrontCanvas
               business={business}
               config={{ ...websiteConfig, pages: currentPages }}
@@ -1172,7 +1191,7 @@ export const WebsiteBuilder: React.FC = () => {
                   type="text"
                   value={selectedSection.title}
                   onChange={(e) => updateSelectedSectionField('title', e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:border-amber-500 outline-none"
+                  className="website-font-selector w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-normal focus:border-amber-500 outline-none"
                 />
               </div>
 
@@ -1250,12 +1269,23 @@ export const WebsiteBuilder: React.FC = () => {
                   {featuredProductLimitReached && <p role="status" className="rounded-lg bg-amber-500/10 px-2.5 py-2 text-[11px] font-semibold text-amber-300">{selectedFeaturedProductIds.length} produits phares sont déjà sélectionnés. Retirez-en un pour en ajouter un autre.</p>}
                   <div className="max-h-36 space-y-1.5 overflow-y-auto">
                     {products.map((product) => {
-                      const selectedProductIds = selectedSection.productIds ?? products.slice(0, featuredProductLimit).map((item) => item.id);
+                      const selectedProductIds = selectedSection.productIds ?? products.slice(0, isProductPage ? featuredProductLimit : 3).map((item) => item.id);
                       const isSelected = selectedProductIds.includes(product.id);
                       const limitReached = selectedProductIds.length >= featuredProductLimit;
+                      const minimumReached = isProductPage || selectedProductIds.length > 3;
                       return <div key={product.id} className="flex items-center gap-2 rounded-lg bg-slate-800/70 px-2 py-1.5 text-xs">
-                        <label className={`flex min-w-0 flex-1 items-center gap-2 ${!isSelected && limitReached ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
-                          <input type="checkbox" checked={isSelected} disabled={!isSelected && limitReached} onChange={() => updateSelectedSectionField('productIds', (isSelected ? selectedProductIds.filter((id) => id !== product.id) : [...selectedProductIds, product.id]).slice(0, featuredProductLimit))} className="accent-amber-500" />
+                        <label className={`flex min-w-0 flex-1 items-center gap-2 ${(!isSelected && limitReached) || (isSelected && !minimumReached) ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
+                          <input type="checkbox" checked={isSelected} disabled={false} onChange={() => {
+                            if (isSelected && !minimumReached) {
+                              addNotification('warning', 'Minimum de favoris atteint', 'Vous devez conserver au moins 3 produits favoris.');
+                              return;
+                            }
+                            if (!isSelected && limitReached) {
+                              addNotification('warning', 'Maximum de favoris atteint', `Vous ne pouvez pas avoir plus de ${featuredProductLimit} produits favoris.`);
+                              return;
+                            }
+                            updateSelectedSectionField('productIds', (isSelected ? selectedProductIds.filter((id) => id !== product.id) : [...selectedProductIds, product.id]).slice(0, featuredProductLimit));
+                          }} className="accent-amber-500" />
                           <span className="min-w-0 truncate text-slate-200">{product.name}</span>
                         </label>
                         <button type="button" title="Modifier le produit" aria-label={`Modifier ${product.name}`} onClick={() => { setEditingFeaturedProductId(product.id); setEditingFeaturedProductName(product.name); setEditingFeaturedProductPrice(formatMoney(product.price)); setEditingFeaturedProductImage(null); }} className="rounded-md p-1.5 text-slate-400 hover:bg-slate-700 hover:text-white"><Pencil className="h-3.5 w-3.5" /></button>

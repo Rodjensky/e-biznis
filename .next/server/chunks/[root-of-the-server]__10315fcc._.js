@@ -732,7 +732,16 @@ async function POST(request) {
         const data = await request.json();
         const businessId = data.businessId || 'biz_01';
         const id = data.id || `ord_${Date.now()}`;
-        const orderNumber = data.orderNumber || `RK-${Math.floor(1000 + Math.random() * 9000)}`;
+        const business = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].businessProfile.findUnique({
+            where: {
+                id: businessId
+            },
+            select: {
+                name: true
+            }
+        });
+        const companyPrefix = (business?.name || 'Entreprise').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z]/g, '').slice(0, 3).toUpperCase() || 'ENT';
+        const orderNumber = data.orderNumber && !/^RK-/i.test(data.orderNumber) ? data.orderNumber : `${companyPrefix}-${Math.floor(1000 + Math.random() * 9000)}`;
         const newOrder = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].order.create({
             data: {
                 id,

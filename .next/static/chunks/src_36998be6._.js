@@ -892,6 +892,8 @@ const BusinessProvider = (param)=>{
     const [deliveries, setDeliveries] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$initialData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["initialDeliveries"]);
     const [employees, setEmployees] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$initialData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["initialEmployees"]);
     const [websiteConfig, setWebsiteConfig] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$initialData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["initialWebsiteConfig"]);
+    const [websiteStatus, setWebsiteStatus] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('ready');
+    const websiteRequest = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(0);
     const websiteConfigRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$initialData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["initialWebsiteConfig"]);
     const websiteSaveTimer = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const pendingWebsiteSaveRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
@@ -1050,22 +1052,51 @@ const BusinessProvider = (param)=>{
                 logo: targetBusiness.logo || undefined
             }
         });
+    const loadWebsite = async (bizId)=>{
+        const request = ++websiteRequest.current;
+        const revision = websiteConfigRevisionRef.current;
+        setWebsiteStatus('loading');
+        try {
+            const response = await fetch("/api/website-config?businessId=".concat(encodeURIComponent(bizId)), {
+                cache: 'no-store'
+            });
+            if (!response.ok) throw new Error('Website unavailable');
+            const serverConfig = await response.json();
+            if (request !== websiteRequest.current || activeBusinessIdRef.current !== bizId) return;
+            if (revision === websiteConfigRevisionRef.current) {
+                const backup = readWebsiteConfigBackup(bizId);
+                const savedAt = serverConfig.updatedAt ? new Date(serverConfig.updatedAt).getTime() : 0;
+                const restore = backup && backup.savedAt > savedAt;
+                const config = restore ? backup.config : serverConfig;
+                websiteConfigRef.current = config;
+                setWebsiteConfig(config);
+                if (restore) scheduleWebsiteConfigSave(config, bizId);
+                else if (backup) {
+                    try {
+                        window.localStorage.removeItem(websiteConfigBackupKey(bizId));
+                    } catch (e) {}
+                }
+            }
+            setWebsiteStatus('ready');
+        } catch (e) {
+            if (request === websiteRequest.current) setWebsiteStatus('error');
+        }
+    };
     // Tenant-scoped data hydration from Supabase APIs
     const hydrateBusinessWorkspace = async function(targetBusiness) {
         let selectionRevision = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : businessSelectionRevisionRef.current;
         const bizId = targetBusiness.id;
         const enc = encodeURIComponent(bizId);
-        const websiteRevisionAtStart = websiteConfigRevisionRef.current;
+        void loadWebsite(bizId);
         try {
-            const [locRes, prodRes, ordRes, custRes, empRes, delRes, movRes, webRes] = await Promise.all([
+            const [locRes, prodRes, ordRes, custRes, empRes, delRes, movRes] = await Promise.all([
                 fetch("/api/locations?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
                 fetch("/api/products?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
                 fetch("/api/orders?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
                 fetch("/api/customers?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
                 fetch("/api/employees?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
                 fetch("/api/deliveries?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
-                fetch("/api/stock-movements?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : []),
-                fetch("/api/website-config?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : null)
+                fetch("/api/stock-movements?businessId=".concat(enc)).then((r)=>r.ok ? r.json() : [])
             ]);
             if (selectionRevision !== businessSelectionRevisionRef.current || activeBusinessIdRef.current !== bizId) {
                 return;
@@ -1104,17 +1135,6 @@ const BusinessProvider = (param)=>{
             ]);
             setDeliveries(Array.isArray(delRes) ? delRes : []);
             setStockMovements(Array.isArray(movRes) ? movRes : []);
-            if (websiteConfigRevisionRef.current === websiteRevisionAtStart) {
-                const serverConfig = (webRes === null || webRes === void 0 ? void 0 : webRes.siteName) ? webRes : null;
-                const localBackup = readWebsiteConfigBackup(bizId);
-                const serverSavedAt = (serverConfig === null || serverConfig === void 0 ? void 0 : serverConfig.updatedAt) ? new Date(serverConfig.updatedAt).getTime() : 0;
-                const restoreLocalBackup = Boolean(localBackup && (!serverConfig || localBackup.savedAt > serverSavedAt));
-                const loadedWebsiteConfig = restoreLocalBackup ? localBackup.config : serverConfig || createDefaultWebsiteConfig(targetBusiness);
-                websiteConfigRef.current = loadedWebsiteConfig;
-                setWebsiteConfig(loadedWebsiteConfig);
-                if (restoreLocalBackup) scheduleWebsiteConfigSave(loadedWebsiteConfig, bizId);
-                else if (serverConfig && localBackup) window.localStorage.removeItem(websiteConfigBackupKey(bizId));
-            }
             setAiMessages([
                 {
                     id: 'msg_welcome_' + bizId,
@@ -1322,134 +1342,69 @@ const BusinessProvider = (param)=>{
         }).catch((err)=>console.error('Error deleting product in DB:', err));
         addNotification('warning', 'Produit supprimé', 'Le produit a été retiré du catalogue.');
     };
-    const adjustStock = (productId, locationId, delta, reason)=>{
-        const product = products.find((p)=>p.id === productId);
-        if (!product) return;
-        const loc = locations.find((l)=>l.id === locationId);
-        const locName = loc ? loc.name : 'Emplacement';
-        const oldLocStock = product.locationStocks[locationId] || 0;
-        const newLocStock = Math.max(0, oldLocStock + delta);
-        const oldTotal = product.stock;
-        const newTotal = Math.max(0, oldTotal + delta);
-        const updatedLocationStocks = {
-            ...product.locationStocks,
-            [locationId]: newLocStock
-        };
-        setProducts((prev)=>prev.map((p)=>{
-                if (p.id !== productId) return p;
-                return {
-                    ...p,
-                    stock: newTotal,
-                    locationStocks: updatedLocationStocks
-                };
-            }));
-        fetch("/api/products/".concat(productId), {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                stock: newTotal,
-                locationStocks: updatedLocationStocks
-            })
-        }).catch(()=>{});
-        const movement = {
-            id: 'mov_' + Math.random().toString(36).substr(2, 8),
-            productId,
-            productName: product.name,
-            type: 'adjustment',
-            quantity: delta,
-            previousStock: oldTotal,
-            newStock: newTotal,
-            sourceLocation: locName,
-            reference: "ADJ-".concat(new Date().getFullYear()),
-            performedBy: (currentUser === null || currentUser === void 0 ? void 0 : currentUser.name) || business.name,
-            timestamp: new Date().toISOString(),
-            reason
-        };
-        setStockMovements((prev)=>[
-                movement,
-                ...prev
-            ]);
-        fetch('/api/stock-movements', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                ...movement,
-                businessId: business.id
-            })
-        }).catch(()=>{});
-        addNotification('success', 'Stock ajusté', "Nouveau stock pour ".concat(product.name, ": ").concat(newTotal, " unités."));
-    };
-    const transferStock = (productId, fromLocationId, toLocationId, qty)=>{
-        const product = products.find((p)=>p.id === productId);
-        if (!product) return;
-        const fromLoc = locations.find((l)=>l.id === fromLocationId);
-        const toLoc = locations.find((l)=>l.id === toLocationId);
-        const fromStock = product.locationStocks[fromLocationId] || 0;
-        const toStock = product.locationStocks[toLocationId] || 0;
-        if (fromStock < qty) {
-            addNotification('error', 'Transfert impossible', "Stock insuffisant à l'emplacement source (".concat(fromStock, " disponible)."));
-            return;
+    const saveMovement = async (productId, change)=>{
+        const selection = businessSelectionRevisionRef.current;
+        try {
+            const response = await fetch('/api/stock-movements', {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    businessId: business.id,
+                    productId,
+                    ...change,
+                    performedBy: (currentUser === null || currentUser === void 0 ? void 0 : currentUser.name) || business.name
+                })
+            });
+            const result = await response.json();
+            if (selection !== businessSelectionRevisionRef.current) return false;
+            if (!response.ok) throw new Error(result.error);
+            setProducts((prev)=>prev.map((p)=>p.id === productId ? {
+                        ...p,
+                        stock: result.stock,
+                        locationStocks: result.locationStocks
+                    } : p));
+            var _result_movements;
+            const movements = (_result_movements = result.movements) !== null && _result_movements !== void 0 ? _result_movements : [
+                result.movement
+            ];
+            setStockMovements((prev)=>[
+                    ...movements,
+                    ...prev
+                ]);
+            addNotification('success', 'targetId' in change ? 'Transfert effectué' : 'Stock mis à jour', movements[0].productName);
+            return true;
+        } catch (error) {
+            if (selection === businessSelectionRevisionRef.current) {
+                addNotification('error', 'Stock non confirmé', error instanceof Error ? error.message : 'Vérifiez votre connexion.');
+            }
+            return false;
         }
-        const updatedLocationStocks = {
-            ...product.locationStocks,
-            [fromLocationId]: fromStock - qty,
-            [toLocationId]: toStock + qty
-        };
-        setProducts((prev)=>prev.map((p)=>{
-                if (p.id !== productId) return p;
-                return {
-                    ...p,
-                    locationStocks: updatedLocationStocks
-                };
-            }));
-        fetch("/api/products/".concat(productId), {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                locationStocks: updatedLocationStocks
-            })
-        }).catch(()=>{});
-        const movement = {
-            id: 'mov_' + Math.random().toString(36).substr(2, 8),
-            productId,
-            productName: product.name,
-            type: 'transfer',
-            quantity: qty,
-            previousStock: product.stock,
-            newStock: product.stock,
-            sourceLocation: (fromLoc === null || fromLoc === void 0 ? void 0 : fromLoc.name) || fromLocationId,
-            targetLocation: (toLoc === null || toLoc === void 0 ? void 0 : toLoc.name) || toLocationId,
-            reference: "TRF-".concat(Math.floor(1000 + Math.random() * 9000)),
-            performedBy: (currentUser === null || currentUser === void 0 ? void 0 : currentUser.name) || business.name,
-            timestamp: new Date().toISOString(),
-            reason: "Transfert inter-succursales (".concat(qty, " unités)")
-        };
-        setStockMovements((prev)=>[
-                movement,
-                ...prev
-            ]);
-        fetch('/api/stock-movements', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                ...movement,
-                businessId: business.id
-            })
-        }).catch(()=>{});
-        addNotification('success', 'Transfert complété', "".concat(qty, "x ").concat(product.name, " transférés vers ").concat(toLoc === null || toLoc === void 0 ? void 0 : toLoc.name, "."));
     };
+    const adjustStock = (productId, locationId, delta, reason)=>saveMovement(productId, {
+            sourceId: locationId,
+            quantity: delta,
+            reason
+        });
+    const distributeStock = (product, amounts, existing, reason)=>saveMovement(product.id, {
+            amounts,
+            existing,
+            reason,
+            expectedStock: product.stock,
+            expectedLocations: product.locationStocks
+        });
+    const transferStock = (productId, from, to, qty)=>saveMovement(productId, {
+            sourceId: from,
+            targetId: to,
+            quantity: qty,
+            reason: 'Transfert entre boutiques'
+        });
     // Orders
     const createOrder = (orderData)=>{
         var _orderData_paymentMethod;
-        const orderNumber = "RK-".concat(Math.floor(1025 + Math.random() * 500));
+        const companyPrefix = (business.name || 'Entreprise').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z]/g, '').slice(0, 3).toUpperCase() || 'ENT';
+        const orderNumber = "".concat(companyPrefix, "-").concat(Math.floor(1025 + Math.random() * 500));
         const newOrder = {
             id: 'ord_' + Math.random().toString(36).substr(2, 8),
             orderNumber,
@@ -2275,6 +2230,7 @@ const BusinessProvider = (param)=>{
             updateProduct,
             deleteProduct,
             adjustStock,
+            distributeStock,
             transferStock,
             stockMovements,
             orders,
@@ -2302,6 +2258,8 @@ const BusinessProvider = (param)=>{
             updateEmployeeRole,
             toggleEmployeeStatus,
             websiteConfig,
+            websiteStatus,
+            retryWebsiteLoad: ()=>void loadWebsite(business.id),
             updateWebsiteConfig,
             undoWebsiteChange,
             redoWebsiteChange,
@@ -2325,11 +2283,11 @@ const BusinessProvider = (param)=>{
         children: children
     }, void 0, false, {
         fileName: "[project]/src/context/BusinessContext.tsx",
-        lineNumber: 1439,
+        lineNumber: 1377,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(BusinessProvider, "XjG+ikG9Z9fSC+VgmCMX5akhxRs=");
+_s(BusinessProvider, "xIxnGidKHB9LttV+bFsv5OTdYHI=");
 _c = BusinessProvider;
 const useBusiness = ()=>{
     _s1();

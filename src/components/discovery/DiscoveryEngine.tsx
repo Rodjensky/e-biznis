@@ -64,6 +64,8 @@ const matchesSearchTerms = (value: string, terms: string[]) => {
   return matchedTerms >= Math.max(1, Math.ceil(terms.length * 0.6));
 };
 
+const slogan = 'Le premier moteur de recherche pour le business en Haïti !';
+
 export const DiscoveryEngine: React.FC = () => {
   const {
     formatMoney,
@@ -122,6 +124,7 @@ export const DiscoveryEngine: React.FC = () => {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const guideSectionRef = useRef<HTMLElement>(null);
+  const guideAnimationStartedRef = useRef(false);
   const [guideVisible, setGuideVisible] = useState(false);
 
   useEffect(() => {
@@ -130,12 +133,13 @@ export const DiscoveryEngine: React.FC = () => {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        if (entries[0]?.isIntersecting && !guideAnimationStartedRef.current) {
+          guideAnimationStartedRef.current = true;
           setGuideVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.35 }
     );
 
     observer.observe(el);
@@ -254,7 +258,14 @@ export const DiscoveryEngine: React.FC = () => {
       <div id="decouverte" className="relative bg-white border-b border-slate-100 px-4 py-16 md:py-20 overflow-hidden">
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
           <p className="font-script text-2xl md:text-3xl text-slate-700 font-medium">
-            Le premier moteur de recherche pour le business en Haïti !
+            <span className="sr-only">{slogan}</span>
+            <span aria-hidden="true" className="font-script">
+              {Array.from(slogan, (letter, index) => (
+                <span key={index} className="slogan-letter" style={{ animationDelay: `${index * 95}ms` }}>
+                  {letter}
+                </span>
+              ))}
+            </span>
           </p>
 
           <h1 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 leading-tight">
@@ -338,6 +349,7 @@ export const DiscoveryEngine: React.FC = () => {
             )}
           </div>
 
+          {false && <>
           {/* Discovery by Need Quick Links without background or colored icons */}
           <div className="flex items-center justify-center gap-x-4 gap-y-1.5 flex-wrap text-xs pt-1 text-slate-500">
             <span className="text-[11px] text-slate-400 font-medium">Recherches populaires :</span>
@@ -360,6 +372,7 @@ export const DiscoveryEngine: React.FC = () => {
               </button>
             ))}
           </div>
+          </>}
 
           {/* Extracted NLP Intent Banner */}
           {parsedIntent.detectedKeywords.length > 0 && (

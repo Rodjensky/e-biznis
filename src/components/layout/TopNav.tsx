@@ -388,7 +388,9 @@ export const TopNav: React.FC = () => {
 
         {/* Return to Public Portal Button */}
         <button
+          type="button"
           onClick={() => {
+            if (!window.confirm('Voulez-vous quitter l’espace de gestion et revenir au portail public ?')) return;
             setAppMode('discovery');
             setActiveTab('dashboard');
           }}

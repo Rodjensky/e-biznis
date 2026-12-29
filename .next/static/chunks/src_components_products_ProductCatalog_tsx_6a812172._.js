@@ -35,7 +35,7 @@ var _s = __turbopack_context__.k.signature();
 const ProductCatalog = ()=>{
     var _websiteConfig_pages;
     _s();
-    const { products, addProduct, updateProduct, deleteProduct, formatMoney, activeLocation, locationFilterId, locations, websiteConfig, addNotification, exchangeRate, activeTab, business } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
+    const { products, addProduct, updateProduct, deleteProduct, formatMoney, activeLocation, locationFilterId, locations, websiteConfig, updateWebsiteConfig, addNotification, exchangeRate, activeTab, business } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
     const [searchQuery, setSearchQuery] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('all');
     const [categoryViewSelection, setCategoryViewSelection] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
@@ -149,7 +149,7 @@ const ProductCatalog = ()=>{
                     children: title
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                    lineNumber: 135,
+                    lineNumber: 136,
                     columnNumber: 7
                 }, ("TURBOPACK compile-time value", void 0)),
                 configured ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -163,13 +163,13 @@ const ProductCatalog = ()=>{
                                     children: formatHTG(margin.profit)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 137,
+                                    lineNumber: 138,
                                     columnNumber: 142
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                            lineNumber: 137,
+                            lineNumber: 138,
                             columnNumber: 9
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -186,13 +186,13 @@ const ProductCatalog = ()=>{
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 138,
+                                    lineNumber: 139,
                                     columnNumber: 80
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                            lineNumber: 138,
+                            lineNumber: 139,
                             columnNumber: 9
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -204,7 +204,7 @@ const ProductCatalog = ()=>{
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                            lineNumber: 139,
+                            lineNumber: 140,
                             columnNumber: 9
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
@@ -213,13 +213,13 @@ const ProductCatalog = ()=>{
                     children: "Non configuré"
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                    lineNumber: 140,
+                    lineNumber: 141,
                     columnNumber: 13
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-            lineNumber: 134,
+            lineNumber: 135,
             columnNumber: 5
         }, ("TURBOPACK compile-time value", void 0));
     const getStockForSelectedScope = (product)=>{
@@ -250,10 +250,52 @@ const ProductCatalog = ()=>{
         for (const section of page.sections.filter((item)=>item.type === 'featured_products')){
             const isCatalog = /boutique|catalogue|produits|shop/i.test("".concat(page.title, " ").concat(page.slug));
             var _section_productIds;
-            const ids = (_section_productIds = section.productIds) !== null && _section_productIds !== void 0 ? _section_productIds : products.slice(0, isCatalog ? 20 : 4).map((product)=>product.id);
+            // Une section sans sélection explicite démarre toujours avec les 3 premiers produits.
+            const ids = (_section_productIds = section.productIds) !== null && _section_productIds !== void 0 ? _section_productIds : products.slice(0, 3).map((product)=>product.id);
             ids.forEach((id)=>featuredProductIds.add(id));
         }
     }
+    const toggleFeaturedProduct = (productId)=>{
+        var _websiteConfig_pages, _pages_;
+        const pages = ((_websiteConfig_pages = websiteConfig.pages) === null || _websiteConfig_pages === void 0 ? void 0 : _websiteConfig_pages.length) ? websiteConfig.pages : [
+            {
+                id: 'home',
+                title: 'Accueil',
+                slug: '/',
+                sections: websiteConfig.sections
+            }
+        ];
+        const allFeaturedIds = new Set();
+        pages.forEach((page)=>page.sections.filter((section)=>section.type === 'featured_products').forEach((section)=>(section.productIds || products.slice(0, 3).map((product)=>product.id)).forEach((id)=>allFeaturedIds.add(id))));
+        const current = [
+            ...allFeaturedIds
+        ].slice(0, 4);
+        if (current.includes(productId) && current.length <= 3) {
+            addNotification('warning', 'Minimum de favoris atteint', 'Vous devez conserver au moins 3 produits favoris.');
+            return;
+        }
+        if (!current.includes(productId) && current.length >= 4) {
+            addNotification('warning', 'Maximum de favoris atteint', 'Vous ne pouvez pas avoir plus de 4 produits favoris.');
+            return;
+        }
+        const next = current.includes(productId) ? current.filter((id)=>id !== productId) : [
+            ...current,
+            productId
+        ];
+        updateWebsiteConfig({
+            sections: ((_pages_ = pages[0]) === null || _pages_ === void 0 ? void 0 : _pages_.id) === 'home' ? pages[0].sections.map((section)=>section.type === 'featured_products' ? {
+                    ...section,
+                    productIds: next
+                } : section) : websiteConfig.sections,
+            pages: pages.map((page)=>({
+                    ...page,
+                    sections: page.sections.map((section)=>section.type === 'featured_products' ? {
+                            ...section,
+                            productIds: next
+                        } : section)
+                }))
+        });
+    };
     const handleOpenAddModal = (prodToEdit)=>{
         setFormImageFile(null);
         setFormImagePreview('');
@@ -449,7 +491,7 @@ const ProductCatalog = ()=>{
                                 children: activeTab === 'categories' ? 'Catégories de produits' : 'Produits & Catalogue E-commerce'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 349,
+                                lineNumber: 368,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -457,13 +499,13 @@ const ProductCatalog = ()=>{
                                 children: activeTab === 'categories' ? categoryViewSelection ? "Produits de la catégorie ".concat(categoryViewSelection, " · ").concat(activeLocation.name) : "Catégories de ".concat(activeLocation.name) : 'Gérez votre inventaire centralisé synchronisé sur votre site web, la caisse POS et la Marketplace Haïti.'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 352,
+                                lineNumber: 371,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 348,
+                        lineNumber: 367,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     activeTab !== 'categories' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -474,20 +516,20 @@ const ProductCatalog = ()=>{
                                 className: "w-4 h-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 361,
+                                lineNumber: 380,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             "Nouveau Produit"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 357,
+                        lineNumber: 376,
                         columnNumber: 40
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                lineNumber: 347,
+                lineNumber: 366,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             activeTab === 'categories' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -500,7 +542,7 @@ const ProductCatalog = ()=>{
                                 children: "Ajouter une catégorie"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 369,
+                                lineNumber: 388,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -519,7 +561,7 @@ const ProductCatalog = ()=>{
                                         className: "min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 371,
+                                        lineNumber: 390,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -529,19 +571,19 @@ const ProductCatalog = ()=>{
                                         children: "Ajouter"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 372,
+                                        lineNumber: 391,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 370,
+                                lineNumber: 389,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 368,
+                        lineNumber: 387,
                         columnNumber: 38
                     }, ("TURBOPACK compile-time value", void 0)),
                     categoryViewSelection && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -551,7 +593,7 @@ const ProductCatalog = ()=>{
                         children: "← Toutes les catégories"
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 375,
+                        lineNumber: 394,
                         columnNumber: 37
                     }, ("TURBOPACK compile-time value", void 0)),
                     !categoryViewSelection ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -569,12 +611,12 @@ const ProductCatalog = ()=>{
                                             className: "h-5 w-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 380,
+                                            lineNumber: 399,
                                             columnNumber: 165
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 380,
+                                        lineNumber: 399,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -585,7 +627,7 @@ const ProductCatalog = ()=>{
                                                 children: category
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 381,
+                                                lineNumber: 400,
                                                 columnNumber: 50
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -597,13 +639,13 @@ const ProductCatalog = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 381,
+                                                lineNumber: 400,
                                                 columnNumber: 143
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 381,
+                                        lineNumber: 400,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -611,19 +653,19 @@ const ProductCatalog = ()=>{
                                         children: "Voir"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 382,
+                                        lineNumber: 401,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, category, true, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 379,
+                                lineNumber: 398,
                                 columnNumber: 22
                             }, ("TURBOPACK compile-time value", void 0));
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 376,
+                        lineNumber: 395,
                         columnNumber: 37
                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
                         className: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",
@@ -640,7 +682,7 @@ const ProductCatalog = ()=>{
                                             className: "h-14 w-14 rounded-xl bg-slate-100 object-cover"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 387,
+                                            lineNumber: 406,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -651,7 +693,7 @@ const ProductCatalog = ()=>{
                                                     children: product.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 388,
+                                                    lineNumber: 407,
                                                     columnNumber: 47
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -662,7 +704,7 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 388,
+                                                    lineNumber: 407,
                                                     columnNumber: 140
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -673,19 +715,19 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 388,
+                                                    lineNumber: 407,
                                                     columnNumber: 215
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 388,
+                                            lineNumber: 407,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, product.id, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 386,
+                                    lineNumber: 405,
                                     columnNumber: 110
                                 }, ("TURBOPACK compile-time value", void 0));
                             }),
@@ -694,13 +736,13 @@ const ProductCatalog = ()=>{
                                 children: "Aucun produit dans cette catégorie pour cette succursale."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 390,
+                                lineNumber: 409,
                                 columnNumber: 109
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 385,
+                        lineNumber: 404,
                         columnNumber: 24
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
@@ -716,7 +758,7 @@ const ProductCatalog = ()=>{
                                         className: "w-4 h-4 text-slate-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 398,
+                                        lineNumber: 417,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -727,13 +769,13 @@ const ProductCatalog = ()=>{
                                         className: "bg-transparent text-slate-900 dark:text-white placeholder-slate-400 outline-none w-full"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 399,
+                                        lineNumber: 418,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 397,
+                                lineNumber: 416,
                                 columnNumber: 9
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -749,7 +791,7 @@ const ProductCatalog = ()=>{
                                                 children: "Toutes les Catégories"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 414,
+                                                lineNumber: 433,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             categories.filter((c)=>c !== 'all').map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -757,13 +799,13 @@ const ProductCatalog = ()=>{
                                                     children: cat
                                                 }, cat, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 416,
+                                                    lineNumber: 435,
                                                     columnNumber: 15
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 409,
+                                        lineNumber: 428,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -776,7 +818,7 @@ const ProductCatalog = ()=>{
                                                 children: "Tous les Statuts"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 425,
+                                                lineNumber: 444,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -784,7 +826,7 @@ const ProductCatalog = ()=>{
                                                 children: "Publiés"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 426,
+                                                lineNumber: 445,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -792,7 +834,7 @@ const ProductCatalog = ()=>{
                                                 children: "Brouillons"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 427,
+                                                lineNumber: 446,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -800,13 +842,13 @@ const ProductCatalog = ()=>{
                                                 children: "Archivés"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 428,
+                                                lineNumber: 447,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 420,
+                                        lineNumber: 439,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -823,12 +865,12 @@ const ProductCatalog = ()=>{
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 431,
+                                                    lineNumber: 450,
                                                     columnNumber: 265
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 431,
+                                                lineNumber: 450,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -841,30 +883,30 @@ const ProductCatalog = ()=>{
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 432,
+                                                    lineNumber: 451,
                                                     columnNumber: 267
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 432,
+                                                lineNumber: 451,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 430,
+                                        lineNumber: 449,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 408,
+                                lineNumber: 427,
                                 columnNumber: 9
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 396,
+                        lineNumber: 415,
                         columnNumber: 7
                     }, ("TURBOPACK compile-time value", void 0)),
                     displayMode === 'table' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -883,7 +925,7 @@ const ProductCatalog = ()=>{
                                                     children: "Produit"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 443,
+                                                    lineNumber: 462,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -891,7 +933,7 @@ const ProductCatalog = ()=>{
                                                     children: "SKU & Marque"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 444,
+                                                    lineNumber: 463,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -899,7 +941,7 @@ const ProductCatalog = ()=>{
                                                     children: "Prix Public"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 445,
+                                                    lineNumber: 464,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -907,7 +949,7 @@ const ProductCatalog = ()=>{
                                                     children: "Coût"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 446,
+                                                    lineNumber: 465,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 locationFilterId === 'all' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -917,7 +959,7 @@ const ProductCatalog = ()=>{
                                                                 children: location.name
                                                             }, location.id, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 449,
+                                                                lineNumber: 468,
                                                                 columnNumber: 50
                                                             }, ("TURBOPACK compile-time value", void 0))),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -925,7 +967,7 @@ const ProductCatalog = ()=>{
                                                             children: "Total réseau"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 450,
+                                                            lineNumber: 469,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -933,7 +975,7 @@ const ProductCatalog = ()=>{
                                                             children: "Non réparti"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 451,
+                                                            lineNumber: 470,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
@@ -945,7 +987,7 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 454,
+                                                    lineNumber: 473,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -953,7 +995,7 @@ const ProductCatalog = ()=>{
                                                     children: "Canaux"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 456,
+                                                    lineNumber: 475,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -961,7 +1003,7 @@ const ProductCatalog = ()=>{
                                                     children: "Statut"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 457,
+                                                    lineNumber: 476,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -969,18 +1011,18 @@ const ProductCatalog = ()=>{
                                                     children: "Actions"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 458,
+                                                    lineNumber: 477,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 442,
+                                            lineNumber: 461,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 441,
+                                        lineNumber: 460,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -1002,7 +1044,7 @@ const ProductCatalog = ()=>{
                                                                     className: "w-10 h-10 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700 flex-shrink-0"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 469,
+                                                                    lineNumber: 488,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1012,7 +1054,7 @@ const ProductCatalog = ()=>{
                                                                             children: p.name
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                            lineNumber: 471,
+                                                                            lineNumber: 490,
                                                                             columnNumber: 27
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1020,24 +1062,24 @@ const ProductCatalog = ()=>{
                                                                             children: p.category
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                            lineNumber: 472,
+                                                                            lineNumber: 491,
                                                                             columnNumber: 27
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 470,
+                                                                    lineNumber: 489,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 468,
+                                                            lineNumber: 487,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 467,
+                                                        lineNumber: 486,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1048,7 +1090,7 @@ const ProductCatalog = ()=>{
                                                                 children: p.sku
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 477,
+                                                                lineNumber: 496,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1056,13 +1098,13 @@ const ProductCatalog = ()=>{
                                                                 children: p.brand
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 478,
+                                                                lineNumber: 497,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 476,
+                                                        lineNumber: 495,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1075,7 +1117,7 @@ const ProductCatalog = ()=>{
                                                                     children: formatMoney(p.salePrice)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 483,
+                                                                    lineNumber: 502,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1083,18 +1125,18 @@ const ProductCatalog = ()=>{
                                                                     children: formatMoney(p.price)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 484,
+                                                                    lineNumber: 503,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 482,
+                                                            lineNumber: 501,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)) : formatMoney(p.price)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 480,
+                                                        lineNumber: 499,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1102,7 +1144,7 @@ const ProductCatalog = ()=>{
                                                         children: formatMoney(p.cost)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 490,
+                                                        lineNumber: 509,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     locationFilterId === 'all' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1115,7 +1157,7 @@ const ProductCatalog = ()=>{
                                                                     children: (_p_locationStocks_location_id = (_p_locationStocks = p.locationStocks) === null || _p_locationStocks === void 0 ? void 0 : _p_locationStocks[location.id]) !== null && _p_locationStocks_location_id !== void 0 ? _p_locationStocks_location_id : 0
                                                                 }, location.id, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 496,
+                                                                    lineNumber: 515,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0));
                                                             }),
@@ -1127,7 +1169,7 @@ const ProductCatalog = ()=>{
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 500,
+                                                                lineNumber: 519,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1135,7 +1177,7 @@ const ProductCatalog = ()=>{
                                                                 children: Object.keys(p.locationStocks || {}).length === 0 ? p.stock : 0
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 501,
+                                                                lineNumber: 520,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
@@ -1152,7 +1194,7 @@ const ProductCatalog = ()=>{
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 506,
+                                                                    lineNumber: 525,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 isLowStock && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1160,18 +1202,18 @@ const ProductCatalog = ()=>{
                                                                     children: "FAIBLE"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 509,
+                                                                    lineNumber: 528,
                                                                     columnNumber: 42
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 505,
+                                                            lineNumber: 524,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 504,
+                                                        lineNumber: 523,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1185,12 +1227,12 @@ const ProductCatalog = ()=>{
                                                                         className: "w-3.5 h-3.5 text-blue-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                        lineNumber: 515,
+                                                                        lineNumber: 534,
                                                                         columnNumber: 83
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 515,
+                                                                    lineNumber: 534,
                                                                     columnNumber: 60
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 p.channels.includes('pos') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1199,12 +1241,12 @@ const ProductCatalog = ()=>{
                                                                         className: "w-3.5 h-3.5 text-emerald-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                        lineNumber: 516,
+                                                                        lineNumber: 535,
                                                                         columnNumber: 81
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 516,
+                                                                    lineNumber: 535,
                                                                     columnNumber: 56
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 p.channels.includes('marketplace') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1213,23 +1255,23 @@ const ProductCatalog = ()=>{
                                                                         className: "w-3.5 h-3.5 text-cyan-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                        lineNumber: 517,
+                                                                        lineNumber: 536,
                                                                         columnNumber: 96
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 517,
+                                                                    lineNumber: 536,
                                                                     columnNumber: 64
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 514,
+                                                            lineNumber: 533,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 513,
+                                                        lineNumber: 532,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1239,12 +1281,12 @@ const ProductCatalog = ()=>{
                                                             children: p.status
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 521,
+                                                            lineNumber: 540,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 520,
+                                                        lineNumber: 539,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1260,12 +1302,12 @@ const ProductCatalog = ()=>{
                                                                         className: "w-3.5 h-3.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                        lineNumber: 532,
+                                                                        lineNumber: 551,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 527,
+                                                                    lineNumber: 546,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1276,51 +1318,51 @@ const ProductCatalog = ()=>{
                                                                         className: "w-3.5 h-3.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                        lineNumber: 539,
+                                                                        lineNumber: 558,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 534,
+                                                                    lineNumber: 553,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 526,
+                                                            lineNumber: 545,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 525,
+                                                        lineNumber: 544,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, p.id, true, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 466,
+                                                lineNumber: 485,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0));
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 461,
+                                        lineNumber: 480,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 440,
+                                lineNumber: 459,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                            lineNumber: 439,
+                            lineNumber: 458,
                             columnNumber: 9
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 438,
+                        lineNumber: 457,
                         columnNumber: 34
                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5",
@@ -1340,24 +1382,26 @@ const ProductCatalog = ()=>{
                                                 className: "h-28 w-full rounded-xl bg-slate-100 object-cover"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 556,
+                                                lineNumber: 575,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
-                                            isFeatured && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                title: "Déjà affiché sur le site",
-                                                "aria-label": "Déjà affiché sur le site",
-                                                className: "absolute left-5 top-5 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                type: "button",
+                                                title: isFeatured ? 'Retirer des produits phares' : 'Ajouter aux produits phares',
+                                                "aria-label": isFeatured ? 'Retirer des produits phares' : 'Ajouter aux produits phares',
+                                                onClick: ()=>toggleFeaturedProduct(product.id),
+                                                className: "absolute left-5 top-5 flex h-7 w-7 items-center justify-center rounded-full shadow transition-colors ".concat(isFeatured ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-500 hover:bg-amber-200'),
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$star$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Star$3e$__["Star"], {
                                                     className: "h-4 w-4 fill-current"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 557,
-                                                    columnNumber: 230
+                                                    lineNumber: 576,
+                                                    columnNumber: 470
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 557,
-                                                columnNumber: 30
+                                                lineNumber: 576,
+                                                columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "absolute right-5 top-5 rounded-md bg-slate-900/85 px-2 py-1 text-[10px] font-bold text-white",
@@ -1367,13 +1411,13 @@ const ProductCatalog = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 558,
+                                                lineNumber: 577,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 555,
+                                        lineNumber: 574,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1390,7 +1434,7 @@ const ProductCatalog = ()=>{
                                                                 children: product.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 561,
+                                                                lineNumber: 580,
                                                                 columnNumber: 96
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1401,13 +1445,13 @@ const ProductCatalog = ()=>{
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 561,
+                                                                lineNumber: 580,
                                                                 columnNumber: 189
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 561,
+                                                        lineNumber: 580,
                                                         columnNumber: 71
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1415,13 +1459,13 @@ const ProductCatalog = ()=>{
                                                         children: product.status
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 561,
+                                                        lineNumber: 580,
                                                         columnNumber: 274
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 561,
+                                                lineNumber: 580,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1434,7 +1478,7 @@ const ProductCatalog = ()=>{
                                                                 children: formatMoney(product.salePrice || product.price)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 562,
+                                                                lineNumber: 581,
                                                                 columnNumber: 129
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             isLowStock && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1442,13 +1486,13 @@ const ProductCatalog = ()=>{
                                                                 children: "Stock faible"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 562,
+                                                                lineNumber: 581,
                                                                 columnNumber: 241
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 562,
+                                                        lineNumber: 581,
                                                         columnNumber: 124
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1463,12 +1507,12 @@ const ProductCatalog = ()=>{
                                                                     className: "h-4 w-4"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 562,
+                                                                    lineNumber: 581,
                                                                     columnNumber: 578
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 562,
+                                                                lineNumber: 581,
                                                                 columnNumber: 367
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1480,24 +1524,24 @@ const ProductCatalog = ()=>{
                                                                     className: "h-4 w-4"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                    lineNumber: 562,
+                                                                    lineNumber: 581,
                                                                     columnNumber: 803
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 562,
+                                                                lineNumber: 581,
                                                                 columnNumber: 616
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 562,
+                                                        lineNumber: 581,
                                                         columnNumber: 326
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 562,
+                                                lineNumber: 581,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             locationFilterId === 'all' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1515,7 +1559,7 @@ const ProductCatalog = ()=>{
                                                             ]
                                                         }, location.id, true, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 563,
+                                                            lineNumber: 582,
                                                             columnNumber: 162
                                                         }, ("TURBOPACK compile-time value", void 0));
                                                     }),
@@ -1527,31 +1571,31 @@ const ProductCatalog = ()=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 563,
+                                                        lineNumber: 582,
                                                         columnNumber: 368
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                lineNumber: 563,
+                                                lineNumber: 582,
                                                 columnNumber: 46
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 560,
+                                        lineNumber: 579,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, product.id, true, {
                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                lineNumber: 554,
+                                lineNumber: 573,
                                 columnNumber: 18
                             }, ("TURBOPACK compile-time value", void 0));
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                        lineNumber: 549,
+                        lineNumber: 568,
                         columnNumber: 16
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
@@ -1571,7 +1615,7 @@ const ProductCatalog = ()=>{
                                     children: editingProduct ? 'Modifier le produit' : 'Ajouter un nouveau produit'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 581,
+                                    lineNumber: 600,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1581,18 +1625,18 @@ const ProductCatalog = ()=>{
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                        lineNumber: 588,
+                                        lineNumber: 607,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 584,
+                                    lineNumber: 603,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                            lineNumber: 580,
+                            lineNumber: 599,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -1609,7 +1653,7 @@ const ProductCatalog = ()=>{
                                                     children: "Nom du produit *"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 595,
+                                                    lineNumber: 614,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1621,13 +1665,13 @@ const ProductCatalog = ()=>{
                                                     className: "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 596,
+                                                    lineNumber: 615,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 594,
+                                            lineNumber: 613,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1640,7 +1684,7 @@ const ProductCatalog = ()=>{
                                                             children: "Catégorie *"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 600,
+                                                            lineNumber: 619,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1650,13 +1694,13 @@ const ProductCatalog = ()=>{
                                                             children: "＋ Ajouter une catégorie"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 601,
+                                                            lineNumber: 620,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 599,
+                                                    lineNumber: 618,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -1669,12 +1713,12 @@ const ProductCatalog = ()=>{
                                                             children: category
                                                         }, category, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 604,
+                                                            lineNumber: 623,
                                                             columnNumber: 56
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 603,
+                                                    lineNumber: 622,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 isAddingCategory && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1694,7 +1738,7 @@ const ProductCatalog = ()=>{
                                                             className: "min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 606,
+                                                            lineNumber: 625,
                                                             columnNumber: 73
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1704,25 +1748,25 @@ const ProductCatalog = ()=>{
                                                             children: "Ajouter"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 606,
+                                                            lineNumber: 625,
                                                             columnNumber: 436
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 606,
+                                                    lineNumber: 625,
                                                     columnNumber: 40
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 598,
+                                            lineNumber: 617,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 593,
+                                    lineNumber: 612,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1738,14 +1782,14 @@ const ProductCatalog = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 611,
+                                                            lineNumber: 630,
                                                             columnNumber: 167
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Conditionnement & achat (caisse / carton)"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 611,
+                                                    lineNumber: 630,
                                                     columnNumber: 74
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1753,13 +1797,13 @@ const ProductCatalog = ()=>{
                                                     children: "Optionnel si vendu uniquement à l’unité"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 611,
+                                                    lineNumber: 630,
                                                     columnNumber: 242
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 611,
+                                            lineNumber: 630,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1778,7 +1822,7 @@ const ProductCatalog = ()=>{
                                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 613,
+                                                            lineNumber: 632,
                                                             columnNumber: 121
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1786,13 +1830,13 @@ const ProductCatalog = ()=>{
                                                             children: "Nombre d’unités contenues dans une caisse"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 613,
+                                                            lineNumber: 632,
                                                             columnNumber: 408
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 613,
+                                                    lineNumber: 632,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -1809,7 +1853,7 @@ const ProductCatalog = ()=>{
                                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 614,
+                                                            lineNumber: 633,
                                                             columnNumber: 124
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1817,25 +1861,25 @@ const ProductCatalog = ()=>{
                                                             children: "Prix total payé au fournisseur pour une caisse"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 614,
+                                                            lineNumber: 633,
                                                             columnNumber: 432
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 614,
+                                                    lineNumber: 633,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 612,
+                                            lineNumber: 631,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 610,
+                                    lineNumber: 629,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1851,7 +1895,7 @@ const ProductCatalog = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 619,
+                                                            lineNumber: 638,
                                                             columnNumber: 167
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Stock initial · ",
@@ -1859,7 +1903,7 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 619,
+                                                    lineNumber: 638,
                                                     columnNumber: 74
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1867,13 +1911,13 @@ const ProductCatalog = ()=>{
                                                     children: "Décomposition en caisses entières et unités ouvertes"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 619,
+                                                    lineNumber: 638,
                                                     columnNumber: 240
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 619,
+                                            lineNumber: 638,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1892,7 +1936,7 @@ const ProductCatalog = ()=>{
                                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white disabled:opacity-60"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 621,
+                                                            lineNumber: 640,
                                                             columnNumber: 121
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1900,13 +1944,13 @@ const ProductCatalog = ()=>{
                                                             children: "Nombre de caisses complètes et fermées"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 621,
+                                                            lineNumber: 640,
                                                             columnNumber: 466
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 621,
+                                                    lineNumber: 640,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -1922,7 +1966,7 @@ const ProductCatalog = ()=>{
                                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white disabled:opacity-60"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 622,
+                                                            lineNumber: 641,
                                                             columnNumber: 122
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1930,19 +1974,19 @@ const ProductCatalog = ()=>{
                                                             children: "Unités déjà ouvertes ou vendues à l’unité"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 622,
+                                                            lineNumber: 641,
                                                             columnNumber: 469
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 622,
+                                                    lineNumber: 641,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 620,
+                                            lineNumber: 639,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         editingProduct && locationFilterId === 'all' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1950,13 +1994,13 @@ const ProductCatalog = ()=>{
                                             children: "Choisissez une succursale pour modifier son stock."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 624,
+                                            lineNumber: 643,
                                             columnNumber: 66
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 618,
+                                    lineNumber: 637,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1977,13 +2021,13 @@ const ProductCatalog = ()=>{
                                                     className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 628,
+                                                    lineNumber: 647,
                                                     columnNumber: 136
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 628,
+                                            lineNumber: 647,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2000,7 +2044,7 @@ const ProductCatalog = ()=>{
                                                     className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 629,
+                                                    lineNumber: 648,
                                                     columnNumber: 135
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2008,19 +2052,19 @@ const ProductCatalog = ()=>{
                                                     children: "Prix spécial si le client achète la caisse entière"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 629,
+                                                    lineNumber: 648,
                                                     columnNumber: 438
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 629,
+                                            lineNumber: 648,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 627,
+                                    lineNumber: 646,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -2036,14 +2080,14 @@ const ProductCatalog = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 633,
+                                                            lineNumber: 652,
                                                             columnNumber: 167
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Vente en lot (optionnel)"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 633,
+                                                    lineNumber: 652,
                                                     columnNumber: 74
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2051,13 +2095,13 @@ const ProductCatalog = ()=>{
                                                     children: "Ex: paquet de 3 ou 6 unités"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 633,
+                                                    lineNumber: 652,
                                                     columnNumber: 227
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 633,
+                                            lineNumber: 652,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2076,13 +2120,13 @@ const ProductCatalog = ()=>{
                                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 635,
+                                                            lineNumber: 654,
                                                             columnNumber: 115
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 635,
+                                                    lineNumber: 654,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2099,25 +2143,25 @@ const ProductCatalog = ()=>{
                                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 636,
+                                                            lineNumber: 655,
                                                             columnNumber: 110
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 636,
+                                                    lineNumber: 655,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 634,
+                                            lineNumber: 653,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 632,
+                                    lineNumber: 651,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2133,13 +2177,13 @@ const ProductCatalog = ()=>{
                                             className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 640,
+                                            lineNumber: 659,
                                             columnNumber: 141
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 640,
+                                    lineNumber: 659,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2157,13 +2201,13 @@ const ProductCatalog = ()=>{
                                                     className: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 643,
+                                                    lineNumber: 662,
                                                     columnNumber: 117
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 643,
+                                            lineNumber: 662,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2176,7 +2220,7 @@ const ProductCatalog = ()=>{
                                                             children: "Fournisseur"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 645,
+                                                            lineNumber: 664,
                                                             columnNumber: 81
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2186,13 +2230,13 @@ const ProductCatalog = ()=>{
                                                             children: "＋ Ajouter un fournisseur"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 645,
+                                                            lineNumber: 664,
                                                             columnNumber: 176
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 645,
+                                                    lineNumber: 664,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2205,7 +2249,7 @@ const ProductCatalog = ()=>{
                                                             children: "Choisir un fournisseur"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 646,
+                                                            lineNumber: 665,
                                                             columnNumber: 255
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         supplierOptions.map((supplier)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2213,13 +2257,13 @@ const ProductCatalog = ()=>{
                                                                 children: supplier
                                                             }, supplier, false, {
                                                                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                                lineNumber: 646,
+                                                                lineNumber: 665,
                                                                 columnNumber: 338
                                                             }, ("TURBOPACK compile-time value", void 0)))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 646,
+                                                    lineNumber: 665,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 isAddingSupplier && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2239,7 +2283,7 @@ const ProductCatalog = ()=>{
                                                             className: "min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 647,
+                                                            lineNumber: 666,
                                                             columnNumber: 73
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2249,25 +2293,25 @@ const ProductCatalog = ()=>{
                                                             children: "Ajouter"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 647,
+                                                            lineNumber: 666,
                                                             columnNumber: 435
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 647,
+                                                    lineNumber: 666,
                                                     columnNumber: 40
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 644,
+                                            lineNumber: 663,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 642,
+                                    lineNumber: 661,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2277,7 +2321,7 @@ const ProductCatalog = ()=>{
                                             children: "Image du produit"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 651,
+                                            lineNumber: 670,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2289,7 +2333,7 @@ const ProductCatalog = ()=>{
                                                     className: "h-14 w-14 rounded-lg bg-white object-cover"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 656,
+                                                    lineNumber: 675,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "flex h-14 w-14 items-center justify-center rounded-lg bg-white text-slate-400 dark:bg-slate-700",
@@ -2297,12 +2341,12 @@ const ProductCatalog = ()=>{
                                                         className: "h-6 w-6"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                        lineNumber: 658,
+                                                        lineNumber: 677,
                                                         columnNumber: 134
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 658,
+                                                    lineNumber: 677,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2333,7 +2377,7 @@ const ProductCatalog = ()=>{
                                                             className: "w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-200 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-slate-800 dark:text-slate-300 dark:file:bg-slate-700 dark:file:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 661,
+                                                            lineNumber: 680,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2341,25 +2385,25 @@ const ProductCatalog = ()=>{
                                                             children: (formImageFile === null || formImageFile === void 0 ? void 0 : formImageFile.name) || 'PNG, JPG ou WEBP · 5 Mo maximum'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 684,
+                                                            lineNumber: 703,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 660,
+                                                    lineNumber: 679,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 654,
+                                            lineNumber: 673,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 650,
+                                    lineNumber: 669,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2369,7 +2413,7 @@ const ProductCatalog = ()=>{
                                             children: "Description"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 690,
+                                            lineNumber: 709,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -2379,13 +2423,13 @@ const ProductCatalog = ()=>{
                                             className: "w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white outline-none resize-none"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 693,
+                                            lineNumber: 712,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 689,
+                                    lineNumber: 708,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2401,7 +2445,7 @@ const ProductCatalog = ()=>{
                                                             className: "h-4 w-4 text-emerald-600"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 702,
+                                                            lineNumber: 721,
                                                             columnNumber: 172
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Stock total : ",
@@ -2410,7 +2454,7 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 702,
+                                                    lineNumber: 721,
                                                     columnNumber: 84
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2426,13 +2470,13 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 702,
+                                                    lineNumber: 721,
                                                     columnNumber: 267
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 702,
+                                            lineNumber: 721,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2444,19 +2488,19 @@ const ProductCatalog = ()=>{
                                                     children: formatHTG(configuredUnitCostHTG)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 703,
+                                                    lineNumber: 722,
                                                     columnNumber: 139
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 703,
+                                            lineNumber: 722,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 701,
+                                    lineNumber: 720,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -2472,14 +2516,14 @@ const ProductCatalog = ()=>{
                                                             className: "h-4 w-4 text-rose-600"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 707,
+                                                            lineNumber: 726,
                                                             columnNumber: 173
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Aperçu de la marge & bénéfice commercial"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 707,
+                                                    lineNumber: 726,
                                                     columnNumber: 84
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 configuredUnitCostHTG > 0 && unitSalePriceHTG < configuredUnitCostHTG && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2489,7 +2533,7 @@ const ProductCatalog = ()=>{
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                            lineNumber: 707,
+                                                            lineNumber: 726,
                                                             columnNumber: 514
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Vente à perte (",
@@ -2498,13 +2542,13 @@ const ProductCatalog = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                                    lineNumber: 707,
+                                                    lineNumber: 726,
                                                     columnNumber: 340
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 707,
+                                            lineNumber: 726,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2516,13 +2560,13 @@ const ProductCatalog = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 708,
+                                            lineNumber: 727,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 706,
+                                    lineNumber: 725,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2535,7 +2579,7 @@ const ProductCatalog = ()=>{
                                             children: "Annuler"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 716,
+                                            lineNumber: 735,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2545,40 +2589,40 @@ const ProductCatalog = ()=>{
                                             children: isUploadingImage ? 'Téléversement…' : editingProduct ? 'Mettre à jour' : 'Enregistrer le Produit'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                            lineNumber: 723,
+                                            lineNumber: 742,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                                    lineNumber: 715,
+                                    lineNumber: 734,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                            lineNumber: 592,
+                            lineNumber: 611,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                    lineNumber: 576,
+                    lineNumber: 595,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/products/ProductCatalog.tsx",
-                lineNumber: 572,
+                lineNumber: 591,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/products/ProductCatalog.tsx",
-        lineNumber: 345,
+        lineNumber: 364,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(ProductCatalog, "veL0oGviyNuQTCVs6NpxFeOAKGk=", false, function() {
+_s(ProductCatalog, "IGkaJg6YL7hYQUG6fKktoQC+OGs=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"]
     ];

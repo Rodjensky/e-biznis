@@ -2916,10 +2916,17 @@ const DashboardOverview = ()=>{
             time: new Intl.DateTimeFormat('fr-FR', {
                 weekday: 'short'
             }).format(date).replace('.', ''),
+            dateLabel: date.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'short'
+            }),
             revenue: dayOrders.reduce((sum, order)=>sum + (order.status !== 'cancelled' ? order.total : 0), 0),
             orders: dayOrders.filter((order)=>order.status !== 'cancelled').length
         };
     });
+    const weeklyTotal = chartData.reduce((sum, day)=>sum + day[metricView], 0);
+    const hasActivity = chartData.some((day)=>day[metricView] !== 0);
+    const formatMetric = (value)=>metricView === 'revenue' ? formatMoney(value) : String(value);
     const isFreshBusiness = dashboardOrders.length === 0;
     // KPIs
     const totalInventoryValue = products.reduce((sum, p)=>sum + p.cost * p.stock, 0);
@@ -2945,12 +2952,12 @@ const DashboardOverview = ()=>{
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                    lineNumber: 92,
+                                    lineNumber: 96,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 91,
+                                lineNumber: 95,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2958,13 +2965,13 @@ const DashboardOverview = ()=>{
                                 children: locationFilterId === 'all' ? "Vue d'ensemble des performances de toutes les succursales" : 'Performances de la succursale sélectionnée'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 96,
+                                lineNumber: 100,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                        lineNumber: 90,
+                        lineNumber: 94,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2978,14 +2985,14 @@ const DashboardOverview = ()=>{
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 111,
+                                        lineNumber: 115,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     "Vente Caisse POS"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 107,
+                                lineNumber: 111,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 onClick: ()=>setActiveTab('subscription'),
@@ -2996,14 +3003,14 @@ const DashboardOverview = ()=>{
                                         className: "w-3.5 h-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 120,
+                                        lineNumber: 124,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     "POS (Plan Standard)"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 115,
+                                lineNumber: 119,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3014,26 +3021,26 @@ const DashboardOverview = ()=>{
                                         className: "w-4 h-4 text-[#D21034]"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 130,
+                                        lineNumber: 134,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     "Ajouter Produit"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 126,
+                                lineNumber: 130,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                        lineNumber: 104,
+                        lineNumber: 108,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                lineNumber: 89,
+                lineNumber: 93,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3050,20 +3057,20 @@ const DashboardOverview = ()=>{
                                         children: "Chiffre d'affaires"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 141,
+                                        lineNumber: 145,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$dollar$2d$sign$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__DollarSign$3e$__["DollarSign"], {
                                         className: "w-5 h-5 text-slate-900"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 142,
+                                        lineNumber: 146,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 140,
+                                lineNumber: 144,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3074,7 +3081,7 @@ const DashboardOverview = ()=>{
                                         children: formatMoney(totalRevenue)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 145,
+                                        lineNumber: 149,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3083,24 +3090,24 @@ const DashboardOverview = ()=>{
                                             children: isFreshBusiness ? 'En attente de premières ventes' : '+100%'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 149,
+                                            lineNumber: 153,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 148,
+                                        lineNumber: 152,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 144,
+                                lineNumber: 148,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                        lineNumber: 139,
+                        lineNumber: 143,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3114,20 +3121,20 @@ const DashboardOverview = ()=>{
                                         children: "Commandes Totales"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 157,
+                                        lineNumber: 161,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$cart$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingCart$3e$__["ShoppingCart"], {
                                         className: "w-5 h-5 text-slate-900"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 158,
+                                        lineNumber: 162,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 156,
+                                lineNumber: 160,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3138,7 +3145,7 @@ const DashboardOverview = ()=>{
                                         children: totalOrdersCount
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 161,
+                                        lineNumber: 165,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3147,24 +3154,24 @@ const DashboardOverview = ()=>{
                                             children: "MonCash & NatCash connectés"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 165,
+                                            lineNumber: 169,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 164,
+                                        lineNumber: 168,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 160,
+                                lineNumber: 164,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                        lineNumber: 155,
+                        lineNumber: 159,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3178,20 +3185,20 @@ const DashboardOverview = ()=>{
                                         children: "Clients Enregistrés"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 173,
+                                        lineNumber: 177,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$users$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Users$3e$__["Users"], {
                                         className: "w-5 h-5 text-slate-900"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 174,
+                                        lineNumber: 178,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 172,
+                                lineNumber: 176,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3202,7 +3209,7 @@ const DashboardOverview = ()=>{
                                         children: totalCustomersCount
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 177,
+                                        lineNumber: 181,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3211,24 +3218,24 @@ const DashboardOverview = ()=>{
                                             children: "Base CRM & carnet d'adresses"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 181,
+                                            lineNumber: 185,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 180,
+                                        lineNumber: 184,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 176,
+                                lineNumber: 180,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                        lineNumber: 171,
+                        lineNumber: 175,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3242,20 +3249,20 @@ const DashboardOverview = ()=>{
                                         children: "Community Score"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 189,
+                                        lineNumber: 193,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$check$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldCheck$3e$__["ShieldCheck"], {
                                         className: "w-5 h-5 text-slate-900"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 190,
+                                        lineNumber: 194,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 188,
+                                lineNumber: 192,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3271,13 +3278,13 @@ const DashboardOverview = ()=>{
                                                 children: "/ 1000"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                                lineNumber: 194,
+                                                lineNumber: 198,
                                                 columnNumber: 32
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 193,
+                                        lineNumber: 197,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3287,70 +3294,71 @@ const DashboardOverview = ()=>{
                                                 className: "w-3.5 h-3.5 fill-slate-900 text-slate-900"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                                lineNumber: 197,
+                                                lineNumber: 201,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: "Nouveau Profil Certifié"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                                lineNumber: 198,
+                                                lineNumber: 202,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 196,
+                                        lineNumber: 200,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 192,
+                                lineNumber: 196,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                        lineNumber: 187,
+                        lineNumber: 191,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                lineNumber: 137,
+                lineNumber: 141,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "grid grid-cols-1 gap-6",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "bg-white py-2 space-y-4",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                    "aria-label": "Évolution des ventes",
+                    className: "min-w-0 rounded-2xl bg-white p-4 sm:p-6 ring-1 ring-slate-200 shadow-sm space-y-5",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100",
+                            className: "flex flex-col md:flex-row md:items-center justify-between gap-4",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                            className: "font-extrabold text-sm text-slate-900",
-                                            children: "Évolution des Ventes & Activité"
+                                            className: "font-bold text-base text-slate-900",
+                                            children: "Évolution des ventes"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 214,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-xs text-slate-400",
-                                            children: "Données croisées en direct (Site Web + Caisse POS + Marketplace)"
+                                            className: "mt-1 text-xs text-slate-600",
+                                            children: "Site web · Caisse POS · Marketplace"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 211,
+                                            lineNumber: 215,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                    lineNumber: 209,
+                                    lineNumber: 213,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3359,42 +3367,121 @@ const DashboardOverview = ()=>{
                                         className: "flex rounded-xl bg-slate-100 p-1 text-xs font-semibold",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                "aria-pressed": metricView === 'revenue',
                                                 onClick: ()=>setMetricView('revenue'),
-                                                className: "px-3 py-1 rounded-lg transition-colors ".concat(metricView === 'revenue' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'),
-                                                children: "Chiffre d'Affaires"
+                                                className: "px-3 py-2 rounded-lg transition-colors ".concat(metricView === 'revenue' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'),
+                                                children: "Chiffre d’affaires"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                                lineNumber: 216,
+                                                lineNumber: 220,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                "aria-pressed": metricView === 'orders',
                                                 onClick: ()=>setMetricView('orders'),
-                                                className: "px-3 py-1 rounded-lg transition-colors ".concat(metricView === 'orders' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500'),
+                                                className: "px-3 py-2 rounded-lg transition-colors ".concat(metricView === 'orders' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'),
                                                 children: "Commandes"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                                lineNumber: 224,
+                                                lineNumber: 229,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                        lineNumber: 215,
+                                        lineNumber: 219,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                    lineNumber: 214,
+                                    lineNumber: 218,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                            lineNumber: 208,
+                            lineNumber: 212,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "h-64 w-full pt-4",
+                            className: "flex flex-wrap items-baseline gap-x-3 gap-y-1",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                    "aria-live": "polite",
+                                    className: "text-2xl tracking-tight tabular-nums text-slate-900",
+                                    children: formatMetric(weeklyTotal)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                    lineNumber: 243,
+                                    columnNumber: 13
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "text-xs font-medium text-slate-600",
+                                    children: [
+                                        "7 derniers jours · ",
+                                        chartData[0].dateLabel,
+                                        " – ",
+                                        chartData[6].dateLabel
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                    lineNumber: 244,
+                                    columnNumber: 13
+                                }, ("TURBOPACK compile-time value", void 0))
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                            lineNumber: 242,
+                            columnNumber: 11
+                        }, ("TURBOPACK compile-time value", void 0)),
+                        !hasActivity ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "rounded-xl bg-slate-50 px-3 py-5 text-center",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-sm font-medium text-slate-700",
+                                    children: metricView === 'revenue' ? 'Aucun chiffre d’affaires sur cette période' : 'Aucune commande sur cette période'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                    lineNumber: 248,
+                                    columnNumber: 15
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "mt-5 grid grid-cols-7 gap-2 text-xs text-slate-600",
+                                    children: chartData.map((day)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-2",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "h-1 rounded-full bg-slate-200"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                                    lineNumber: 254,
+                                                    columnNumber: 21
+                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    children: day.time
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                                    lineNumber: 255,
+                                                    columnNumber: 21
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, day.time, true, {
+                                            fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                            lineNumber: 253,
+                                            columnNumber: 19
+                                        }, ("TURBOPACK compile-time value", void 0)))
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                                    lineNumber: 251,
+                                    columnNumber: 15
+                                }, ("TURBOPACK compile-time value", void 0))
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
+                            lineNumber: 247,
+                            columnNumber: 13
+                        }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "h-60 w-full pt-2",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$component$2f$ResponsiveContainer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ResponsiveContainer"], {
                                 width: "100%",
                                 height: "100%",
@@ -3408,101 +3495,121 @@ const DashboardOverview = ()=>{
                                             stroke: "#e8eef7"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 240,
+                                            lineNumber: 264,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$XAxis$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["XAxis"], {
                                             dataKey: "time",
-                                            stroke: "#94a3b8",
+                                            stroke: "#475569",
                                             fontSize: 11,
+                                            tickMargin: 8,
                                             tickLine: false,
                                             axisLine: false
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 241,
+                                            lineNumber: 265,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$YAxis$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["YAxis"], {
-                                            stroke: "#94a3b8",
+                                            stroke: "#475569",
+                                            allowDecimals: metricView === 'revenue',
                                             fontSize: 11,
                                             tickLine: false,
                                             axisLine: false,
                                             width: metricView === 'revenue' ? 86 : 48,
-                                            tickFormatter: (value)=>metricView === 'revenue' ? formatMoney(value) : String(value)
+                                            tickFormatter: formatMetric
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 242,
+                                            lineNumber: 266,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$component$2f$Tooltip$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Tooltip"], {
+                                            cursor: {
+                                                fill: '#eff6ff',
+                                                radius: 8
+                                            },
+                                            labelFormatter: (label, items)=>{
+                                                var _items_;
+                                                var _items__payload_dateLabel;
+                                                return "".concat(label, " ").concat((_items__payload_dateLabel = (_items_ = items[0]) === null || _items_ === void 0 ? void 0 : _items_.payload.dateLabel) !== null && _items__payload_dateLabel !== void 0 ? _items__payload_dateLabel : '');
+                                            },
                                             formatter: (val)=>[
-                                                    metricView === 'revenue' ? formatMoney(val) : val,
-                                                    metricView === 'revenue' ? "Chiffre d'affaires" : 'Commandes'
+                                                    formatMetric(Number(val)),
+                                                    metricView === 'revenue' ? 'Chiffre d’affaires' : 'Commandes'
                                                 ],
                                             contentStyle: {
                                                 backgroundColor: '#0f172a',
-                                                borderColor: '#334155',
-                                                borderRadius: '12px',
+                                                border: 'none',
+                                                borderRadius: 12,
+                                                fontSize: 12,
+                                                padding: '10px 14px'
+                                            },
+                                            labelStyle: {
+                                                color: '#cbd5e1',
+                                                textTransform: 'capitalize'
+                                            },
+                                            itemStyle: {
                                                 color: '#fff',
-                                                fontSize: '11px'
+                                                fontWeight: 600,
+                                                paddingBottom: 0
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 250,
+                                            lineNumber: 275,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$Bar$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Bar"], {
                                             dataKey: metricView,
                                             radius: [
-                                                5,
-                                                5,
+                                                6,
+                                                6,
                                                 0,
                                                 0
                                             ],
-                                            maxBarSize: 30,
+                                            maxBarSize: 48,
                                             children: chartData.map((entry, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$component$2f$Cell$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Cell"], {
-                                                    fill: entry[metricView] > 0 ? '#5B7CFA' : '#dbe5ff'
-                                                }, "sales-bar-".concat(entry.time, "-").concat(index), false, {
+                                                    fill: index === 6 ? '#1d4ed8' : '#6085ed'
+                                                }, entry.time, false, {
                                                     fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                                    lineNumber: 256,
+                                                    lineNumber: 285,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                            lineNumber: 254,
+                                            lineNumber: 283,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                    lineNumber: 239,
+                                    lineNumber: 263,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                                lineNumber: 238,
+                                lineNumber: 262,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                            lineNumber: 237,
+                            lineNumber: 261,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                    lineNumber: 207,
+                    lineNumber: 211,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-                lineNumber: 205,
+                lineNumber: 209,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dashboard/DashboardOverview.tsx",
-        lineNumber: 87,
+        lineNumber: 91,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -4670,6 +4777,7 @@ __turbopack_context__.s([
     ()=>OrderManagement
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2d$dom$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react-dom/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/BusinessContext.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/PaymentMethodIcon.tsx [app-client] (ecmascript)");
@@ -4685,6 +4793,24 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
+const statusLabels = {
+    pending: 'En attente',
+    confirmed: 'Confirmée',
+    preparing: 'En préparation',
+    ready: 'Prête',
+    shipped: 'En livraison',
+    delivered: 'Livrée',
+    cancelled: 'Annulée'
+};
+function statusLabel(order) {
+    let status = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : order.status;
+    if (status === 'delivered') {
+        if (order.source === 'pos') return 'Vente terminée';
+        if (order.deliveryType === 'pickup') return 'Retirée';
+    }
+    return statusLabels[status];
+}
 const OrderManagement = ()=>{
     _s();
     const { orders, updateOrderStatus, formatMoney, business } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
@@ -4719,7 +4845,7 @@ const OrderManagement = ()=>{
         },
         {
             id: 'delivered',
-            label: 'Livrées'
+            label: 'Terminées'
         },
         {
             id: 'cancelled',
@@ -4746,7 +4872,7 @@ const OrderManagement = ()=>{
                             children: "Gestion des Commandes"
                         }, void 0, false, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 62,
+                            lineNumber: 76,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4754,18 +4880,18 @@ const OrderManagement = ()=>{
                             children: "Suivi en temps réel des ventes en ligne, commandes caisse POS et commandes Marketplace Haïti."
                         }, void 0, false, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 65,
+                            lineNumber: 79,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                    lineNumber: 61,
+                    lineNumber: 75,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                lineNumber: 60,
+                lineNumber: 74,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4779,12 +4905,12 @@ const OrderManagement = ()=>{
                                 children: st.label
                             }, st.id, false, {
                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                lineNumber: 75,
+                                lineNumber: 89,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                        lineNumber: 73,
+                        lineNumber: 87,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4794,7 +4920,7 @@ const OrderManagement = ()=>{
                                 className: "w-4 h-4 text-slate-400"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                lineNumber: 90,
+                                lineNumber: 104,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -4805,19 +4931,19 @@ const OrderManagement = ()=>{
                                 className: "bg-transparent text-slate-900 dark:text-white placeholder-slate-400 outline-none w-full"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                lineNumber: 91,
+                                lineNumber: 105,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                        lineNumber: 89,
+                        lineNumber: 103,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                lineNumber: 72,
+                lineNumber: 86,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4836,7 +4962,7 @@ const OrderManagement = ()=>{
                                             children: "N° Commande"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 107,
+                                            lineNumber: 121,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4844,7 +4970,7 @@ const OrderManagement = ()=>{
                                             children: "Client"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 108,
+                                            lineNumber: 122,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4852,7 +4978,7 @@ const OrderManagement = ()=>{
                                             children: "Date & Heure"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 109,
+                                            lineNumber: 123,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4860,7 +4986,7 @@ const OrderManagement = ()=>{
                                             children: "Canal"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 110,
+                                            lineNumber: 124,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4868,7 +4994,7 @@ const OrderManagement = ()=>{
                                             children: "Paiement"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 111,
+                                            lineNumber: 125,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4876,7 +5002,7 @@ const OrderManagement = ()=>{
                                             children: "Statut"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 112,
+                                            lineNumber: 126,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4884,7 +5010,7 @@ const OrderManagement = ()=>{
                                             children: "Total"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 113,
+                                            lineNumber: 127,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -4892,18 +5018,18 @@ const OrderManagement = ()=>{
                                             children: "Détails"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 114,
+                                            lineNumber: 128,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 106,
+                                    lineNumber: 120,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                lineNumber: 105,
+                                lineNumber: 119,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -4922,7 +5048,7 @@ const OrderManagement = ()=>{
                                                 children: order.orderNumber
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 130,
+                                                lineNumber: 144,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -4933,7 +5059,7 @@ const OrderManagement = ()=>{
                                                         children: order.customerName
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                        lineNumber: 132,
+                                                        lineNumber: 146,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4941,13 +5067,13 @@ const OrderManagement = ()=>{
                                                         children: order.customerPhone
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                        lineNumber: 133,
+                                                        lineNumber: 147,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 131,
+                                                lineNumber: 145,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -4958,7 +5084,7 @@ const OrderManagement = ()=>{
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 135,
+                                                lineNumber: 149,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -4966,7 +5092,7 @@ const OrderManagement = ()=>{
                                                 children: order.source
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 138,
+                                                lineNumber: 152,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -4979,34 +5105,34 @@ const OrderManagement = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                            lineNumber: 143,
+                                                            lineNumber: 157,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["paymentMethodLabel"])(order.paymentMethod)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 142,
+                                                    lineNumber: 156,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 141,
+                                                lineNumber: 155,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                 className: "py-3 px-4",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ".concat(badgeColor),
-                                                    children: order.status
+                                                    children: statusLabel(order)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 148,
+                                                    lineNumber: 162,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 147,
+                                                lineNumber: 161,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -5014,7 +5140,7 @@ const OrderManagement = ()=>{
                                                 children: formatMoney(order.total)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 152,
+                                                lineNumber: 166,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -5029,76 +5155,76 @@ const OrderManagement = ()=>{
                                                         className: "w-4 h-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                        lineNumber: 163,
+                                                        lineNumber: 177,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 156,
+                                                    lineNumber: 170,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 155,
+                                                lineNumber: 169,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, order.id, true, {
                                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                        lineNumber: 125,
+                                        lineNumber: 139,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0));
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                lineNumber: 117,
+                                lineNumber: 131,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                        lineNumber: 104,
+                        lineNumber: 118,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                    lineNumber: 103,
+                    lineNumber: 117,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                lineNumber: 102,
+                lineNumber: 116,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
-            selectedOrder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in",
+            selectedOrder && !isInvoiceModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2d$dom$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createPortal"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "fixed inset-0 z-[150] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm",
                 onClick: ()=>setSelectedOrder(null),
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar",
                     onClick: (e)=>e.stopPropagation(),
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3",
+                            className: "flex flex-wrap items-center justify-between gap-3 pb-3",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                            className: "text-base font-bold text-slate-900 dark:text-white flex items-center gap-2",
+                                            className: "text-base font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2",
                                             children: [
                                                 "Commande ",
                                                 selectedOrder.orderNumber,
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "text-xs px-2 py-0.5 rounded-full uppercase bg-blue-50 text-blue-600 font-semibold",
-                                                    children: selectedOrder.status
+                                                    children: statusLabel(selectedOrder)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 188,
+                                                    lineNumber: 202,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 186,
+                                            lineNumber: 200,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5109,13 +5235,13 @@ const OrderManagement = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 192,
+                                            lineNumber: 206,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 185,
+                                    lineNumber: 199,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5129,14 +5255,14 @@ const OrderManagement = ()=>{
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 202,
+                                                    lineNumber: 216,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Facture / Reçu"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 198,
+                                            lineNumber: 212,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5146,172 +5272,62 @@ const OrderManagement = ()=>{
                                                 className: "w-5 h-5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                lineNumber: 209,
+                                                lineNumber: 223,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 205,
+                                            lineNumber: 219,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 197,
+                                    lineNumber: 211,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 184,
+                            lineNumber: 198,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800 space-y-3",
+                        !(selectedOrder.source === 'pos' && [
+                            'delivered',
+                            'cancelled'
+                        ].includes(selectedOrder.status)) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                            className: "flex flex-wrap items-center justify-between gap-2 text-xs font-semibold",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-                                    className: "text-xs font-bold text-slate-400 uppercase tracking-wider",
-                                    children: "Suivi du Cycle de Commande"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 216,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "space-y-2",
-                                    children: selectedOrder.timeline.map((step, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex items-center gap-3 text-xs",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ".concat(step.completed ? 'bg-emerald-500 text-white' : 'bg-slate-300 dark:bg-slate-700 text-slate-600'),
-                                                    children: step.completed ? '✓' : idx + 1
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 223,
-                                                    columnNumber: 21
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-semibold text-slate-900 dark:text-white flex-1",
-                                                    children: step.step
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 230,
-                                                    columnNumber: 21
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-[11px] text-slate-400",
-                                                    children: step.timestamp
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 231,
-                                                    columnNumber: 21
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, idx, true, {
+                                "Statut de la commande",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
+                                    value: selectedOrder.status,
+                                    onChange: (event)=>{
+                                        const status = event.target.value;
+                                        updateOrderStatus(selectedOrder.id, status);
+                                        setSelectedOrder({
+                                            ...selectedOrder,
+                                            status
+                                        });
+                                    },
+                                    className: "rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-800",
+                                    children: Object.keys(statusLabels).map((status)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                            value: status,
+                                            children: statusLabel(selectedOrder, status)
+                                        }, status, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 222,
-                                            columnNumber: 19
+                                            lineNumber: 241,
+                                            columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 220,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "text-xs font-semibold text-slate-700 dark:text-slate-300",
-                                            children: "Modifier l'étape :"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 238,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
-                                            value: selectedOrder.status,
-                                            onChange: (e)=>{
-                                                updateOrderStatus(selectedOrder.id, e.target.value);
-                                                setSelectedOrder({
-                                                    ...selectedOrder,
-                                                    status: e.target.value
-                                                });
-                                            },
-                                            className: "px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "pending",
-                                                    children: "En attente"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 247,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "confirmed",
-                                                    children: "Confirmée"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 248,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "preparing",
-                                                    children: "En préparation"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 249,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "ready",
-                                                    children: "Prête"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 250,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "shipped",
-                                                    children: "En livraison"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 251,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "delivered",
-                                                    children: "Livrée"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 252,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                    value: "cancelled",
-                                                    children: "Annulée"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 253,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 239,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 237,
-                                    columnNumber: 15
+                                    lineNumber: 231,
+                                    columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 215,
-                            columnNumber: 13
+                            lineNumber: 229,
+                            columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs",
@@ -5324,7 +5340,7 @@ const OrderManagement = ()=>{
                                             children: "Client"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 261,
+                                            lineNumber: 250,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5332,7 +5348,7 @@ const OrderManagement = ()=>{
                                             children: selectedOrder.customerName
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 262,
+                                            lineNumber: 251,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5340,7 +5356,7 @@ const OrderManagement = ()=>{
                                             children: selectedOrder.customerPhone
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 263,
+                                            lineNumber: 252,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         selectedOrder.customerEmail && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5348,13 +5364,13 @@ const OrderManagement = ()=>{
                                             children: selectedOrder.customerEmail
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 264,
+                                            lineNumber: 253,
                                             columnNumber: 49
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 260,
+                                    lineNumber: 249,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5365,7 +5381,7 @@ const OrderManagement = ()=>{
                                             children: "Mode de Réception"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 268,
+                                            lineNumber: 257,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5373,7 +5389,7 @@ const OrderManagement = ()=>{
                                             children: selectedOrder.deliveryType === 'home' ? 'Livraison à Domicile' : 'Retrait en Boutique'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 269,
+                                            lineNumber: 258,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         selectedOrder.deliveryAddress && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5385,7 +5401,7 @@ const OrderManagement = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 271,
+                                            lineNumber: 260,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         selectedOrder.driverName && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5396,19 +5412,19 @@ const OrderManagement = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 273,
+                                            lineNumber: 262,
                                             columnNumber: 46
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 267,
+                                    lineNumber: 256,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 259,
+                            lineNumber: 248,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5419,7 +5435,7 @@ const OrderManagement = ()=>{
                                     children: "Articles Commandés"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 279,
+                                    lineNumber: 268,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5436,7 +5452,7 @@ const OrderManagement = ()=>{
                                                             className: "w-9 h-9 rounded-lg object-cover"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                            lineNumber: 284,
+                                                            lineNumber: 273,
                                                             columnNumber: 38
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5446,7 +5462,7 @@ const OrderManagement = ()=>{
                                                                     children: item.productName
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                                    lineNumber: 286,
+                                                                    lineNumber: 275,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5459,19 +5475,19 @@ const OrderManagement = ()=>{
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                                    lineNumber: 287,
+                                                                    lineNumber: 276,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                            lineNumber: 285,
+                                                            lineNumber: 274,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 283,
+                                                    lineNumber: 272,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5479,24 +5495,24 @@ const OrderManagement = ()=>{
                                                     children: formatMoney(item.price * item.quantity)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 290,
+                                                    lineNumber: 279,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, idx, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 282,
+                                            lineNumber: 271,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 280,
+                                    lineNumber: 269,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 278,
+                            lineNumber: 267,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5509,7 +5525,7 @@ const OrderManagement = ()=>{
                                             children: "Sous-total"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 301,
+                                            lineNumber: 290,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5517,13 +5533,13 @@ const OrderManagement = ()=>{
                                             children: formatMoney(selectedOrder.subtotal)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 302,
+                                            lineNumber: 291,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 300,
+                                    lineNumber: 289,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 selectedOrder.deliveryFee > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5533,7 +5549,7 @@ const OrderManagement = ()=>{
                                             children: "Frais de livraison"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 306,
+                                            lineNumber: 295,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5541,13 +5557,13 @@ const OrderManagement = ()=>{
                                             children: formatMoney(selectedOrder.deliveryFee)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 307,
+                                            lineNumber: 296,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 305,
+                                    lineNumber: 294,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 selectedOrder.discount > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5557,7 +5573,7 @@ const OrderManagement = ()=>{
                                             children: "Remise appliquée"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 312,
+                                            lineNumber: 301,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5568,13 +5584,13 @@ const OrderManagement = ()=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 313,
+                                            lineNumber: 302,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 311,
+                                    lineNumber: 300,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5588,16 +5604,18 @@ const OrderManagement = ()=>{
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 317,
+                                                    lineNumber: 306,
                                                     columnNumber: 68
                                                 }, ("TURBOPACK compile-time value", void 0)),
-                                                " Total payé (",
+                                                " ",
+                                                selectedOrder.paymentStatus === 'paid' ? 'Total payé' : 'Total',
+                                                " (",
                                                 (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["paymentMethodLabel"])(selectedOrder.paymentMethod),
                                                 ")"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 317,
+                                            lineNumber: 306,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5605,145 +5623,398 @@ const OrderManagement = ()=>{
                                             children: formatMoney(selectedOrder.total)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 318,
+                                            lineNumber: 307,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 316,
+                                    lineNumber: 305,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 299,
+                            lineNumber: 288,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                    lineNumber: 180,
+                    lineNumber: 194,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                lineNumber: 176,
+                lineNumber: 190,
                 columnNumber: 9
-            }, ("TURBOPACK compile-time value", void 0)),
-            isInvoiceModalOpen && selectedOrder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in",
+            }, ("TURBOPACK compile-time value", void 0)), document.body),
+            isInvoiceModalOpen && selectedOrder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2d$dom$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createPortal"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "order-receipt-layer fixed inset-0 z-[160] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm",
                 onClick: ()=>setIsInvoiceModalOpen(false),
+                onKeyDown: (event)=>{
+                    if (event.key === 'Escape') setIsInvoiceModalOpen(false);
+                },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full max-w-lg bg-white text-slate-900 rounded-2xl shadow-2xl p-8 space-y-6",
-                    onClick: (e)=>e.stopPropagation(),
+                    role: "dialog",
+                    "aria-modal": "true",
+                    "aria-labelledby": "receipt-title",
+                    className: "flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl bg-white text-slate-950 shadow-2xl",
+                    onClick: (event)=>event.stopPropagation(),
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between border-b pb-4",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
+                            className: "order-ticket printable-area overflow-y-auto px-6 py-5 text-xs leading-5 tabular-nums [overflow-wrap:anywhere]",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
+                                    className: "text-center",
                                     children: [
+                                        business.logo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                            src: business.logo,
+                                            alt: "",
+                                            className: "mx-auto mb-2 h-12 w-12 object-contain"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 324,
+                                            columnNumber: 35
+                                        }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                            className: "font-extrabold text-xl tracking-tight text-rkhub-600",
+                                            className: "mb-1 text-xl font-extrabold tracking-tight",
                                             children: business.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 337,
+                                            lineNumber: 325,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-[11px] text-slate-500",
                                             children: [
                                                 business.address,
-                                                ", ",
                                                 business.commune
+                                            ].filter(Boolean).join(', ')
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 326,
+                                            columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        business.phone && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            children: [
+                                                "Tél. ",
+                                                business.phone
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 338,
+                                            lineNumber: 327,
+                                            columnNumber: 36
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        business.email && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            children: business.email
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 328,
+                                            columnNumber: 36
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                            id: "receipt-title",
+                                            className: "mt-4 font-bold uppercase tracking-widest",
+                                            children: selectedOrder.status === 'cancelled' ? 'Commande annulée' : selectedOrder.paymentStatus === 'paid' ? 'Reçu de paiement' : selectedOrder.paymentStatus === 'refunded' ? 'Remboursement' : 'Facture'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 329,
+                                            columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                    lineNumber: 323,
+                                    columnNumber: 15
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "ticket-section",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "flex justify-between gap-3",
+                                            children: [
+                                                "Commande ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                    children: selectedOrder.orderNumber
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 334,
+                                                    columnNumber: 68
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 334,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-[11px] text-slate-500",
+                                            className: "flex justify-between gap-3",
                                             children: [
-                                                "Tél: ",
-                                                business.phone,
-                                                " • ",
-                                                business.email
+                                                "Date ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: new Date(selectedOrder.createdAt).toLocaleString('fr-FR', {
+                                                        dateStyle: 'short',
+                                                        timeStyle: 'short'
+                                                    })
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 335,
+                                                    columnNumber: 64
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 335,
+                                            columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        selectedOrder.customerName && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "flex justify-between gap-3",
+                                            children: [
+                                                "Client ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-right",
+                                                    children: selectedOrder.customerName
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 336,
+                                                    columnNumber: 97
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 336,
+                                            columnNumber: 48
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                    lineNumber: 333,
+                                    columnNumber: 15
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "ticket-section",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mb-2 flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-600",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: "Article / Qté × P.U."
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 339,
+                                                    columnNumber: 122
+                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: "Montant"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 339,
+                                                    columnNumber: 155
+                                                }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
                                             lineNumber: 339,
                                             columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                            className: "space-y-2",
+                                            children: selectedOrder.items.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                    className: "flex break-inside-avoid justify-between gap-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "font-semibold",
+                                                                    children: item.productName
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                                    lineNumber: 343,
+                                                                    columnNumber: 28
+                                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-slate-600",
+                                                                    children: [
+                                                                        item.quantity,
+                                                                        " × ",
+                                                                        formatMoney(item.price)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                                    lineNumber: 344,
+                                                                    columnNumber: 25
+                                                                }, ("TURBOPACK compile-time value", void 0))
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                            lineNumber: 343,
+                                                            columnNumber: 23
+                                                        }, ("TURBOPACK compile-time value", void 0)),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            className: "shrink-0",
+                                                            children: formatMoney(item.quantity * item.price)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                            lineNumber: 346,
+                                                            columnNumber: 23
+                                                        }, ("TURBOPACK compile-time value", void 0))
+                                                    ]
+                                                }, index, true, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 342,
+                                                    columnNumber: 21
+                                                }, ("TURBOPACK compile-time value", void 0)))
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 340,
+                                            columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 336,
+                                    lineNumber: 338,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "text-right",
+                                    className: "ticket-section break-inside-avoid",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "font-bold text-sm",
-                                            children: "FACTURE"
-                                        }, void 0, false, {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "flex justify-between",
+                                            children: [
+                                                "Sous-total ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: formatMoney(selectedOrder.subtotal)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 352,
+                                                    columnNumber: 64
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 342,
+                                            lineNumber: 352,
+                                            columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        selectedOrder.discount > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "flex justify-between",
+                                            children: [
+                                                "Remise ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: [
+                                                        "−",
+                                                        formatMoney(selectedOrder.discount)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 353,
+                                                    columnNumber: 91
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 353,
+                                            columnNumber: 48
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        selectedOrder.tax > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "flex justify-between",
+                                            children: [
+                                                "Taxes ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: formatMoney(selectedOrder.tax)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 354,
+                                                    columnNumber: 85
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 354,
+                                            columnNumber: 43
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        selectedOrder.deliveryFee > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "flex justify-between",
+                                            children: [
+                                                "Livraison ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: formatMoney(selectedOrder.deliveryFee)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 355,
+                                                    columnNumber: 97
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 355,
+                                            columnNumber: 51
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "my-2 flex justify-between gap-2 text-base font-extrabold",
+                                            children: [
+                                                "TOTAL ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: formatMoney(selectedOrder.total)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 356,
+                                                    columnNumber: 95
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 356,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "font-mono text-xs text-slate-600 font-bold",
-                                            children: selectedOrder.orderNumber
-                                        }, void 0, false, {
+                                            className: "flex justify-between gap-2",
+                                            children: [
+                                                "Paiement ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["paymentMethodLabel"])(selectedOrder.paymentMethod)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 357,
+                                                    columnNumber: 68
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 343,
+                                            lineNumber: 357,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-[10px] text-slate-400",
-                                            children: new Date(selectedOrder.createdAt).toLocaleDateString()
+                                            className: "flex justify-between",
+                                            children: [
+                                                "Statut ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                    children: {
+                                                        paid: 'Payé',
+                                                        pending: 'En attente',
+                                                        failed: 'Échec',
+                                                        refunded: 'Remboursé'
+                                                    }[selectedOrder.paymentStatus]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                                    lineNumber: 358,
+                                                    columnNumber: 60
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
+                                            lineNumber: 358,
+                                            columnNumber: 17
+                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "ticket-section text-center font-medium",
+                                            children: "Merci de votre confiance !"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 344,
+                                            lineNumber: 359,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 341,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 335,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "text-xs space-y-1 bg-slate-50 p-3 rounded-xl",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "font-bold text-slate-400 text-[10px] uppercase",
-                                    children: "Facturé à"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 349,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "font-bold",
-                                    children: selectedOrder.customerName
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 350,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-slate-600",
-                                    children: selectedOrder.customerPhone
-                                }, void 0, false, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
                                     lineNumber: 351,
                                     columnNumber: 15
@@ -5751,159 +6022,61 @@ const OrderManagement = ()=>{
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 348,
+                            lineNumber: 322,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "divide-y text-xs",
-                            children: selectedOrder.items.map((it, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "py-2 flex justify-between",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "font-semibold",
-                                                    children: it.productName
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 358,
-                                                    columnNumber: 21
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-[10px] text-slate-400",
-                                                    children: [
-                                                        "Qté: ",
-                                                        it.quantity,
-                                                        " x ",
-                                                        formatMoney(it.price)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                                    lineNumber: 359,
-                                                    columnNumber: 21
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 357,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "font-bold",
-                                            children: formatMoney(it.price * it.quantity)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 361,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, idx, true, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 356,
-                                    columnNumber: 17
-                                }, ("TURBOPACK compile-time value", void 0)))
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 354,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "border-t pt-3 space-y-1 text-xs font-semibold text-right",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    children: [
-                                        "Total : ",
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "font-bold text-sm text-rkhub-600",
-                                            children: formatMoney(selectedOrder.total)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 367,
-                                            columnNumber: 26
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 367,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "inline-flex items-center gap-1.5 text-[10px] text-slate-400",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PaymentMethodIcon"], {
-                                            method: selectedOrder.paymentMethod,
-                                            className: "h-3.5 w-3.5"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 368,
-                                            columnNumber: 90
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        " Payé via ",
-                                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$PaymentMethodIcon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["paymentMethodLabel"])(selectedOrder.paymentMethod),
-                                        " • RKHUB OS Haïti"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 368,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 366,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-end gap-2 pt-2 border-t",
+                            className: "flex shrink-0 gap-3 bg-slate-50 p-4 text-xs font-semibold print:hidden",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    autoFocus: true,
                                     onClick: ()=>setIsInvoiceModalOpen(false),
-                                    className: "px-3 py-1.5 rounded-lg border text-xs font-semibold text-slate-600",
+                                    className: "rounded-lg border border-slate-300 bg-white px-4 py-2.5",
                                     children: "Fermer"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 372,
+                                    lineNumber: 363,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     onClick: handlePrint,
-                                    className: "flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold",
+                                    className: "flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 py-2.5 text-white",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$printer$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Printer$3e$__["Printer"], {
-                                            className: "w-3.5 h-3.5"
+                                            className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                            lineNumber: 382,
+                                            lineNumber: 365,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
-                                        "Imprimer"
+                                        " Imprimer"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                                    lineNumber: 378,
+                                    lineNumber: 364,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                            lineNumber: 371,
+                            lineNumber: 362,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                    lineNumber: 331,
+                    lineNumber: 319,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/orders/OrderManagement.tsx",
-                lineNumber: 327,
+                lineNumber: 316,
                 columnNumber: 9
-            }, ("TURBOPACK compile-time value", void 0))
+            }, ("TURBOPACK compile-time value", void 0)), document.body)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/orders/OrderManagement.tsx",
-        lineNumber: 58,
+        lineNumber: 72,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -5928,1165 +6101,900 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/BusinessContext.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2d$left$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightLeft$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right-left.mjs [app-client] (ecmascript) <export default as ArrowRightLeft>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/search.mjs [app-client] (ecmascript) <export default as Search>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/plus.mjs [app-client] (ecmascript) <export default as Plus>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.mjs [app-client] (ecmascript) <export default as X>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/BusinessContext.tsx [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 'use client';
 ;
 ;
 ;
+const movementNames = {
+    in: 'Entrée',
+    out: 'Sortie',
+    transfer: 'Transfert',
+    adjustment: 'Ajustement',
+    pos_sale: 'Vente en caisse',
+    web_sale: 'Vente en ligne'
+};
+const titles = {
+    add: 'Entrée de marchandises',
+    remove: 'Sortie de stock',
+    transfer: 'Transfert entre boutiques'
+};
+const field = 'mt-1 block w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900';
+const primary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3 text-xs font-bold text-white hover:bg-blue-900 disabled:opacity-50';
+const secondary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-200 disabled:opacity-50';
 const InventoryManager = ()=>{
-    var _products_;
+    var _this;
     _s();
-    const { products, locations, activeLocation, locationFilterId, adjustStock, transferStock, stockMovements, formatMoney } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
-    const [searchQuery, setSearchQuery] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
-    const [activeTab, setActiveTab] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('stock');
-    const [isAdjustModalOpen, setIsAdjustModalOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [isTransferModalOpen, setIsTransferModalOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    // Adjust stock state
-    const [selectedProduct, setSelectedProduct] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
-    const [adjustQty, setAdjustQty] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('5');
-    const [adjustReason, setAdjustReason] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('Réception nouvelle commande');
-    const [adjustType, setAdjustType] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('add');
-    // Transfer state
-    const [transferProductId, setTransferProductId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(((_products_ = products[0]) === null || _products_ === void 0 ? void 0 : _products_.id) || '');
-    const [fromLocId, setFromLocId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('loc_warehouse');
-    const [toLocId, setToLocId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('loc_petionville');
-    const [transferQty, setTransferQty] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('2');
-    const totalInventoryValue = products.reduce((sum, p)=>sum + p.cost * p.stock, 0);
-    const lowStockCount = products.filter((p)=>p.stock <= p.minStockAlert).length;
-    const outOfStockCount = products.filter((p)=>p.stock === 0).length;
-    const visibleLocations = locationFilterId === 'all' ? locations : locations.filter((location)=>location.id === locationFilterId);
-    const filteredProducts = products.filter((p)=>p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.sku.toLowerCase().includes(searchQuery.toLowerCase()));
-    const handleAdjustSubmit = (e)=>{
-        e.preventDefault();
-        if (!selectedProduct) return;
-        const qty = parseInt(adjustQty, 10) || 0;
-        const delta = adjustType === 'add' ? qty : -qty;
-        adjustStock(selectedProduct.id, activeLocation.id, delta, adjustReason);
-        setIsAdjustModalOpen(false);
+    const { products, locations, locationFilterId, adjustStock, transferStock, stockMovements, formatMoney } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"])();
+    const [search, setSearch] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [history, setHistory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const dialog = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [mode, setMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('add');
+    const [productId, setProductId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [source, setSource] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [target, setTarget] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [saving, setSaving] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const multiple = locations.length > 1;
+    const branch = locations.find((l)=>l.id === locationFilterId);
+    const network = multiple && !branch;
+    const local = (p, id)=>{
+        var _p_locationStocks;
+        var _p_locationStocks_id;
+        return (_p_locationStocks_id = (_p_locationStocks = p.locationStocks) === null || _p_locationStocks === void 0 ? void 0 : _p_locationStocks[id]) !== null && _p_locationStocks_id !== void 0 ? _p_locationStocks_id : 0;
     };
-    const handleTransferSubmit = (e)=>{
-        e.preventDefault();
-        const qty = parseInt(transferQty, 10) || 0;
-        transferStock(transferProductId, fromLocId, toLocId, qty);
-        setIsTransferModalOpen(false);
-    };
+    const quantity = (p)=>branch && multiple ? local(p, branch.id) : p.stock;
+    const gap = (p)=>p.stock - locations.reduce((sum, l)=>sum + local(p, l.id), 0);
+    const discrepancies = !branch || !multiple ? products.filter((p)=>gap(p) !== 0).length : 0;
+    const total = products.reduce((sum, p)=>sum + p.cost * quantity(p), 0);
+    const low = products.filter((p)=>quantity(p) > 0 && quantity(p) <= p.minStockAlert).length;
+    const empty = products.filter((p)=>quantity(p) <= 0).length;
+    const availability = products.length ? ((products.length - empty) / products.length).toLocaleString('fr-FR', {
+        style: 'percent',
+        maximumFractionDigits: 1
+    }) : '—';
+    const matches = (text)=>text.toLowerCase().includes(search.trim().toLowerCase());
+    const rows = products.filter((p)=>matches(p.name + ' ' + p.sku));
+    const movements = stockMovements.filter((m)=>(!branch || !multiple || [
+            m.sourceLocation,
+            m.targetLocation
+        ].includes(branch.name)) && matches([
+            m.productName,
+            m.reference,
+            m.reason,
+            movementNames[m.type]
+        ].join(' ')));
+    const selected = products.find((p)=>p.id === productId);
+    const available = selected ? Math.min(selected.stock, local(selected, source)) : 0;
+    const transferring = mode === 'transfer';
+    function open(action) {
+        let product = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : products[0];
+        var _locations_find, _dialog_current_querySelector, _dialog_current, _dialog_current1;
+        const origin = branch !== null && branch !== void 0 ? branch : locations[0];
+        if (!origin || !product) return;
+        setSource(origin.id);
+        var _locations_find_id;
+        setTarget((_locations_find_id = (_locations_find = locations.find((l)=>l.id !== origin.id)) === null || _locations_find === void 0 ? void 0 : _locations_find.id) !== null && _locations_find_id !== void 0 ? _locations_find_id : '');
+        setProductId(product.id);
+        setMode(action);
+        setError('');
+        (_dialog_current = dialog.current) === null || _dialog_current === void 0 ? void 0 : (_dialog_current_querySelector = _dialog_current.querySelector('form')) === null || _dialog_current_querySelector === void 0 ? void 0 : _dialog_current_querySelector.reset();
+        (_dialog_current1 = dialog.current) === null || _dialog_current1 === void 0 ? void 0 : _dialog_current1.showModal();
+    }
+    async function submit(event) {
+        var _dialog_current;
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const count = Number(data.get('quantity'));
+        var _data_get;
+        const reason = String((_data_get = data.get('reason')) !== null && _data_get !== void 0 ? _data_get : '').trim();
+        if (saving || !selected || !Number.isSafeInteger(count) || count < 1) return;
+        if (mode !== 'add' && count > available) return setError('Quantité supérieure au stock disponible.');
+        if (!transferring && !reason) return setError('Précisez le motif du mouvement.');
+        setSaving(true);
+        const ok = transferring ? await transferStock(productId, source, target, count) : await adjustStock(productId, source, mode === 'add' ? count : -count, reason);
+        setSaving(false);
+        if (ok) (_dialog_current = dialog.current) === null || _dialog_current === void 0 ? void 0 : _dialog_current.close();
+        else setError('Opération non confirmée. Vérifiez le stock avant de réessayer.');
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "p-4 md:p-8 space-y-6 max-w-7xl mx-auto animate-fade-in",
+        className: "mx-auto max-w-7xl space-y-6 p-4 md:p-8 text-slate-900 dark:text-white",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800",
+                className: "flex flex-wrap items-center justify-between gap-4",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                className: "text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight",
-                                children: "Gestion des Stocks & Entrepôt (ERP)"
+                                className: "text-3xl font-extrabold tracking-tight",
+                                children: "Mon stock"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 84,
+                                lineNumber: 81,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1",
-                                children: "Contrôle d'inventaire multi-succursales synchronisé en temps réel avec le POS et les canaux de vente."
+                                className: "mt-1 text-sm text-slate-500",
+                                children: network ? 'Toutes les boutiques' : (_this = branch !== null && branch !== void 0 ? branch : locations[0]) === null || _this === void 0 ? void 0 : _this.name
                             }, void 0, false, {
                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 87,
+                                lineNumber: 82,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 83,
+                        lineNumber: 80,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex items-center gap-2",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                            onClick: ()=>setIsTransferModalOpen(true),
-                            className: "flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition-colors",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2d$left$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightLeft$3e$__["ArrowRightLeft"], {
-                                    className: "w-4 h-4 text-rkhub-500"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 97,
-                                    columnNumber: 13
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                "Transfert Inter-Magasins"
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                            lineNumber: 93,
-                            columnNumber: 11
-                        }, ("TURBOPACK compile-time value", void 0))
+                        className: "flex flex-wrap gap-2",
+                        children: [
+                            multiple && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                className: secondary,
+                                disabled: !products.length,
+                                onClick: ()=>open('transfer'),
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2d$left$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightLeft$3e$__["ArrowRightLeft"], {
+                                        size: 16
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                        lineNumber: 86,
+                                        columnNumber: 13
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    " Transfert entre boutiques"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 85,
+                                columnNumber: 24
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                className: primary,
+                                disabled: !products.length || !locations.length,
+                                onClick: ()=>open('add'),
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__["Plus"], {
+                                        size: 16
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                        lineNumber: 89,
+                                        columnNumber: 13
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    " Entrée de marchandises"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 88,
+                                columnNumber: 11
+                            }, ("TURBOPACK compile-time value", void 0))
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 84,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0))
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                lineNumber: 79,
+                columnNumber: 7
+            }, ("TURBOPACK compile-time value", void 0)),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "grid grid-cols-2 gap-3 lg:grid-cols-4",
+                children: [
+                    [
+                        'Valeur du stock',
+                        formatMoney(total),
+                        'Au coût d’achat',
+                        ''
+                    ],
+                    [
+                        'Produits',
+                        products.length,
+                        network ? locations.length + ' boutiques' : 'Références au catalogue',
+                        ''
+                    ],
+                    [
+                        'Stock faible',
+                        low,
+                        'Au seuil d’alerte ou en dessous',
+                        low ? 'text-amber-600' : ''
+                    ],
+                    [
+                        'En rupture',
+                        empty,
+                        'Disponibilité · ' + availability,
+                        empty ? 'text-red-600' : 'text-emerald-600'
+                    ]
+                ].map((param)=>{
+                    let [label, value, detail, color] = param;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-xs font-semibold text-slate-500",
+                                children: label
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 101,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: 'my-1 break-words text-lg font-bold tabular-nums md:text-xl ' + color,
+                                children: value
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 102,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-xs text-slate-500",
+                                children: detail
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 103,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0))
+                        ]
+                    }, label, true, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 100,
+                        columnNumber: 11
+                    }, ("TURBOPACK compile-time value", void 0));
+                })
+            }, void 0, false, {
+                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                lineNumber: 93,
+                columnNumber: 7
+            }, ("TURBOPACK compile-time value", void 0)),
+            !history && discrepancies > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-900",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                        children: [
+                            "Stock à vérifier · ",
+                            discrepancies,
+                            " produit",
+                            discrepancies > 1 ? 's' : ''
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 109,
+                        columnNumber: 11
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 109,
+                        columnNumber: 100
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    "Le total enregistré diffère des quantités localisées. Vérifiez ces articles avant de saisir une nouvelle entrée pour éviter de les compter deux fois."
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                lineNumber: 108,
+                columnNumber: 9
+            }, ("TURBOPACK compile-time value", void 0)),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex flex-wrap items-center justify-between gap-3",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex rounded-xl bg-slate-100 p-1 text-xs font-semibold text-slate-600",
+                        children: [
+                            'Stock',
+                            'Historique des mouvements'
+                        ].map((label, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                "aria-pressed": history === Boolean(i),
+                                onClick: ()=>{
+                                    setHistory(Boolean(i));
+                                    setSearch('');
+                                },
+                                className: 'rounded-lg px-3 py-2 ' + (history === Boolean(i) ? 'bg-white text-blue-800 shadow-sm' : ''),
+                                children: label
+                            }, label, false, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 116,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)))
                     }, void 0, false, {
                         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 92,
+                        lineNumber: 114,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                        type: "search",
+                        "aria-label": "Rechercher",
+                        className: "w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 sm:w-72",
+                        placeholder: history ? 'Produit, motif ou référence' : 'Produit ou référence',
+                        value: search,
+                        onChange: (e)=>setSearch(e.target.value)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 120,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 82,
+                lineNumber: 113,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4",
+                className: "overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "text-xs font-bold text-slate-400 uppercase tracking-wider",
-                                children: "Valeur Totale Stock"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 106,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                className: "text-2xl font-extrabold text-slate-900 dark:text-white mt-1",
-                                children: formatMoney(totalInventoryValue)
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 107,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-[11px] text-slate-400 mt-1",
-                                children: "Évalué au coût d'achat unitaire"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 110,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 105,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "text-xs font-bold text-slate-400 uppercase tracking-wider",
-                                children: "Articles en Catalogue"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 114,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                className: "text-2xl font-extrabold text-slate-900 dark:text-white mt-1",
-                                children: [
-                                    products.length,
-                                    " références"
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 115,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-[11px] text-slate-400 mt-1",
-                                children: "Répartis sur 4 sites en Haïti"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 118,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 113,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "text-xs font-bold text-slate-400 uppercase tracking-wider",
-                                children: "Alertes Stock Faible"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 122,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                className: "text-2xl font-extrabold mt-1 ".concat(lowStockCount > 0 ? 'text-amber-500' : 'text-slate-900 dark:text-white'),
-                                children: [
-                                    lowStockCount,
-                                    " alertes"
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 123,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-[11px] text-slate-400 mt-1",
-                                children: "Sous le seuil de sécurité"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 126,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 121,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "text-xs font-bold text-slate-400 uppercase tracking-wider",
-                                children: "Ruptures Totales"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 130,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                className: "text-2xl font-extrabold text-emerald-600 mt-1",
-                                children: [
-                                    outOfStockCount,
-                                    " produit(s)"
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 131,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-[11px] text-slate-400 mt-1",
-                                children: "Taux de disponibilité 98.2%"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 134,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 129,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0))
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 104,
-                columnNumber: 7
-            }, ("TURBOPACK compile-time value", void 0)),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex flex-col sm:flex-row items-center justify-between gap-3",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 text-xs font-semibold",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                onClick: ()=>setActiveTab('stock'),
-                                className: "px-4 py-1.5 rounded-lg transition-colors ".concat(activeTab === 'stock' ? 'bg-white dark:bg-slate-900 text-rkhub-600 shadow-sm' : 'text-slate-500'),
-                                children: "Vue des Stocks par Succursale"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 141,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                onClick: ()=>setActiveTab('movements'),
-                                className: "px-4 py-1.5 rounded-lg transition-colors ".concat(activeTab === 'movements' ? 'bg-white dark:bg-slate-900 text-rkhub-600 shadow-sm' : 'text-slate-500'),
-                                children: "Historique des Mouvements (Audit Trail)"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 149,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 140,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0)),
-                    activeTab === 'stock' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs w-full sm:w-72",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
-                                className: "w-4 h-4 text-slate-400"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 161,
-                                columnNumber: 13
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                type: "text",
-                                placeholder: "Filtrer un produit ou SKU...",
-                                value: searchQuery,
-                                onChange: (e)=>setSearchQuery(e.target.value),
-                                className: "bg-transparent text-slate-900 dark:text-white placeholder-slate-400 outline-none w-full"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 162,
-                                columnNumber: 13
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 160,
-                        columnNumber: 11
-                    }, ("TURBOPACK compile-time value", void 0))
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 139,
-                columnNumber: 7
-            }, ("TURBOPACK compile-time value", void 0)),
-            activeTab === 'stock' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "overflow-x-auto",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("table", {
-                        className: "w-full text-left text-xs",
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("table", {
+                        className: "w-full text-left text-xs tabular-nums [&_td]:p-4 [&_th]:p-4",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("thead", {
+                                className: "bg-slate-50 text-slate-600",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                    className: "text-slate-400 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Produit & Référence"
-                                        }, void 0, false, {
+                                    children: (history ? [
+                                        'Date',
+                                        'Produit',
+                                        'Mouvement',
+                                        'Quantité',
+                                        'Boutique',
+                                        'Responsable'
+                                    ] : [
+                                        'Produit',
+                                        ...network ? locations.map((l)=>l.name) : [],
+                                        network || discrepancies ? 'Total enregistré' : 'Quantité',
+                                        'État',
+                                        'Action'
+                                    ]).map((name, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
+                                            children: name
+                                        }, i, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 180,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        visibleLocations.map((location)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                                className: "py-3.5 px-4 font-semibold",
-                                                children: location.name
-                                            }, location.id, false, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 181,
-                                                columnNumber: 55
-                                            }, ("TURBOPACK compile-time value", void 0))),
-                                        locationFilterId === 'all' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                                    className: "py-3.5 px-4 font-semibold",
-                                                    children: "Total réseau"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 182,
-                                                    columnNumber: 52
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                                    className: "py-3.5 px-4 font-semibold",
-                                                    children: "Non réparti"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 182,
-                                                    columnNumber: 111
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, void 0, true),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold text-right",
-                                            children: "Actions"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 183,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
+                                            lineNumber: 128,
+                                            columnNumber: 32
+                                        }, ("TURBOPACK compile-time value", void 0)))
+                                }, void 0, false, {
                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 179,
-                                    columnNumber: 17
+                                    lineNumber: 126,
+                                    columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 178,
-                                columnNumber: 15
+                                lineNumber: 125,
+                                columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
-                                className: "divide-y divide-slate-100 dark:divide-slate-800/60",
-                                children: filteredProducts.map((p)=>{
-                                    var _p_locationStocks;
-                                    var _p_locationStocks_locationFilterId;
-                                    const scopedStock = locationFilterId === 'all' ? p.stock : (_p_locationStocks_locationFilterId = (_p_locationStocks = p.locationStocks) === null || _p_locationStocks === void 0 ? void 0 : _p_locationStocks[locationFilterId]) !== null && _p_locationStocks_locationFilterId !== void 0 ? _p_locationStocks_locationFilterId : 0;
-                                    const isLow = scopedStock <= p.minStockAlert;
+                                children: history ? movements.map((m)=>{
+                                    var _movementNames_m_type;
                                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                        className: "hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors",
+                                        className: "even:bg-slate-50 dark:even:bg-slate-800",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4",
+                                                children: new Date(m.timestamp).toLocaleString('fr-FR', {
+                                                    dateStyle: 'short',
+                                                    timeStyle: 'short'
+                                                })
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 133,
+                                                columnNumber: 17
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                className: "font-semibold",
+                                                children: m.productName
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 134,
+                                                columnNumber: 17
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                children: [
+                                                    (_movementNames_m_type = movementNames[m.type]) !== null && _movementNames_m_type !== void 0 ? _movementNames_m_type : m.type,
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "text-slate-500",
+                                                        children: m.reason
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                        lineNumber: 135,
+                                                        columnNumber: 54
+                                                    }, ("TURBOPACK compile-time value", void 0))
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 135,
+                                                columnNumber: 17
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                className: "font-bold",
+                                                children: [
+                                                    m.quantity > 0 && m.type !== 'transfer' ? '+' : '',
+                                                    m.quantity
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 136,
+                                                columnNumber: 17
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                children: [
+                                                    m.sourceLocation,
+                                                    m.targetLocation && ' → ' + m.targetLocation
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 137,
+                                                columnNumber: 17
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                children: [
+                                                    m.performedBy,
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "text-slate-500",
+                                                        children: m.reference
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                        lineNumber: 138,
+                                                        columnNumber: 36
+                                                    }, ("TURBOPACK compile-time value", void 0))
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 138,
+                                                columnNumber: 17
+                                            }, ("TURBOPACK compile-time value", void 0))
+                                        ]
+                                    }, m.id, true, {
+                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                        lineNumber: 132,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0));
+                                }) : rows.map((p)=>{
+                                    const count = quantity(p);
+                                    const difference = network || !multiple ? gap(p) : 0;
+                                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                        className: "even:bg-slate-50 dark:even:bg-slate-800",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "flex items-center gap-3",
                                                     children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                        p.images[0] && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                                             src: p.images[0],
-                                                            alt: p.name,
-                                                            className: "w-9 h-9 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700"
+                                                            alt: "",
+                                                            className: "h-10 w-10 rounded-lg object-cover"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                            lineNumber: 194,
-                                                            columnNumber: 27
+                                                            lineNumber: 146,
+                                                            columnNumber: 37
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "font-bold text-slate-900 dark:text-white",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
                                                                     children: p.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                                    lineNumber: 196,
-                                                                    columnNumber: 29
+                                                                    lineNumber: 147,
+                                                                    columnNumber: 26
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "text-[10px] text-slate-400 font-mono",
-                                                                    children: [
-                                                                        "SKU: ",
-                                                                        p.sku
-                                                                    ]
-                                                                }, void 0, true, {
+                                                                    className: "text-slate-500",
+                                                                    children: p.sku
+                                                                }, void 0, false, {
                                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                                    lineNumber: 197,
-                                                                    columnNumber: 29
+                                                                    lineNumber: 147,
+                                                                    columnNumber: 51
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                            lineNumber: 195,
-                                                            columnNumber: 27
+                                                            lineNumber: 147,
+                                                            columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 193,
-                                                    columnNumber: 25
+                                                    lineNumber: 145,
+                                                    columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 192,
-                                                columnNumber: 23
+                                                lineNumber: 145,
+                                                columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
-                                            visibleLocations.map((location)=>{
-                                                var _p_locationStocks;
-                                                var _p_locationStocks_location_id;
-                                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                    className: "py-3 px-4 font-semibold text-slate-700 dark:text-slate-300",
-                                                    children: (_p_locationStocks_location_id = (_p_locationStocks = p.locationStocks) === null || _p_locationStocks === void 0 ? void 0 : _p_locationStocks[location.id]) !== null && _p_locationStocks_location_id !== void 0 ? _p_locationStocks_location_id : 0
-                                                }, location.id, false, {
+                                            network && locations.map((l)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                    children: local(p, l.id)
+                                                }, l.id, false, {
                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 202,
-                                                    columnNumber: 25
-                                                }, ("TURBOPACK compile-time value", void 0));
-                                            }),
-                                            locationFilterId === 'all' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                                    lineNumber: 149,
+                                                    columnNumber: 50
+                                                }, ("TURBOPACK compile-time value", void 0))),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                 children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                        className: "py-3 px-4 font-extrabold",
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                        children: count
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                        lineNumber: 150,
+                                                        columnNumber: 23
+                                                    }, ("TURBOPACK compile-time value", void 0)),
+                                                    difference !== 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "mt-1 text-amber-700",
+                                                        children: difference > 0 ? difference + ' à localiser' : -difference + ' en trop dans les boutiques'
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                        lineNumber: 151,
+                                                        columnNumber: 42
+                                                    }, ("TURBOPACK compile-time value", void 0)),
+                                                    difference !== 0 && !multiple && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                         children: [
-                                                            p.stock,
-                                                            " unités"
+                                                            count - difference,
+                                                            " sur place"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                        lineNumber: 204,
-                                                        columnNumber: 56
-                                                    }, ("TURBOPACK compile-time value", void 0)),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                        className: "py-3 px-4 text-amber-600",
-                                                        children: Math.max(0, p.stock - Object.values(p.locationStocks || {}).reduce((sum, quantity)=>sum + quantity, 0))
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                        lineNumber: 204,
-                                                        columnNumber: 118
+                                                        lineNumber: 152,
+                                                        columnNumber: 55
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
-                                            }, void 0, true),
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 150,
+                                                columnNumber: 19
+                                            }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4 text-right",
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                    onClick: ()=>{
-                                                        setSelectedProduct(p);
-                                                        setIsAdjustModalOpen(true);
-                                                    },
-                                                    className: "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#D21034] hover:text-white text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors",
-                                                    children: "Ajuster Stock"
+                                                children: count <= 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                    className: "text-red-600",
+                                                    children: "Rupture"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 206,
-                                                    columnNumber: 25
+                                                    lineNumber: 154,
+                                                    columnNumber: 37
+                                                }, ("TURBOPACK compile-time value", void 0)) : count <= p.minStockAlert ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-amber-700",
+                                                    children: [
+                                                        "Stock faible · seuil ",
+                                                        p.minStockAlert
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                    lineNumber: 155,
+                                                    columnNumber: 23
+                                                }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-emerald-700",
+                                                    children: "Disponible"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                    lineNumber: 156,
+                                                    columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 205,
-                                                columnNumber: 23
+                                                lineNumber: 154,
+                                                columnNumber: 19
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    className: secondary,
+                                                    onClick: ()=>open('add', p),
+                                                    children: "Ajuster"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                    lineNumber: 157,
+                                                    columnNumber: 23
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                lineNumber: 157,
+                                                columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, p.id, true, {
                                         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                        lineNumber: 191,
-                                        columnNumber: 21
+                                        lineNumber: 144,
+                                        columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0));
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 186,
-                                columnNumber: 15
+                                lineNumber: 130,
+                                columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 177,
-                        columnNumber: 13
+                        lineNumber: 124,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    !(history ? movements : rows).length && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "p-8 text-center text-sm text-slate-500",
+                        children: search ? 'Aucun résultat.' : history ? 'Aucun mouvement enregistré.' : 'Ajoutez un produit au catalogue pour commencer.'
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 163,
+                        columnNumber: 50
                     }, ("TURBOPACK compile-time value", void 0))
-                }, void 0, false, {
-                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                    lineNumber: 176,
-                    columnNumber: 11
-                }, ("TURBOPACK compile-time value", void 0))
-            }, void 0, false, {
+                ]
+            }, void 0, true, {
                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 175,
-                columnNumber: 9
+                lineNumber: 123,
+                columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
-            activeTab === 'movements' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "overflow-x-auto",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("table", {
-                        className: "w-full text-left text-xs",
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dialog", {
+                ref: dialog,
+                "aria-labelledby": "movement-title",
+                onCancel: (e)=>{
+                    if (saving) e.preventDefault();
+                },
+                className: "m-auto max-h-[90vh] w-[min(92vw,28rem)] overflow-auto rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/60",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mb-4 flex items-center justify-between",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("thead", {
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                    className: "text-slate-400 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Date & Heure"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 232,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Produit"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 233,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Type de Mouvement"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 234,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Quantité"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 235,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Emplacement / Trajet"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 236,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                            className: "py-3.5 px-4 font-semibold",
-                                            children: "Référence & Responsable"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 237,
-                                            columnNumber: 19
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                id: "movement-title",
+                                className: "text-lg font-bold",
+                                children: titles[mode]
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                lineNumber: 169,
+                                columnNumber: 11
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                "aria-label": "Fermer",
+                                disabled: saving,
+                                onClick: ()=>{
+                                    var _dialog_current;
+                                    return (_dialog_current = dialog.current) === null || _dialog_current === void 0 ? void 0 : _dialog_current.close();
+                                },
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
+                                    size: 20
+                                }, void 0, false, {
                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 231,
-                                    columnNumber: 17
+                                    lineNumber: 170,
+                                    columnNumber: 97
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 230,
-                                columnNumber: 15
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
-                                className: "divide-y divide-slate-100 dark:divide-slate-800/60",
-                                children: stockMovements.map((mov)=>{
-                                    let badge = 'bg-slate-100 text-slate-700';
-                                    if (mov.type === 'in') badge = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300';
-                                    if (mov.type === 'transfer') badge = 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300';
-                                    if (mov.type === 'pos_sale' || mov.type === 'web_sale') badge = 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300';
-                                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                        className: "hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4 text-slate-500",
-                                                children: new Date(mov.timestamp).toLocaleString('fr-FR', {
-                                                    day: '2-digit',
-                                                    month: 'short',
-                                                    hour: '2-digit',
-                                                    minute: '2-digit'
-                                                })
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 249,
-                                                columnNumber: 23
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4 font-bold text-slate-900 dark:text-white",
-                                                children: mov.productName
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 252,
-                                                columnNumber: 23
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4",
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ".concat(badge),
-                                                    children: mov.type.replace('_', ' ')
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 256,
-                                                    columnNumber: 25
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 255,
-                                                columnNumber: 23
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4 font-extrabold ".concat(mov.quantity > 0 ? 'text-emerald-600' : 'text-slate-900 dark:text-white'),
-                                                children: mov.quantity > 0 ? "+".concat(mov.quantity) : mov.quantity
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 260,
-                                                columnNumber: 23
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4 text-slate-600 dark:text-slate-300",
-                                                children: [
-                                                    mov.sourceLocation,
-                                                    " ",
-                                                    mov.targetLocation && "➔ ".concat(mov.targetLocation)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 263,
-                                                columnNumber: 23
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                className: "py-3 px-4",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "font-semibold text-slate-800 dark:text-slate-200",
-                                                        children: mov.reference
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                        lineNumber: 267,
-                                                        columnNumber: 25
-                                                    }, ("TURBOPACK compile-time value", void 0)),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "text-[10px] text-slate-400",
-                                                        children: mov.performedBy
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                        lineNumber: 268,
-                                                        columnNumber: 25
-                                                    }, ("TURBOPACK compile-time value", void 0))
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                lineNumber: 266,
-                                                columnNumber: 23
-                                            }, ("TURBOPACK compile-time value", void 0))
-                                        ]
-                                    }, mov.id, true, {
-                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                        lineNumber: 248,
-                                        columnNumber: 21
-                                    }, ("TURBOPACK compile-time value", void 0));
-                                })
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                lineNumber: 240,
-                                columnNumber: 15
+                                lineNumber: 170,
+                                columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                        lineNumber: 229,
-                        columnNumber: 13
-                    }, ("TURBOPACK compile-time value", void 0))
-                }, void 0, false, {
-                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                    lineNumber: 228,
-                    columnNumber: 11
-                }, ("TURBOPACK compile-time value", void 0))
-            }, void 0, false, {
-                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 227,
-                columnNumber: 9
-            }, ("TURBOPACK compile-time value", void 0)),
-            isAdjustModalOpen && selectedProduct && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in",
-                onClick: ()=>setIsAdjustModalOpen(false),
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4",
-                    onClick: (e)=>e.stopPropagation(),
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between border-b pb-3",
+                        lineNumber: 168,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                        onSubmit: submit,
+                        onChange: ()=>setError(''),
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("fieldset", {
+                            disabled: saving,
+                            className: "space-y-4 text-xs font-medium",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-bold text-base text-slate-900 dark:text-white",
-                                    children: [
-                                        "Ajuster Stock : ",
-                                        selectedProduct.name
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 290,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    onClick: ()=>setIsAdjustModalOpen(false),
-                                    className: "text-slate-400 hover:text-slate-600",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
-                                        className: "w-5 h-5"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                        lineNumber: 294,
-                                        columnNumber: 17
-                                    }, ("TURBOPACK compile-time value", void 0))
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 293,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                            lineNumber: 289,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
-                            onSubmit: handleAdjustSubmit,
-                            className: "space-y-4 text-xs",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1",
+                                !transferring && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex gap-2",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
-                                            onClick: ()=>setAdjustType('add'),
-                                            className: "flex-1 py-1.5 rounded-lg font-bold transition-all ".concat(adjustType === 'add' ? 'bg-emerald-600 text-white' : 'text-slate-500'),
-                                            children: "+ Ajouter du Stock"
+                                            className: mode === 'add' ? primary : secondary,
+                                            onClick: ()=>setMode('add'),
+                                            children: "Ajouter"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 300,
-                                            columnNumber: 17
+                                            lineNumber: 175,
+                                            columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
-                                            onClick: ()=>setAdjustType('remove'),
-                                            className: "flex-1 py-1.5 rounded-lg font-bold transition-all ".concat(adjustType === 'remove' ? 'bg-rose-600 text-white' : 'text-slate-500'),
-                                            children: "- Retirer du Stock"
+                                            className: mode === 'remove' ? primary : secondary,
+                                            onClick: ()=>setMode('remove'),
+                                            children: "Retirer"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 309,
-                                            columnNumber: 17
+                                            lineNumber: 176,
+                                            columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 299,
-                                    columnNumber: 15
+                                    lineNumber: 174,
+                                    columnNumber: 31
                                 }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                    className: "block",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "block font-semibold mb-1",
-                                            children: "Quantité"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 321,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                            type: "number",
-                                            min: "1",
-                                            required: true,
-                                            value: adjustQty,
-                                            onChange: (e)=>setAdjustQty(e.target.value),
-                                            className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 322,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 320,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "block font-semibold mb-1",
-                                            children: "Emplacement affecté"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 333,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                            type: "text",
-                                            disabled: true,
-                                            value: activeLocation.name,
-                                            className: "w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 outline-none"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 334,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 332,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "block font-semibold mb-1",
-                                            children: "Motif / Justification"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 343,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                            type: "text",
-                                            required: true,
-                                            value: adjustReason,
-                                            onChange: (e)=>setAdjustReason(e.target.value),
-                                            placeholder: "Ex: Arrivage cargaison Miami",
-                                            className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 344,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 342,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex justify-end gap-2 pt-2",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "button",
-                                            onClick: ()=>setIsAdjustModalOpen(false),
-                                            className: "px-3 py-2 rounded-xl border text-slate-600",
-                                            children: "Annuler"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 355,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "submit",
-                                            className: "px-4 py-2 rounded-xl bg-[#D21034] hover:bg-[#b00d2b] text-white font-bold transition-colors",
-                                            children: "Valider l'Ajustement"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 362,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 354,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                            lineNumber: 298,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0))
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                    lineNumber: 285,
-                    columnNumber: 11
-                }, ("TURBOPACK compile-time value", void 0))
-            }, void 0, false, {
-                fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 281,
-                columnNumber: 9
-            }, ("TURBOPACK compile-time value", void 0)),
-            isTransferModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in",
-                onClick: ()=>setIsTransferModalOpen(false),
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4",
-                    onClick: (e)=>e.stopPropagation(),
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between border-b pb-3",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-bold text-base text-slate-900 dark:text-white",
-                                    children: "Transfert de Marchandises Inter-Magasins"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 385,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    onClick: ()=>setIsTransferModalOpen(false),
-                                    className: "text-slate-400 hover:text-slate-600",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
-                                        className: "w-5 h-5"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                        lineNumber: 389,
-                                        columnNumber: 17
-                                    }, ("TURBOPACK compile-time value", void 0))
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 388,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                            lineNumber: 384,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
-                            onSubmit: handleTransferSubmit,
-                            className: "space-y-4 text-xs",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "block font-semibold mb-1",
-                                            children: "Article à transférer"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 395,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
+                                        "Produit",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
-                                            value: transferProductId,
-                                            onChange: (e)=>setTransferProductId(e.target.value),
-                                            className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none",
+                                            className: field,
+                                            value: productId,
+                                            onChange: (e)=>setProductId(e.target.value),
+                                            required: true,
                                             children: products.map((p)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                                                     value: p.id,
                                                     children: [
                                                         p.name,
-                                                        " (Total: ",
-                                                        p.stock,
-                                                        " unités)"
+                                                        " · ",
+                                                        p.sku
                                                     ]
                                                 }, p.id, true, {
                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 402,
-                                                    columnNumber: 21
+                                                    lineNumber: 180,
+                                                    columnNumber: 36
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 396,
-                                            columnNumber: 17
+                                            lineNumber: 179,
+                                            columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 394,
-                                    columnNumber: 15
+                                    lineNumber: 178,
+                                    columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "grid grid-cols-2 gap-3",
+                                multiple && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                    className: "block",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                    className: "block font-semibold mb-1",
-                                                    children: "Depuis (Source)"
-                                                }, void 0, false, {
+                                        transferring ? 'Boutique de départ' : 'Boutique',
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
+                                            className: field,
+                                            value: source,
+                                            required: true,
+                                            onChange: (e)=>{
+                                                if (e.target.value === target) setTarget(source);
+                                                setSource(e.target.value);
+                                            },
+                                            children: locations.map((l)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                                    value: l.id,
+                                                    children: l.name
+                                                }, l.id, false, {
                                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 411,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
-                                                    value: fromLocId,
-                                                    onChange: (e)=>setFromLocId(e.target.value),
-                                                    className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none",
-                                                    children: locations.map((loc)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            value: loc.id,
-                                                            children: loc.name
-                                                        }, loc.id, false, {
-                                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                            lineNumber: 418,
-                                                            columnNumber: 23
-                                                        }, ("TURBOPACK compile-time value", void 0)))
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 412,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 410,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                    className: "block font-semibold mb-1",
-                                                    children: "Vers (Destination)"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 424,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
-                                                    value: toLocId,
-                                                    onChange: (e)=>setToLocId(e.target.value),
-                                                    className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none",
-                                                    children: locations.filter((l)=>l.id !== fromLocId).map((loc)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            value: loc.id,
-                                                            children: loc.name
-                                                        }, loc.id, false, {
-                                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                            lineNumber: 431,
-                                                            columnNumber: 23
-                                                        }, ("TURBOPACK compile-time value", void 0)))
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                                    lineNumber: 425,
-                                                    columnNumber: 19
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 423,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 409,
-                                    columnNumber: 15
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "block font-semibold mb-1",
-                                            children: "Nombre d'unités à déplacer"
+                                                    lineNumber: 188,
+                                                    columnNumber: 37
+                                                }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 438,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
+                                            lineNumber: 184,
+                                            columnNumber: 15
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                    lineNumber: 183,
+                                    columnNumber: 26
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-slate-600",
+                                    children: [
+                                        "Quantité disponible sur place · ",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                            children: available
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                            lineNumber: 191,
+                                            columnNumber: 75
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                    lineNumber: 191,
+                                    columnNumber: 13
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                transferring && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                    className: "block",
+                                    children: [
+                                        "Destination",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
+                                            className: field,
+                                            value: target,
+                                            required: true,
+                                            onChange: (e)=>setTarget(e.target.value),
+                                            children: locations.filter((l)=>l.id !== source).map((l)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                                    value: l.id,
+                                                    children: l.name
+                                                }, l.id, false, {
+                                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                                    lineNumber: 194,
+                                                    columnNumber: 66
+                                                }, ("TURBOPACK compile-time value", void 0)))
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                            lineNumber: 193,
+                                            columnNumber: 15
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                    lineNumber: 192,
+                                    columnNumber: 30
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                    className: "block",
+                                    children: [
+                                        "Quantité",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            className: field,
+                                            name: "quantity",
                                             type: "number",
                                             min: "1",
-                                            required: true,
-                                            value: transferQty,
-                                            onChange: (e)=>setTransferQty(e.target.value),
-                                            className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none"
+                                            max: mode === 'add' ? undefined : available,
+                                            step: "1",
+                                            required: true
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 439,
-                                            columnNumber: 17
+                                            lineNumber: 198,
+                                            columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 437,
-                                    columnNumber: 15
+                                    lineNumber: 197,
+                                    columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex justify-end gap-2 pt-2",
+                                !transferring && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                    className: "block",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "button",
-                                            onClick: ()=>setIsTransferModalOpen(false),
-                                            className: "px-3 py-2 rounded-xl border text-slate-600",
-                                            children: "Annuler"
-                                        }, void 0, false, {
+                                        "Motif",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            name: "reason",
+                                            className: field,
+                                            defaultValue: mode === 'add' ? 'Réception de marchandises' : '',
+                                            placeholder: "Ex. Article endommagé",
+                                            required: true
+                                        }, mode, false, {
                                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 450,
-                                            columnNumber: 17
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "submit",
-                                            className: "px-4 py-2 rounded-xl bg-[#D21034] hover:bg-[#b00d2b] text-white font-bold transition-colors",
-                                            children: "Exécuter le Transfert"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                            lineNumber: 457,
-                                            columnNumber: 17
+                                            lineNumber: 201,
+                                            columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                                    lineNumber: 449,
-                                    columnNumber: 15
+                                    lineNumber: 200,
+                                    columnNumber: 31
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    role: "alert",
+                                    className: "text-red-700",
+                                    children: error
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                    lineNumber: 203,
+                                    columnNumber: 23
+                                }, ("TURBOPACK compile-time value", void 0)),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    className: primary + ' w-full',
+                                    disabled: mode !== 'add' && available < 1,
+                                    children: saving ? 'Enregistrement…' : transferring ? 'Confirmer le transfert' : mode === 'add' ? 'Enregistrer l’entrée' : 'Enregistrer la sortie'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                                    lineNumber: 204,
+                                    columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                            lineNumber: 393,
-                            columnNumber: 13
+                            lineNumber: 173,
+                            columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                    lineNumber: 380,
-                    columnNumber: 11
-                }, ("TURBOPACK compile-time value", void 0))
-            }, void 0, false, {
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/inventory/InventoryManager.tsx",
+                        lineNumber: 172,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0))
+                ]
+            }, void 0, true, {
                 fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-                lineNumber: 376,
-                columnNumber: 9
+                lineNumber: 166,
+                columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/inventory/InventoryManager.tsx",
-        lineNumber: 80,
+        lineNumber: 78,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(InventoryManager, "ROQ17CBs1u5QBlKn/JVUU04SWVw=", false, function() {
+_s(InventoryManager, "kpYScFKDcSP+x1xH9n8qNHxPOX4=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$BusinessContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useBusiness"]
     ];

@@ -1,470 +1,212 @@
 ﻿'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { ArrowRightLeft, Plus, X } from 'lucide-react';
 import { useBusiness } from '../../context/BusinessContext';
-import { Product } from '../../types';
-import {
-  Boxes,
-  AlertTriangle,
-  ArrowRightLeft,
-  Plus,
-  Minus,
-  Search,
-  History,
-  Building,
-  CheckCircle2,
-  X,
-  FileSpreadsheet,
-  RefreshCw
-} from 'lucide-react';
+import type { Product } from '../../types';
+
+const movementNames = {
+  in: 'Entrée', out: 'Sortie', transfer: 'Transfert', adjustment: 'Ajustement',
+  pos_sale: 'Vente en caisse', web_sale: 'Vente en ligne',
+};
+const titles = { add: 'Entrée de marchandises', remove: 'Sortie de stock', transfer: 'Transfert entre boutiques' };
+const field = 'mt-1 block w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900';
+const primary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3 text-xs font-bold text-white hover:bg-blue-900 disabled:opacity-50';
+const secondary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-200 disabled:opacity-50';
 
 export const InventoryManager: React.FC = () => {
-  const {
-    products,
-    locations,
-    activeLocation,
-    locationFilterId,
-    adjustStock,
-    transferStock,
-    stockMovements,
-    formatMoney
-  } = useBusiness();
+  const { products, locations, locationFilterId, adjustStock, transferStock, stockMovements, formatMoney } = useBusiness();
+  const [search, setSearch] = useState('');
+  const [history, setHistory] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [mode, setMode] = useState<keyof typeof titles>('add');
+  const [productId, setProductId] = useState('');
+  const [source, setSource] = useState('');
+  const [target, setTarget] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const multiple = locations.length > 1;
+  const branch = locations.find(l => l.id === locationFilterId);
+  const network = multiple && !branch;
+  const local = (p: Product, id: string) => p.locationStocks?.[id] ?? 0;
+  const quantity = (p: Product) => branch && multiple ? local(p, branch.id) : p.stock;
+  const gap = (p: Product) => p.stock - locations.reduce((sum, l) => sum + local(p, l.id), 0);
+  const discrepancies = !branch || !multiple ? products.filter(p => gap(p) !== 0).length : 0;
+  const total = products.reduce((sum, p) => sum + p.cost * quantity(p), 0);
+  const low = products.filter(p => quantity(p) > 0 && quantity(p) <= p.minStockAlert).length;
+  const empty = products.filter(p => quantity(p) <= 0).length;
+  const availability = products.length ? ((products.length - empty) / products.length).toLocaleString('fr-FR', { style: 'percent', maximumFractionDigits: 1 }) : '—';
+  const matches = (text: string) => text.toLowerCase().includes(search.trim().toLowerCase());
+  const rows = products.filter(p => matches(p.name + ' ' + p.sku));
+  const movements = stockMovements.filter(m =>
+    (!branch || !multiple || [m.sourceLocation, m.targetLocation].includes(branch.name)) &&
+    matches([m.productName, m.reference, m.reason, movementNames[m.type]].join(' ')));
+  const selected = products.find(p => p.id === productId);
+  const available = selected ? Math.min(selected.stock, local(selected, source)) : 0;
+  const transferring = mode === 'transfer';
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<'stock' | 'movements'>('stock');
-  const [isAdjustModalOpen, setIsAdjustModalOpen] = useState(false);
-  const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
+  function open(action: keyof typeof titles, product = products[0]) {
+    const origin = branch ?? locations[0];
+    if (!origin || !product) return;
+    setSource(origin.id);
+    setTarget(locations.find(l => l.id !== origin.id)?.id ?? '');
+    setProductId(product.id);
+    setMode(action);
+    setError('');
+    dialog.current?.querySelector('form')?.reset();
+    dialog.current?.showModal();
+  }
 
-  // Adjust stock state
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [adjustQty, setAdjustQty] = useState<string>('5');
-  const [adjustReason, setAdjustReason] = useState('Réception nouvelle commande');
-  const [adjustType, setAdjustType] = useState<'add' | 'remove'>('add');
-
-  // Transfer state
-  const [transferProductId, setTransferProductId] = useState<string>(products[0]?.id || '');
-  const [fromLocId, setFromLocId] = useState<string>('loc_warehouse');
-  const [toLocId, setToLocId] = useState<string>('loc_petionville');
-  const [transferQty, setTransferQty] = useState<string>('2');
-
-  const totalInventoryValue = products.reduce((sum, p) => sum + p.cost * p.stock, 0);
-  const lowStockCount = products.filter((p) => p.stock <= p.minStockAlert).length;
-  const outOfStockCount = products.filter((p) => p.stock === 0).length;
-  const visibleLocations = locationFilterId === 'all'
-    ? locations
-    : locations.filter((location) => location.id === locationFilterId);
-
-  const filteredProducts = products.filter(
-    (p) =>
-      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.sku.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const handleAdjustSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedProduct) return;
-    const qty = parseInt(adjustQty, 10) || 0;
-    const delta = adjustType === 'add' ? qty : -qty;
-    adjustStock(selectedProduct.id, activeLocation.id, delta, adjustReason);
-    setIsAdjustModalOpen(false);
-  };
-
-  const handleTransferSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const qty = parseInt(transferQty, 10) || 0;
-    transferStock(transferProductId, fromLocId, toLocId, qty);
-    setIsTransferModalOpen(false);
-  };
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const count = Number(data.get('quantity'));
+    const reason = String(data.get('reason') ?? '').trim();
+    if (saving || !selected || !Number.isSafeInteger(count) || count < 1) return;
+    if (mode !== 'add' && count > available) return setError('Quantité supérieure au stock disponible.');
+    if (!transferring && !reason) return setError('Précisez le motif du mouvement.');
+    setSaving(true);
+    const ok = transferring
+      ? await transferStock(productId, source, target, count)
+      : await adjustStock(productId, source, mode === 'add' ? count : -count, reason);
+    setSaving(false);
+    if (ok) dialog.current?.close();
+    else setError('Opération non confirmée. Vérifiez le stock avant de réessayer.');
+  }
 
   return (
-    <div className="p-4 md:p-8 space-y-6 max-w-7xl mx-auto animate-fade-in">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+    <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-8 text-slate-900 dark:text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Gestion des Stocks & Entrepôt (ERP)
-          </h1>
-          <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Contrôle d'inventaire multi-succursales synchronisé en temps réel avec le POS et les canaux de vente.
-          </p>
+          <h1 className="text-3xl font-extrabold tracking-tight">Mon stock</h1>
+          <p className="mt-1 text-sm text-slate-500">{network ? 'Toutes les boutiques' : (branch ?? locations[0])?.name}</p>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsTransferModalOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition-colors"
-          >
-            <ArrowRightLeft className="w-4 h-4 text-rkhub-500" />
-            Transfert Inter-Magasins
+        <div className="flex flex-wrap gap-2">
+          {multiple && <button className={secondary} disabled={!products.length} onClick={() => open('transfer')}>
+            <ArrowRightLeft size={16} /> Transfert entre boutiques
+          </button>}
+          <button className={primary} disabled={!products.length || !locations.length} onClick={() => open('add')}>
+            <Plus size={16} /> Entrée de marchandises
           </button>
         </div>
       </div>
-
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Valeur Totale Stock</span>
-          <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
-            {formatMoney(totalInventoryValue)}
-          </h3>
-          <p className="text-[11px] text-slate-400 mt-1">Évalué au coût d'achat unitaire</p>
-        </div>
-
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Articles en Catalogue</span>
-          <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
-            {products.length} références
-          </h3>
-          <p className="text-[11px] text-slate-400 mt-1">Répartis sur 4 sites en Haïti</p>
-        </div>
-
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Alertes Stock Faible</span>
-          <h3 className={`text-2xl font-extrabold mt-1 ${lowStockCount > 0 ? 'text-amber-500' : 'text-slate-900 dark:text-white'}`}>
-            {lowStockCount} alertes
-          </h3>
-          <p className="text-[11px] text-slate-400 mt-1">Sous le seuil de sécurité</p>
-        </div>
-
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Ruptures Totales</span>
-          <h3 className="text-2xl font-extrabold text-emerald-600 mt-1">
-            {outOfStockCount} produit(s)
-          </h3>
-          <p className="text-[11px] text-slate-400 mt-1">Taux de disponibilité 98.2%</p>
-        </div>
-      </div>
-
-      {/* Tabs Switcher & Search */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
-          <button
-            onClick={() => setActiveTab('stock')}
-            className={`px-4 py-1.5 rounded-lg transition-colors ${
-              activeTab === 'stock' ? 'bg-white dark:bg-slate-900 text-rkhub-600 shadow-sm' : 'text-slate-500'
-            }`}
-          >
-            Vue des Stocks par Succursale
-          </button>
-          <button
-            onClick={() => setActiveTab('movements')}
-            className={`px-4 py-1.5 rounded-lg transition-colors ${
-              activeTab === 'movements' ? 'bg-white dark:bg-slate-900 text-rkhub-600 shadow-sm' : 'text-slate-500'
-            }`}
-          >
-            Historique des Mouvements (Audit Trail)
-          </button>
-        </div>
-
-        {activeTab === 'stock' && (
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs w-full sm:w-72">
-            <Search className="w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Filtrer un produit ou SKU..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-transparent text-slate-900 dark:text-white placeholder-slate-400 outline-none w-full"
-            />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          ['Valeur du stock', formatMoney(total), 'Au coût d’achat', ''],
+          ['Produits', products.length, network ? locations.length + ' boutiques' : 'Références au catalogue', ''],
+          ['Stock faible', low, 'Au seuil d’alerte ou en dessous', low ? 'text-amber-600' : ''],
+          ['En rupture', empty, 'Disponibilité · ' + availability, empty ? 'text-red-600' : 'text-emerald-600'],
+        ].map(([label, value, detail, color]) => (
+          <div key={label} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900">
+            <p className="text-xs font-semibold text-slate-500">{label}</p>
+            <p className={'my-1 break-words text-lg font-bold tabular-nums md:text-xl ' + color}>{value}</p>
+            <p className="text-xs text-slate-500">{detail}</p>
           </div>
-        )}
+        ))}
       </div>
-
-      {/* Tab 1: Stock View Table */}
-      {activeTab === 'stock' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="text-slate-400 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850">
-                  <th className="py-3.5 px-4 font-semibold">Produit & Référence</th>
-                  {visibleLocations.map((location) => <th key={location.id} className="py-3.5 px-4 font-semibold">{location.name}</th>)}
-                  {locationFilterId === 'all' && <><th className="py-3.5 px-4 font-semibold">Total réseau</th><th className="py-3.5 px-4 font-semibold">Non réparti</th></>}
-                  <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
+      {!history && discrepancies > 0 && (
+        <p className="rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-900">
+          <strong>Stock à vérifier · {discrepancies} produit{discrepancies > 1 ? 's' : ''}</strong><br />
+          Le total enregistré diffère des quantités localisées. Vérifiez ces articles avant de saisir une nouvelle entrée pour éviter de les compter deux fois.
+        </p>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold text-slate-600">
+          {['Stock', 'Historique des mouvements'].map((label, i) => (
+            <button key={label} aria-pressed={history === Boolean(i)} onClick={() => { setHistory(Boolean(i)); setSearch(''); }}
+              className={'rounded-lg px-3 py-2 ' + (history === Boolean(i) ? 'bg-white text-blue-800 shadow-sm' : '')}>{label}</button>
+          ))}
+        </div>
+        <input type="search" aria-label="Rechercher" className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 sm:w-72"
+          placeholder={history ? 'Produit, motif ou référence' : 'Produit ou référence'} value={search} onChange={e => setSearch(e.target.value)} />
+      </div>
+      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900">
+        <table className="w-full text-left text-xs tabular-nums [&_td]:p-4 [&_th]:p-4">
+          <thead className="bg-slate-50 text-slate-600">
+            <tr>{(history ? ['Date', 'Produit', 'Mouvement', 'Quantité', 'Boutique', 'Responsable']
+              : ['Produit', ...(network ? locations.map(l => l.name) : []), network || discrepancies ? 'Total enregistré' : 'Quantité', 'État', 'Action']
+            ).map((name, i) => <th key={i}>{name}</th>)}</tr>
+          </thead>
+          <tbody>
+            {history ? movements.map(m => (
+              <tr key={m.id} className="even:bg-slate-50 dark:even:bg-slate-800">
+                <td>{new Date(m.timestamp).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                <td className="font-semibold">{m.productName}</td>
+                <td>{movementNames[m.type] ?? m.type}<p className="text-slate-500">{m.reason}</p></td>
+                <td className="font-bold">{m.quantity > 0 && m.type !== 'transfer' ? '+' : ''}{m.quantity}</td>
+                <td>{m.sourceLocation}{m.targetLocation && ' → ' + m.targetLocation}</td>
+                <td>{m.performedBy}<p className="text-slate-500">{m.reference}</p></td>
+              </tr>
+            )) : rows.map(p => {
+              const count = quantity(p);
+              const difference = network || !multiple ? gap(p) : 0;
+              return (
+                <tr key={p.id} className="even:bg-slate-50 dark:even:bg-slate-800">
+                  <td><div className="flex items-center gap-3">
+                    {p.images[0] && <img src={p.images[0]} alt="" className="h-10 w-10 rounded-lg object-cover" />}
+                    <div><strong>{p.name}</strong><p className="text-slate-500">{p.sku}</p></div>
+                  </div></td>
+                  {network && locations.map(l => <td key={l.id}>{local(p, l.id)}</td>)}
+                  <td><strong>{count}</strong>
+                    {difference !== 0 && <p className="mt-1 text-amber-700">{difference > 0 ? difference + ' à localiser' : -difference + ' en trop dans les boutiques'}</p>}
+                    {difference !== 0 && !multiple && <p>{count - difference} sur place</p>}
+                  </td>
+                  <td>{count <= 0 ? <strong className="text-red-600">Rupture</strong> : count <= p.minStockAlert
+                    ? <span className="text-amber-700">Stock faible · seuil {p.minStockAlert}</span>
+                    : <span className="text-emerald-700">Disponible</span>}</td>
+                  <td><button className={secondary} onClick={() => open('add', p)}>Ajuster</button></td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                {filteredProducts.map((p) => {
-                  const scopedStock = locationFilterId === 'all' ? p.stock : p.locationStocks?.[locationFilterId] ?? 0;
-                  const isLow = scopedStock <= p.minStockAlert;
-                  return (
-                    <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                      <td className="py-3 px-4">
-                        <div className="flex items-center gap-3">
-                          <img src={p.images[0]} alt={p.name} className="w-9 h-9 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700" />
-                          <div>
-                            <p className="font-bold text-slate-900 dark:text-white">{p.name}</p>
-                            <p className="text-[10px] text-slate-400 font-mono">SKU: {p.sku}</p>
-                          </div>
-                        </div>
-                      </td>
-                      {visibleLocations.map((location) => (
-                        <td key={location.id} className="py-3 px-4 font-semibold text-slate-700 dark:text-slate-300">{p.locationStocks?.[location.id] ?? 0}</td>
-                      ))}
-                      {locationFilterId === 'all' && <><td className="py-3 px-4 font-extrabold">{p.stock} unités</td><td className="py-3 px-4 text-amber-600">{Math.max(0, p.stock - Object.values(p.locationStocks || {}).reduce((sum, quantity) => sum + quantity, 0))}</td></>}
-                      <td className="py-3 px-4 text-right">
-                        <button
-                          onClick={() => {
-                            setSelectedProduct(p);
-                            setIsAdjustModalOpen(true);
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#D21034] hover:text-white text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors"
-                        >
-                          Ajuster Stock
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+              );
+            })}
+          </tbody>
+        </table>
+        {!(history ? movements : rows).length && <p className="p-8 text-center text-sm text-slate-500">{search ? 'Aucun résultat.' : history ? 'Aucun mouvement enregistré.' : 'Ajoutez un produit au catalogue pour commencer.'}</p>}
+      </div>
+
+      <dialog ref={dialog} aria-labelledby="movement-title" onCancel={e => { if (saving) e.preventDefault(); }}
+        className="m-auto max-h-[90vh] w-[min(92vw,28rem)] overflow-auto rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/60">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 id="movement-title" className="text-lg font-bold">{titles[mode]}</h2>
+          <button aria-label="Fermer" disabled={saving} onClick={() => dialog.current?.close()}><X size={20} /></button>
         </div>
-      )}
-
-      {/* Tab 2: Stock Movements Audit Trail */}
-      {activeTab === 'movements' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="text-slate-400 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850">
-                  <th className="py-3.5 px-4 font-semibold">Date & Heure</th>
-                  <th className="py-3.5 px-4 font-semibold">Produit</th>
-                  <th className="py-3.5 px-4 font-semibold">Type de Mouvement</th>
-                  <th className="py-3.5 px-4 font-semibold">Quantité</th>
-                  <th className="py-3.5 px-4 font-semibold">Emplacement / Trajet</th>
-                  <th className="py-3.5 px-4 font-semibold">Référence & Responsable</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                {stockMovements.map((mov) => {
-                  let badge = 'bg-slate-100 text-slate-700';
-                  if (mov.type === 'in') badge = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300';
-                  if (mov.type === 'transfer') badge = 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300';
-                  if (mov.type === 'pos_sale' || mov.type === 'web_sale') badge = 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300';
-
-                  return (
-                    <tr key={mov.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                      <td className="py-3 px-4 text-slate-500">
-                        {new Date(mov.timestamp).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
-                      </td>
-                      <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
-                        {mov.productName}
-                      </td>
-                      <td className="py-3 px-4">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${badge}`}>
-                          {mov.type.replace('_', ' ')}
-                        </span>
-                      </td>
-                      <td className={`py-3 px-4 font-extrabold ${mov.quantity > 0 ? 'text-emerald-600' : 'text-slate-900 dark:text-white'}`}>
-                        {mov.quantity > 0 ? `+${mov.quantity}` : mov.quantity}
-                      </td>
-                      <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
-                        {mov.sourceLocation} {mov.targetLocation && `➔ ${mov.targetLocation}`}
-                      </td>
-                      <td className="py-3 px-4">
-                        <p className="font-semibold text-slate-800 dark:text-slate-200">{mov.reference}</p>
-                        <p className="text-[10px] text-slate-400">{mov.performedBy}</p>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* Adjust Stock Modal */}
-      {isAdjustModalOpen && selectedProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
-          onClick={() => setIsAdjustModalOpen(false)}
-        >
-          <div
-            className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                Ajuster Stock : {selectedProduct.name}
-              </h3>
-              <button onClick={() => setIsAdjustModalOpen(false)} className="text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleAdjustSubmit} className="space-y-4 text-xs">
-              <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button
-                  type="button"
-                  onClick={() => setAdjustType('add')}
-                  className={`flex-1 py-1.5 rounded-lg font-bold transition-all ${
-                    adjustType === 'add' ? 'bg-emerald-600 text-white' : 'text-slate-500'
-                  }`}
-                >
-                  + Ajouter du Stock
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAdjustType('remove')}
-                  className={`flex-1 py-1.5 rounded-lg font-bold transition-all ${
-                    adjustType === 'remove' ? 'bg-rose-600 text-white' : 'text-slate-500'
-                  }`}
-                >
-                  - Retirer du Stock
-                </button>
-              </div>
-
-              <div>
-                <label className="block font-semibold mb-1">Quantité</label>
-                <input
-                  type="number"
-                  min="1"
-                  required
-                  value={adjustQty}
-                  onChange={(e) => setAdjustQty(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold mb-1">Emplacement affecté</label>
-                <input
-                  type="text"
-                  disabled
-                  value={activeLocation.name}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold mb-1">Motif / Justification</label>
-                <input
-                  type="text"
-                  required
-                  value={adjustReason}
-                  onChange={(e) => setAdjustReason(e.target.value)}
-                  placeholder="Ex: Arrivage cargaison Miami"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsAdjustModalOpen(false)}
-                  className="px-3 py-2 rounded-xl border text-slate-600"
-                >
-                  Annuler
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#D21034] hover:bg-[#b00d2b] text-white font-bold transition-colors"
-                >
-                  Valider l'Ajustement
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Transfer Stock Modal */}
-      {isTransferModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
-          onClick={() => setIsTransferModalOpen(false)}
-        >
-          <div
-            className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                Transfert de Marchandises Inter-Magasins
-              </h3>
-              <button onClick={() => setIsTransferModalOpen(false)} className="text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleTransferSubmit} className="space-y-4 text-xs">
-              <div>
-                <label className="block font-semibold mb-1">Article à transférer</label>
-                <select
-                  value={transferProductId}
-                  onChange={(e) => setTransferProductId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                >
-                  {products.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} (Total: {p.stock} unités)
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-semibold mb-1">Depuis (Source)</label>
-                  <select
-                    value={fromLocId}
-                    onChange={(e) => setFromLocId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                  >
-                    {locations.map((loc) => (
-                      <option key={loc.id} value={loc.id}>{loc.name}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold mb-1">Vers (Destination)</label>
-                  <select
-                    value={toLocId}
-                    onChange={(e) => setToLocId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                  >
-                    {locations.filter((l) => l.id !== fromLocId).map((loc) => (
-                      <option key={loc.id} value={loc.id}>{loc.name}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold mb-1">Nombre d'unités à déplacer</label>
-                <input
-                  type="number"
-                  min="1"
-                  required
-                  value={transferQty}
-                  onChange={(e) => setTransferQty(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsTransferModalOpen(false)}
-                  className="px-3 py-2 rounded-xl border text-slate-600"
-                >
-                  Annuler
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#D21034] hover:bg-[#b00d2b] text-white font-bold transition-colors"
-                >
-                  Exécuter le Transfert
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+        <form onSubmit={submit} onChange={() => setError('')}>
+          <fieldset disabled={saving} className="space-y-4 text-xs font-medium">
+            {!transferring && <div className="flex gap-2">
+              <button type="button" className={mode === 'add' ? primary : secondary} onClick={() => setMode('add')}>Ajouter</button>
+              <button type="button" className={mode === 'remove' ? primary : secondary} onClick={() => setMode('remove')}>Retirer</button>
+            </div>}
+            <label className="block">Produit
+              <select className={field} value={productId} onChange={e => setProductId(e.target.value)} required>
+                {products.map(p => <option key={p.id} value={p.id}>{p.name} · {p.sku}</option>)}
+              </select>
+            </label>
+            {multiple && <label className="block">{transferring ? 'Boutique de départ' : 'Boutique'}
+              <select className={field} value={source} required onChange={e => {
+                if (e.target.value === target) setTarget(source);
+                setSource(e.target.value);
+              }}>
+                {locations.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
+              </select>
+            </label>}
+            <p className="text-slate-600">Quantité disponible sur place · <strong>{available}</strong></p>
+            {transferring && <label className="block">Destination
+              <select className={field} value={target} required onChange={e => setTarget(e.target.value)}>
+                {locations.filter(l => l.id !== source).map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
+              </select>
+            </label>}
+            <label className="block">Quantité
+              <input className={field} name="quantity" type="number" min="1" max={mode === 'add' ? undefined : available} step="1" required />
+            </label>
+            {!transferring && <label className="block">Motif
+              <input key={mode} name="reason" className={field} defaultValue={mode === 'add' ? 'Réception de marchandises' : ''} placeholder="Ex. Article endommagé" required />
+            </label>}
+            {error && <p role="alert" className="text-red-700">{error}</p>}
+            <button className={primary + ' w-full'} disabled={mode !== 'add' && available < 1}>
+              {saving ? 'Enregistrement…' : transferring ? 'Confirmer le transfert' : mode === 'add' ? 'Enregistrer l’entrée' : 'Enregistrer la sortie'}
+            </button>
+          </fieldset>
+        </form>
+      </dialog>
     </div>
   );
 };

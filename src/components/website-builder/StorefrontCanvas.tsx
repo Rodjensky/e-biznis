@@ -201,6 +201,29 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
     : `${storefrontBase}/boutique`;
   const [cart, setCart] = useState<CartLine[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<StoreProduct | null>(null);
+
+  useEffect(() => {
+    if (editor) return;
+    const handleProductClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      const card = target.closest('article');
+      const image = card?.querySelector('img[alt]') as HTMLImageElement | null;
+      if (!image) return;
+      const product = products.find((item) => item.name === image.alt);
+      if (product) setSelectedProduct(product);
+    };
+    document.addEventListener('click', handleProductClick);
+    return () => document.removeEventListener('click', handleProductClick);
+  }, [editor, previewMode, products]);
+
+  useEffect(() => {
+    const urls = visibleSections.flatMap((section) => [
+      section.imageUrl,
+      ...(section.images || []),
+    ]).concat(products.flatMap((product) => product.images || [])).filter(Boolean) as string[];
+    urls.forEach((url) => { const image = new Image(); image.decoding = 'async'; image.src = url; });
+  }, [visibleSections, products]);
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const [orderConfirmation, setOrderConfirmation] = useState('');
   const [checkout, setCheckout] = useState({ name: '', phone: '', address: '', commune: business.commune || '', paymentMethod: 'moncash' });
@@ -301,12 +324,10 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
       const productIds = section.productIds;
       const isAllProductsPage = isCatalogPage;
       const featuredProducts = isAllProductsPage
-        ? productIds
-          ? productIds.map((id) => products.find((product) => product.id === id)).filter((product): product is StoreProduct => Boolean(product)).slice(0, 20)
-          : products.slice(0, 20)
+        ? products
         : productIds
         ? productIds.map((id) => products.find((product) => product.id === id)).filter((product): product is StoreProduct => Boolean(product)).slice(0, 4)
-        : products.slice(0, 4);
+        : products.slice(0, 3);
       const viewportSettings = section.responsiveSettings?.[viewport];
       const textX = Math.min(100, Math.max(0, viewportSettings?.textPositionX ?? section.textPositionX ?? 0));
       const textY = Math.min(100, Math.max(0, viewportSettings?.textPositionY ?? section.textPositionY ?? 0));
@@ -376,7 +397,7 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
     </section>;  };
 
   return <div className="storefront-canvas min-h-screen bg-white text-slate-900" style={{ '--storefront-font-family': config.theme?.fontFamily || 'Inter, sans-serif', backgroundColor: config.theme?.backgroundColor || '#ffffff' } as React.CSSProperties}>
-    <header className="relative z-10 flex min-h-16 w-full shrink-0 flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3 shadow-sm" style={{ backgroundColor: '#ffffff' }}>
+    <header className={`${editor ? 'relative' : 'sticky top-0'} z-40 flex min-h-16 w-full shrink-0 flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3 shadow-sm md:flex-nowrap`} style={{ backgroundColor: '#ffffff' }}>
       <div className="flex min-w-0 items-center gap-3">{config.header?.showLogo !== false && business.logo && <img src={business.logo} alt="" className="h-9 w-9 rounded-lg object-cover" />}<span className="truncate font-bold">{business.name}</span></div>
       <nav className="order-3 flex w-full items-center gap-5 overflow-x-auto border-t border-slate-100 pt-3 text-xs text-slate-600 md:order-none md:w-auto md:border-0 md:pt-0 md:text-sm">{navigationPages.map((item) => <a key={item.id} href={editor || previewMode ? item.slug : `${storefrontBase}${item.slug === '/' ? '' : item.slug}`} onClick={(event) => { if (editor || previewMode) { event.preventDefault(); onSelectPage?.(item.id); } }} className={`shrink-0 ${item.id === page.id ? 'font-semibold text-slate-950' : ''}`}>{item.title}</a>)}</nav>
       <div className="flex items-center gap-3">{config.header?.showPhone && business.phone && <a className="hidden sm:block text-sm font-semibold" style={{ color: primary }} href={`tel:${business.phone}`}>{business.phone}</a>}{config.header?.showCart !== false && <button type="button" disabled={editor || previewMode} onClick={() => { setOrderConfirmation(''); setIsCartOpen(true); }} className="px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed" style={{ backgroundColor: '#000000', borderRadius: buttonRadius }}>Panier ({cartCount})</button>}</div>
@@ -391,6 +412,7 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-2 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between"><span>{config.footer?.copyrightText || '© ' + new Date().getFullYear() + ' ' + business.name}</span><span>Propulsé par ebiznis.ht</span></div>
     </footer>
+    {!editor && selectedProduct && <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProduct(null); }}><section role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl"><div className="flex justify-end"><button type="button" onClick={() => setSelectedProduct(null)} className="text-sm font-semibold text-slate-500">Fermer</button></div><img src={selectedProduct.images?.[0] || '/images/product-placeholder.png'} alt={selectedProduct.name} className="mx-auto h-72 w-full object-contain" /><h2 className="mt-3 text-xl font-bold text-slate-900">{selectedProduct.name}</h2><p className="mt-1 text-lg font-bold" style={{ color: primary }}>${(selectedProduct.salePrice || selectedProduct.price).toFixed(2)}</p><button type="button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }} className="mt-4 w-full px-4 py-3 font-semibold text-white" style={{ backgroundColor: primary, borderRadius: buttonRadius }}>Ajouter au panier</button></section></div>}
     {!editor && isCartOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsCartOpen(false); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="store-cart-title" className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4"><h2 id="store-cart-title" className="text-xl font-bold">Votre panier</h2><button type="button" onClick={() => setIsCartOpen(false)} className="text-sm font-semibold text-slate-600">Fermer</button></div>

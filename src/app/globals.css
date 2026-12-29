@@ -4,6 +4,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes reveal-slogan-letter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slogan-letter {
+    animation: reveal-slogan-letter 140ms ease-out backwards;
+  }
+}
+
 /* Keep the interface clean across modules: retain spacing, remove decorative horizontal rules. */
 .border-b,
 .border-t {
@@ -37,6 +48,10 @@
 
 .font-script, .font-caveat {
   font-family: 'Caveat', 'Dancing Script', cursive !important;
+}
+
+.font-script .slogan-letter {
+  font-family: inherit;
 }
 
 .font-dancing {
@@ -86,6 +101,51 @@ html, body {
   height: 0px;
 }
 
+.order-ticket .ticket-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #94a3b8;
+}
+
+@page receipt {
+  margin: 0;
+}
+
+@media print {
+  body:has(> :is(.order-receipt-layer, .pos-receipt-print)) > :not(.order-receipt-layer, .pos-receipt-print) {
+    display: none !important;
+  }
+  body:has(> :is(.order-receipt-layer, .pos-receipt-print)) {
+    page: receipt;
+    margin: 0;
+  }
+  body:has(> :is(.order-receipt-layer, .pos-receipt-print)),
+  .order-receipt-layer,
+  .order-receipt-layer > [role="dialog"],
+  .order-receipt-layer .order-ticket {
+    position: static;
+    display: block;
+    overflow: visible;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    background: white;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .order-receipt-layer > [role="dialog"] {
+    max-width: none;
+  }
+  .order-receipt-layer .order-ticket {
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .order-ticket * {
+    color: black;
+    font-family: Arial, sans-serif;
+  }
+}
+
 /* Print styling */
 @media print {
   body * {
@@ -95,21 +155,34 @@ html, body {
     visibility: visible;
   }
   .printable-area {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static;
     display: block !important;
-    width: 100%;
-    margin: 0;
+    width: 72mm;
+    max-width: calc(100% - 8mm);
+    margin: 4mm auto;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 65mm) {
+    .printable-area {
+      max-width: calc(100% - 10mm);
+    }
+    .printable-area.pos-receipt-print, .order-receipt-layer .order-ticket {
+      font-size: 8pt;
+    }
+    .order-ticket .text-base, .pos-receipt-print .pos-receipt-grand-total {
+      font-size: 10pt;
+    }
+    .order-ticket li, .pos-receipt-print .pos-receipt-items span {
+      gap: 1mm;
+    }
   }
   .pos-receipt-print {
     box-sizing: border-box;
-    width: 72mm;
     padding: 0;
     color: #111827;
     background: #fff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10pt;
+    font-size: 9pt;
     line-height: 1.4;
   }
   .pos-receipt-print h1 {
@@ -232,6 +305,36 @@ html, body {
     transform: none;
     clip-path: none;
   }
+}
+
+/* Keep each font preview in its regular weight inside the website builder. */
+.website-font-selector,
+.website-font-selector option {
+  font-weight: 400 !important;
+  font-style: normal !important;
+}
+
+.website-font-selector option:nth-child(1) { font-family: 'Inter', sans-serif; }
+.website-font-selector option:nth-child(2) { font-family: 'Plus Jakarta Sans', sans-serif; }
+.website-font-selector option:nth-child(3) { font-family: 'Outfit', sans-serif; }
+.website-font-selector option:nth-child(4) { font-family: 'Manrope', sans-serif; }
+.website-font-selector option:nth-child(5) { font-family: 'DM Sans', sans-serif; }
+.website-font-selector option:nth-child(6) { font-family: 'Source Sans 3', sans-serif; }
+.website-font-selector option:nth-child(7) { font-family: 'Lato', sans-serif; }
+.website-font-selector option:nth-child(8) { font-family: 'Montserrat', sans-serif; }
+.website-font-selector option:nth-child(9) { font-family: 'Roboto', sans-serif; }
+.website-font-selector option:nth-child(10) { font-family: 'Open Sans', sans-serif; }
+.website-font-selector option:nth-child(11) { font-family: 'Nunito Sans', sans-serif; }
+
+/* Keep storefront product images fully visible inside their card. */
+.relative > img.h-48.w-full.object-cover {
+  object-fit: contain !important;
+  padding: 0.5rem;
+}
+
+/* Product cards fill rows from the left, including an incomplete final row. */
+.mt-4.flex.flex-wrap.justify-center.gap-4:has(> article.max-w-\[280px\]) {
+  justify-content: flex-start;
 }
 
 /* Shared focus treatment for search controls across the app. */

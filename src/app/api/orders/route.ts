@@ -37,7 +37,13 @@ export async function POST(request: Request) {
     const data = await request.json();
     const businessId = data.businessId || 'biz_01';
     const id = data.id || `ord_${Date.now()}`;
-    const orderNumber = data.orderNumber || `RK-${Math.floor(1000 + Math.random() * 9000)}`;
+    const business = await prisma.businessProfile.findUnique({ where: { id: businessId }, select: { name: true } });
+    const companyPrefix = (business?.name || 'Entreprise')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z]/g, '').slice(0, 3).toUpperCase() || 'ENT';
+    const orderNumber = data.orderNumber && !/^RK-/i.test(data.orderNumber)
+      ? data.orderNumber
+      : `${companyPrefix}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const newOrder = await prisma.order.create({
       data: {
