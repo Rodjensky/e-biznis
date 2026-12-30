@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { BusinessProfile, Product, WebsiteConfig, WebsitePage, WebsiteSection, WebsiteViewport } from '../../types';
 import { PaymentMethodIcon, paymentMethodLabel } from '../common/PaymentMethodIcon';
 
 type StoreBusiness = Pick<BusinessProfile, 'id' | 'name' | 'slug' | 'logo' | 'description' | 'phone' | 'whatsapp' | 'commune' | 'department' | 'category' | 'address' | 'socialLinks'> & { email?: string };
-type StoreProduct = Pick<Product, 'id' | 'name' | 'price' | 'salePrice' | 'images'> & { sku?: string };
+type StoreProduct = Pick<Product, 'id' | 'name' | 'price' | 'salePrice' | 'images' | 'stock'> & { sku?: string };
 type CartLine = { product: StoreProduct; quantity: number };
 
 const SocialIcon: React.FC<{ network: 'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'tiktok' }> = ({ network }) => {
@@ -75,7 +75,9 @@ interface StorefrontCanvasProps {
 }
 
 export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, config, page, products, viewport = 'desktop', editor = false, previewMode = false, publicBasePath, selectedSectionId, selectedFooter = false, onSelectSection, onSelectFooter, onSelectPage, onReorderFeaturedProducts, onUpdateSectionFields }) => {
+  const visibleProducts = products.filter((product) => product.stock > 0);
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const footerRef = useRef<HTMLElement>(null);
   const draggedProductIdRef = useRef<string | null>(null);
   const draggedTextRef = useRef<{ section: WebsiteSection; pointerId: number; startClientX: number; startClientY: number; startX: number; startY: number; travelX: number; travelY: number; x: number; y: number } | null>(null);
@@ -83,6 +85,7 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
   const [draggedTextPosition, setDraggedTextPosition] = useState<{ sectionId: string; x: number; y: number } | null>(null);
   const [draggedServicesPosition, setDraggedServicesPosition] = useState<{ sectionId: string; x: number; y: number } | null>(null);
   const [heroSlideIndexes, setHeroSlideIndexes] = useState<Record<string, number>>({});
+  const [selectedProduct, setSelectedProduct] = useState<StoreProduct | null>(null);
   const isHomepage = page.id === 'home' || page.slug === '/';
   useEffect(() => {
     if (editor || !isHomepage) return;
@@ -96,6 +99,15 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
   useEffect(() => {
     if (editor && selectedFooter) footerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [editor, selectedFooter]);
+
+  useEffect(() => {
+    if (editor || !searchParams) return;
+    const productId = searchParams.get('product');
+    if (productId) {
+      const product = visibleProducts.find((item) => item.id === productId);
+      if (product) setSelectedProduct(product);
+    }
+  }, [editor, products, searchParams]);
 
   const startTextDrag = (event: React.PointerEvent<HTMLDivElement>, section: WebsiteSection, x: number, y: number) => {
     if (!editor) return;
@@ -201,7 +213,6 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
     : `${storefrontBase}/boutique`;
   const [cart, setCart] = useState<CartLine[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<StoreProduct | null>(null);
 
   useEffect(() => {
     if (editor) return;
@@ -210,18 +221,18 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
       const card = target.closest('article');
       const image = card?.querySelector('img[alt]') as HTMLImageElement | null;
       if (!image) return;
-      const product = products.find((item) => item.name === image.alt);
+      const product = visibleProducts.find((item) => item.name === image.alt);
       if (product) setSelectedProduct(product);
     };
     document.addEventListener('click', handleProductClick);
     return () => document.removeEventListener('click', handleProductClick);
-  }, [editor, previewMode, products]);
+  }, [editor, previewMode, visibleProducts]);
 
   useEffect(() => {
     const urls = visibleSections.flatMap((section) => [
       section.imageUrl,
       ...(section.images || []),
-    ]).concat(products.flatMap((product) => product.images || [])).filter(Boolean) as string[];
+    ]).concat(visibleProducts.flatMap((product) => product.images || [])).filter(Boolean) as string[];
     urls.forEach((url) => { const image = new Image(); image.decoding = 'async'; image.src = url; });
   }, [visibleSections, products]);
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
@@ -324,10 +335,10 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
       const productIds = section.productIds;
       const isAllProductsPage = isCatalogPage;
       const featuredProducts = isAllProductsPage
-        ? products
+        ? visibleProducts
         : productIds
-        ? productIds.map((id) => products.find((product) => product.id === id)).filter((product): product is StoreProduct => Boolean(product)).slice(0, 4)
-        : products.slice(0, 3);
+        ? productIds.map((id) => visibleProducts.find((product) => product.id === id)).filter((product): product is StoreProduct => Boolean(product)).slice(0, 4)
+        : visibleProducts.slice(0, 3);
       const viewportSettings = section.responsiveSettings?.[viewport];
       const textX = Math.min(100, Math.max(0, viewportSettings?.textPositionX ?? section.textPositionX ?? 0));
       const textY = Math.min(100, Math.max(0, viewportSettings?.textPositionY ?? section.textPositionY ?? 0));
@@ -335,7 +346,7 @@ export const StorefrontCanvas: React.FC<StorefrontCanvasProps> = ({ business, co
       const buttonX = Math.min(100, Math.max(0, viewportSettings?.buttonPositionX ?? section.buttonPositionX ?? 50));
       const buttonY = Math.min(100, Math.max(0, viewportSettings?.buttonPositionY ?? section.buttonPositionY ?? 50));
       return <section key={section.id} onClick={select} className={`${common} px-6 py-12 md:px-14`} style={{ outlineColor: primary }}>
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto w-full max-w-6xl featured-products-content">
           <div className="relative h-48">
             <div className="absolute max-w-full" onPointerDown={(event) => startTextDrag(event, section, textPosition.x, textPosition.y)} onPointerMove={moveTextDrag} onPointerUp={endTextDrag} onPointerCancel={endTextDrag} title={editor ? 'Glisser pour déplacer ce texte' : undefined} style={{ width: '70%', left: `${textPosition.x * 0.3}%`, top: `${textPosition.y}%`, transform: `translateY(-${textPosition.y}%)`, textAlign: section.textAlign || 'left', cursor: editor ? 'move' : undefined, touchAction: editor ? 'none' : undefined }}>
               <h2 className="text-2xl font-bold text-slate-950 md:text-3xl">{section.title || 'Nos produits'}</h2>

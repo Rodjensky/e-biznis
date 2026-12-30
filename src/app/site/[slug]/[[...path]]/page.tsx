@@ -8,7 +8,7 @@ import { StorefrontCanvas } from '../../../../components/website-builder/Storefr
 type PublicStore = {
   business: { id: string; name: string; slug: string; logo: string; description: string; phone: string; email?: string; whatsapp: string; address: string; commune: string; department: string; category: string; socialLinks: Record<string, string> };
   config: WebsiteConfig;
-  products: Pick<Product, 'id' | 'name' | 'price' | 'salePrice' | 'images'>[];
+  products: Pick<Product, 'id' | 'name' | 'price' | 'salePrice' | 'images' | 'stock'>[];
 };
 
 export default function PublicStorePage() {

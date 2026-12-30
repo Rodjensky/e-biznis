@@ -480,7 +480,8 @@ export const ProductCatalog: React.FC = () => {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
               {filteredProducts.map((p) => {
                 const stock = getStockForSelectedScope(p);
-                const isLowStock = stock <= p.minStockAlert;
+                const isOutOfStock = stock <= 0;
+                const isLowStock = !isOutOfStock && stock <= p.minStockAlert;
                 return (
                   <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="py-3 px-4">
@@ -569,7 +570,8 @@ export const ProductCatalog: React.FC = () => {
         {filteredProducts.map((product) => {
           const isFeatured = featuredProductIds.has(product.id);
           const stock = getStockForSelectedScope(product);
-          const isLowStock = stock <= product.minStockAlert;
+          const isOutOfStock = stock <= 0;
+          const isLowStock = !isOutOfStock && stock <= product.minStockAlert;
           return <article key={product.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="relative p-2.5">
               <img src={product.images[0] || '/images/product-placeholder.png'} alt={product.name} className="h-28 w-full rounded-xl bg-slate-100 object-cover" />
@@ -578,7 +580,7 @@ export const ProductCatalog: React.FC = () => {
             </div>
             <div className="px-2.5 pb-2.5">
               <div className="flex items-start justify-between gap-2"><div className="min-w-0"><h2 className="truncate text-sm font-bold text-slate-900 dark:text-white">{product.name}</h2><p className="mt-1 truncate text-[10px] text-slate-400">SKU : {product.sku}</p></div><span className={`mt-0.5 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${product.status === 'published' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}`}>{product.status}</span></div>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 dark:border-slate-800"><div><p className="font-extrabold text-rose-600">{formatMoney(product.salePrice || product.price)}</p>{isLowStock && <p className="mt-0.5 text-[9px] font-semibold text-amber-600">Stock faible</p>}</div><div className="flex items-center gap-1"><button type="button" onClick={() => handleOpenAddModal(product)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white" title="Modifier"><Edit2 className="h-4 w-4" /></button><button type="button" onClick={() => deleteProduct(product.id)} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30" title="Supprimer"><Trash2 className="h-4 w-4" /></button></div></div>
+              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 dark:border-slate-800"><div><p className="font-extrabold text-rose-600">{formatMoney(product.salePrice || product.price)}</p>{isOutOfStock ? <p className="mt-0.5 text-[9px] font-semibold text-red-600">Rupture</p> : isLowStock && <p className="mt-0.5 text-[9px] font-semibold text-amber-600">Stock faible</p>}</div><div className="flex items-center gap-1"><button type="button" onClick={() => handleOpenAddModal(product)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white" title="Modifier"><Edit2 className="h-4 w-4" /></button><button type="button" onClick={() => deleteProduct(product.id)} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30" title="Supprimer"><Trash2 className="h-4 w-4" /></button></div></div>
               {locationFilterId === 'all' && <div className="mt-2 space-y-0.5 border-t border-slate-100 pt-2 dark:border-slate-800">{locations.map((location) => <p key={location.id} className="text-[9px] text-slate-500">{location.name}: {product.locationStocks?.[location.id] ?? 0}</p>)}{Object.keys(product.locationStocks || {}).length === 0 && product.stock > 0 && <p className="text-[9px] font-semibold text-amber-600">Stock non réparti: {product.stock}</p>}</div>}
             </div>
           </article>;

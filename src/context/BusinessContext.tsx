@@ -115,7 +115,7 @@ const permissionKeyByRole: Record<string, keyof RolePermissionRow> = {
   marketing: 'marketing',
 };
 
-export type AppMode = 'discovery' | 'products' | 'services' | 'pricing' | 'contact' | 'business' | 'super-admin';
+export type AppMode = 'discovery' | 'products' | 'flash' | 'services' | 'pricing' | 'contact' | 'business' | 'super-admin';
 
 export interface ToastMessage {
   id: string;

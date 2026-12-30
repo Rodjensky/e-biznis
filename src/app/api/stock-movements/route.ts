@@ -17,7 +17,19 @@ export async function PATCH(request: Request) {
       const source = locations.find(l => l.id === sourceId);
       const target = locations.find(l => l.id === targetId);
       if (!product || !source || (targetId && !target)) return invalid('Produit ou boutique introuvable.');
-      const locationStocks: Record<string, number> = JSON.parse(product.locationStocks || '{}') ?? {};
+      let locationStocks: Record<string, number> = {};
+      try {
+        const parsed = JSON.parse(product.locationStocks || '{}');
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          locationStocks = Object.fromEntries(
+            Object.entries(parsed).map(([id, value]) => [id, Number.isFinite(Number(value)) ? Number(value) : 0])
+          );
+        }
+      } catch {
+        // Older products may contain an invalid locationStocks value. Treat it
+        // as an empty distribution and rebuild it from this movement.
+        locationStocks = {};
+      }
       const available = locationStocks[sourceId] ?? 0;
       const delta = target ? -quantity : quantity;
       const stock = product.stock + (target ? 0 : quantity);

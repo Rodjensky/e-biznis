@@ -60,6 +60,7 @@ export const TopNav: React.FC = () => {
   if (
     appMode === 'discovery' ||
     appMode === 'products' ||
+    appMode === 'flash' ||
     appMode === 'services' ||
     appMode === 'pricing' ||
     appMode === 'contact'
@@ -96,6 +97,14 @@ export const TopNav: React.FC = () => {
             onClick={() => setAppMode('products')}
             className={`hover:text-[#00209F] transition-colors cursor-pointer ${
               appMode === 'products' ? 'text-[#00209F] font-extrabold' : ''
+            }`}
+          >
+            Produits
+          </button>
+          <button
+            onClick={() => setAppMode('flash')}
+            className={`hover:text-[#D21034] transition-colors cursor-pointer ${
+              appMode === 'flash' ? 'text-[#D21034] font-extrabold' : ''
             }`}
           >
             Offres Flash

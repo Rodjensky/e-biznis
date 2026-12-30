@@ -23,6 +23,7 @@ import {
   ArrowRight,
   ShieldCheck,
   DollarSign
+  ,ExternalLink
 } from 'lucide-react';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
@@ -46,11 +47,11 @@ export const ProductsMarketplace: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedDepartment, setSelectedDepartment] = useState<string>('all');
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [onlyInStock, setOnlyInStock] = useState(true);
   const [selectedProductItem, setSelectedProductItem] = useState<{
     product: DiscoveryProduct;
     business: DiscoveryBusiness;
   } | null>(null);
+  const onlyInStock = true;
 
   // Flatten all products across registered businesses
   const allProductsList = useMemo(() => {
@@ -87,7 +88,6 @@ export const ProductsMarketplace: React.FC = () => {
 
       const matchesPrice = !maxPrice || p.price <= maxPrice;
       const matchesStock = !onlyInStock || p.inStock;
-
       return matchesKeyword && matchesCategory && matchesDepartment && matchesPrice && matchesStock;
     });
   }, [allProductsList, searchQuery, selectedCategory, selectedDepartment, maxPrice, onlyInStock]);
@@ -111,6 +111,9 @@ export const ProductsMarketplace: React.FC = () => {
     const waUrl = `https://wa.me/${business.whatsapp.replace(/[^0-9]/g, '')}?text=${encoded}`;
     window.open(waUrl, '_blank');
   };
+
+  const productSiteUrl = (product: DiscoveryProduct, seller: DiscoveryBusiness) =>
+    `/site/${encodeURIComponent(seller.slug)}/boutique?product=${encodeURIComponent(product.id)}`;
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans pb-24 select-none">
@@ -218,11 +221,11 @@ export const ProductsMarketplace: React.FC = () => {
                 className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#00209F]/60 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col justify-between group"
               >
                 {/* Product Image */}
-                <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                <div className="relative flex h-44 w-full items-center justify-center overflow-hidden bg-slate-100 p-2">
                   <img
                     src={p.image}
                     alt={p.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={(e) => {
                       (e.target as HTMLElement).style.display = 'none';
                     }}
@@ -230,6 +233,11 @@ export const ProductsMarketplace: React.FC = () => {
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 backdrop-blur-xs text-[10px] font-black text-slate-800 uppercase shadow-xs">
                     {p.brand}
                   </span>
+                  {!p.inStock && (
+                    <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-black uppercase shadow-xs">
+                      Sur commande
+                    </span>
+                  )}
                 </div>
 
                 {/* Body Content */}
@@ -254,6 +262,16 @@ export const ProductsMarketplace: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-1.5">
+                      <a
+                        href={productSiteUrl(p, b)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-[#00209F] px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-blue-900"
+                        title="Voir ce produit sur le site de l'entreprise"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        Voir le site
+                      </a>
                       <button
                         onClick={() => setSelectedProductItem({ product: p, business: b })}
                         className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] transition-colors"
@@ -264,7 +282,7 @@ export const ProductsMarketplace: React.FC = () => {
                       <button
                         onClick={() => handleOrderWhatsApp(p, b)}
                         className="p-1 rounded-lg text-[#25D366] hover:text-[#1DA851] hover:bg-emerald-50 transition-all hover:scale-105 flex items-center justify-center cursor-pointer"
-                        title="Commander sur WhatsApp"
+                        title={p.inStock ? 'Commander sur WhatsApp' : 'Demander la disponibilité sur WhatsApp'}
                       >
                         <WhatsAppIcon className="w-6 h-6" />
                       </button>

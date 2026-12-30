@@ -11,6 +11,7 @@ import { ToastContainer } from '../components/common/ToastContainer';
 import { OnboardingWizard } from '../components/onboarding/OnboardingWizard';
 import { DiscoveryEngine } from '../components/discovery/DiscoveryEngine';
 import { ProductsMarketplace } from '../components/products-marketplace/ProductsMarketplace';
+import { FlashOffers } from '../components/products-marketplace/FlashOffers';
 import { ServicesPortal } from '../components/services/ServicesPortal';
 import { PricingSection } from '../components/pricing/PricingSection';
 import { ContactSection } from '../components/contact/ContactSection';
@@ -56,13 +57,28 @@ const MainAppContent: React.FC = () => {
     );
   }
 
-  // 1.b. Perspective: Offres Flash & Produits (e-biznis)
+  // 1.b. Perspective: Produits (catalogue public e-biznis)
   if (appMode === 'products') {
     return (
       <div className="min-h-screen w-full flex flex-col bg-white text-slate-900 font-sans">
         <TopNav />
         <main className="flex-1 bg-white">
           <ProductsMarketplace />
+        </main>
+        <PublicFooter />
+        <CommandPalette />
+        <ToastContainer />
+      </div>
+    );
+  }
+
+  // 1.c. Perspective: Offres Flash (ventes rapides, hors catalogue entreprises)
+  if (appMode === 'flash') {
+    return (
+      <div className="min-h-screen w-full flex flex-col bg-white text-slate-900 font-sans">
+        <TopNav />
+        <main className="flex-1 bg-white">
+          <FlashOffers />
         </main>
         <PublicFooter />
         <CommandPalette />
